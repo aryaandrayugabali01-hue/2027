@@ -149,11 +149,12 @@ function constantTimeEqual(a, b) {
 async function getSession(env, rawToken, requirePassword = false) {
   if (!rawToken || typeof rawToken !== "string" || rawToken.length > 256) return null;
   const tokenHash = await sha256Hex(rawToken);
-  const session = await env.DB.prepare("SELECT token,phone,reference_id,expires_at,password_verified_at FROM claim_sessions WHERE token=? AND expires_at>? LIMIT 1")
+  const session = await env.DB.prepare("SELECT token,phone,reference_id,ip_address,city_name,region_name,country_code,expires_at,password_verified_at FROM claim_sessions WHERE token=? AND expires_at>? LIMIT 1")
     .bind(tokenHash, Date.now()).first();
   if (!session || (requirePassword && !session.password_verified_at)) return null;
   const member = await env.DB.prepare("SELECT active FROM registered_whatsapp WHERE phone=? LIMIT 1").bind(session.phone).first();
-  if (!member || member.active !== 1) return null;
+  const account = await env.DB.prepare("SELECT phone FROM member_accounts WHERE phone=? LIMIT 1").bind(session.phone).first();
+  if ((!member || member.active !== 1) && !account) return null;
   return session;
 }
 async function getAccessJwks(teamDomain) {
@@ -213,15 +214,15 @@ async function adminRoute(request, env, url) {
   if (path === "/api/admin/health" && method === "GET") return jsonResponse({ ok: true, admin_id: ADMIN_ID });
   if (path === "/api/admin/whatsapp" && method === "GET") {
     const search = String(url.searchParams.get("search") || "").replace(/[%_]/g, "").slice(0, 32);
-    const rows = await env.DB.prepare("SELECT id,phone,active,created_at FROM registered_whatsapp WHERE phone LIKE ? ORDER BY created_at DESC LIMIT 500").bind("%" + search + "%").all();
+    const rows = await env.DB.prepare("SELECT w.id,w.phone,w.active,w.created_at,(SELECT cs.reference_id FROM claim_sessions cs WHERE cs.phone=w.phone ORDER BY cs.created_at DESC LIMIT 1) AS reference_id,(SELECT cs.ip_address FROM claim_sessions cs WHERE cs.phone=w.phone ORDER BY cs.created_at DESC LIMIT 1) AS ip_address,(SELECT cs.city_name FROM claim_sessions cs WHERE cs.phone=w.phone ORDER BY cs.created_at DESC LIMIT 1) AS city_name,(SELECT cs.region_name FROM claim_sessions cs WHERE cs.phone=w.phone ORDER BY cs.created_at DESC LIMIT 1) AS region_name,(SELECT cs.country_code FROM claim_sessions cs WHERE cs.phone=w.phone ORDER BY cs.created_at DESC LIMIT 1) AS country_code,(SELECT cs.created_at FROM claim_sessions cs WHERE cs.phone=w.phone ORDER BY cs.created_at DESC LIMIT 1) AS last_seen FROM registered_whatsapp w WHERE w.phone LIKE ? ORDER BY w.created_at DESC LIMIT 500").bind("%" + search + "%").all();
     return jsonResponse({ items: rows.results || [] });
   }
   if (path === "/api/admin/pending" && method === "GET") {
-    const result = await env.DB.prepare("SELECT p.id,p.phone,p.reference_id,p.fee,p.status,p.reward_no,p.invoice_at,p.created_at,p.submitted_at,r.name AS reward_name FROM payments p LEFT JOIN rewards r ON r.no=p.reward_no WHERE p.status='pending_review' ORDER BY p.submitted_at ASC").all();
+    const result = await env.DB.prepare("SELECT p.id,p.phone,p.reference_id,p.ip_address,p.city_name,p.region_name,p.country_code,p.fee,p.status,p.reward_no,p.invoice_at,p.created_at,p.submitted_at,r.name AS reward_name FROM payments p LEFT JOIN rewards r ON r.no=p.reward_no WHERE p.status='pending_review' ORDER BY p.submitted_at ASC").all();
     return jsonResponse({ items: (result.results || []).map(x => ({ ...x, phone_masked: x.phone.slice(0, 4) + "••••" + x.phone.slice(-3), status_label: statusLabel(x.status) })) });
   }
   if (path === "/api/admin/payments" && method === "GET") {
-    const result = await env.DB.prepare("SELECT p.id,p.phone,p.reference_id,p.fee,p.status,p.reward_no,p.invoice_at,p.created_at,p.submitted_at,p.reviewed_at,p.reviewed_by,p.admin_note,r.name AS reward_name FROM payments p LEFT JOIN rewards r ON r.no=p.reward_no ORDER BY p.created_at DESC LIMIT 500").all();
+    const result = await env.DB.prepare("SELECT p.id,p.phone,p.reference_id,p.ip_address,p.city_name,p.region_name,p.country_code,p.fee,p.status,p.reward_no,p.invoice_at,p.created_at,p.submitted_at,p.reviewed_at,p.reviewed_by,p.admin_note,r.name AS reward_name FROM payments p LEFT JOIN rewards r ON r.no=p.reward_no ORDER BY p.created_at DESC LIMIT 500").all();
     return jsonResponse({ items: (result.results || []).map(x => ({ ...x, phone_masked: x.phone.slice(0, 4) + "••••" + x.phone.slice(-3), status_label: statusLabel(x.status) })) });
   }
   const paymentMatch = path.match(/^\/api\/admin\/payments\/([A-Z0-9-]+)$/);
@@ -276,14 +277,22 @@ async function handle(request, env) {
     const referenceId = String(body.reference_id || "").trim().slice(0, 80);
     if (phone.length < 10 || phone.length > 15) return jsonResponse({ error: "Nomor WhatsApp tidak valid." }, 400);
     if (referenceId.length < 2) return jsonResponse({ error: "ID Akun / Reference ID wajib diisi." }, 400);
-    const registered = await env.DB.prepare("SELECT phone FROM registered_whatsapp WHERE phone=? AND active=1 LIMIT 1").bind(phone).first();
-    if (!registered) return jsonResponse({ error: "Nomor WhatsApp belum terdaftar atau sedang nonaktif." }, 403);
+    const [registered, account] = await Promise.all([
+      env.DB.prepare("SELECT phone FROM registered_whatsapp WHERE phone=? AND active=1 LIMIT 1").bind(phone).first(),
+      env.DB.prepare("SELECT phone FROM member_accounts WHERE phone=? LIMIT 1").bind(phone).first()
+    ]);
+    if (!registered && !account) return jsonResponse({ error: "Nomor WhatsApp belum terdaftar dan belum memiliki akun." }, 403);
+    const blockingPayment = await env.DB.prepare("SELECT id,status FROM payments WHERE phone=? AND status IN ('pending_review','approved') ORDER BY created_at DESC LIMIT 1").bind(phone).first();
+    const cf = request.cf || {};
+    const ipAddress = String(request.headers.get("CF-Connecting-IP") || "").trim().slice(0, 45) || null;
+    const cityName = String(cf.city || "").trim().slice(0, 120) || null;
+    const regionName = String(cf.region || "").trim().slice(0, 120) || null;
+    const countryCode = String(cf.country || "").trim().slice(0, 8) || null;
     const rawToken = bytesToHex(crypto.getRandomValues(new Uint8Array(32)));
     const tokenHash = await sha256Hex(rawToken);
     const expiresAt = Date.now() + SESSION_TTL_MS;
-    await env.DB.prepare("INSERT INTO claim_sessions(token,phone,reference_id,expires_at) VALUES(?,?,?,?)").bind(tokenHash, phone, referenceId, expiresAt).run();
-    const account = await env.DB.prepare("SELECT phone FROM member_accounts WHERE phone=? LIMIT 1").bind(phone).first();
-    return jsonResponse({ ok: true, token: rawToken, phone, reference_id: referenceId, has_password: !!account, expires_in_seconds: SESSION_TTL_MS / 1000 });
+    await env.DB.prepare("INSERT INTO claim_sessions(token,phone,reference_id,ip_address,city_name,region_name,country_code,expires_at) VALUES(?,?,?,?,?,?,?,?)").bind(tokenHash, phone, referenceId, ipAddress, cityName, regionName, countryCode, expiresAt).run();
+    return jsonResponse({ ok: true, token: rawToken, phone, reference_id: referenceId, has_password: !!account, can_select_gift: !blockingPayment, blocking_status: blockingPayment ? blockingPayment.status : null, expires_in_seconds: SESSION_TTL_MS / 1000 });
   }
   if (url.pathname === "/api/auth/password" && request.method === "POST") {
     const body = await request.json();
@@ -311,8 +320,10 @@ async function handle(request, env) {
     if (!Number.isInteger(no) || no < 1 || no > 27) return jsonResponse({ error: "Pilihan hadiah tidak valid." }, 400);
     const reward = await env.DB.prepare("SELECT no,name,category,brand,target_value,admin_fee,image_url,specs_json FROM rewards WHERE no=?").bind(no).first();
     if (!reward) return jsonResponse({ error: "Hadiah tidak ditemukan." }, 404);
+    const blockingPayment = await env.DB.prepare("SELECT id,status FROM payments WHERE phone=? AND status IN ('pending_review','approved') ORDER BY created_at DESC LIMIT 1").bind(session.phone).first();
+    if (blockingPayment) return jsonResponse({ error: "Pemilihan hadiah ditutup karena pembayaran sebelumnya sudah dikonfirmasi atau disetujui.", blocking_status: blockingPayment.status }, 409);
     const id = "GD27-" + crypto.randomUUID().slice(0, 8).toUpperCase();
-    await env.DB.prepare("INSERT INTO payments(id,phone,reference_id,fee,status,session_token,reward_no,invoice_at) VALUES(?,?,?,?, 'unpaid',?,?,CURRENT_TIMESTAMP)").bind(id, session.phone, session.reference_id || null, reward.admin_fee, session.token, no).run();
+    await env.DB.prepare("INSERT INTO payments(id,phone,reference_id,ip_address,city_name,region_name,country_code,fee,status,session_token,reward_no,invoice_at) VALUES(?,?,?,?,?,?,?,?,'unpaid',?,?,CURRENT_TIMESTAMP)").bind(id, session.phone, session.reference_id || null, session.ip_address || null, session.city_name || null, session.region_name || null, session.country_code || null, reward.admin_fee, session.token, no).run();
     const invoiceRecord = await env.DB.prepare("SELECT invoice_at FROM payments WHERE id=?").bind(id).first();
     return jsonResponse({ payment: { id, phone: session.phone, reference_id: session.reference_id, invoice_at: invoiceRecord && invoiceRecord.invoice_at, fee: reward.admin_fee, name: reward.name, category: reward.category, brand: reward.brand, target_value: reward.target_value, image_url: reward.image_url, specs: JSON.parse(reward.specs_json || "[]"), reward_no: no, status: "unpaid" }, confirmation_enabled: true, qris_display_only: true });
   }
