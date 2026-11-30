@@ -348,3 +348,61 @@ On 1 December 2026, the project owner clarified that the admin panel must ask on
 ### Verification status
 
 GitHub/Cloudflare source identity, active 100% deployment, Worker bindings, Access application removal and D1 counts were verified through the control-plane APIs. Source/module syntax checks and embedded member/admin script syntax checks passed before deployment. Live HTTP login with the Admin ID, cross-device browser access, add-number API calls and approve/reject API calls have not been verified from this environment; these remain acceptance checks. Do not treat live HTTP/browser tests as passed.
+
+## Pre-test repair and Worker version 21 deployment
+
+On 1 December 2026, a full source and production configuration audit was performed before browser/API acceptance testing. The audit found critical missing backend helpers and stale Admin ID references in the previous Worker source.
+
+### Defects found and corrected
+
+- Six member-flow helpers were referenced but not defined: `sha256Hex`, `pbkdf2`, `constantTimeEqual`, `getSession`, `findUnpaidInvoice`, and `invoicePayload`. These affected WhatsApp validation, member password creation/login, session verification, unpaid invoice recovery, and invoice rendering.
+- The WhatsApp-add and transaction-review handlers used an undeclared `ADMIN_ID` identifier even though authentication correctly read `env.ADMIN_ID`. The write handlers now consistently use the existing secret binding.
+- Payment status update and admin audit insertion previously used separate D1 operations. They now execute in one D1 batch; the audit row is conditionally inserted only when the pending-payment update changes one row.
+- Member UI error feedback now remains visible after the modal closes, and the startup screen distinguishes a successful readiness check from a slow connection timeout.
+
+### Source and deployment
+
+- Repository: `aryaandrayugabali01-hue/2027`, branch `main`.
+- Source commit: `3d806f022697af2ea0b423354f4b17c2a6d508c1`.
+- Source blob for `worker/src/index.js`: `aee93305ba0a96cd7c6f9dd3a9a1a77470f4ac76`.
+- Cloudflare Worker: `global-distribution-2027` (existing Worker).
+- Worker version: `21`.
+- Version ID: `959ac465-fd52-429f-9ff6-5c2d8dcf644b`.
+- Deployment ID: `545acadf-f80f-47aa-9408-076c617ab036`.
+- Traffic allocation: `100%`.
+- Production source was downloaded from Cloudflare and its Git blob SHA-1 matched the GitHub source blob exactly. All six helpers are present in the deployed source and no bare `ADMIN_ID` reference remains.
+- Existing bindings retained: `DB` (D1 ID unchanged) and `ADMIN_ID` (`secret_text`). No Cloudflare Access/JWT/email binding was reintroduced.
+- Compatibility date remains `2026-11-30`; `nodejs_compat` remains enabled.
+
+### Static source audit
+
+- Worker module syntax: passed.
+- Embedded member page JavaScript syntax: passed.
+- Embedded admin page JavaScript syntax: passed.
+- All six helper functions have exactly one definition.
+- No bare undeclared `ADMIN_ID` references remain; the five remaining references are to `env.ADMIN_ID`.
+- Admin backend routes are defined once per endpoint. The two `/api/admin/whatsapp` branches are the intentional GET and POST methods, not duplicate route handlers.
+- No duplicate HTML element IDs were found in either page.
+- Repeated CSS selectors are responsive/media-query overrides for small and large viewports, not duplicated business logic.
+- No admin mutation SQL/route was found for deleting or disabling participants, modifying/deleting rewards, or writing/deleting QRIS assets.
+- QRIS remains a generated illustration labeled `ILUSTRASI QRIS – BELUM UNTUK PEMBAYARAN`.
+
+### D1 integrity readback
+
+Read-only queries against the existing production D1 database returned:
+
+- Rewards: 27.
+- QRIS slots: 27.
+- Registered WhatsApp numbers: 1.
+- Member accounts: 0.
+- Claim sessions: 2.
+- Payments: 0.
+- Admin audit records: 0.
+- Reward/admin-fee versus QRIS-slot fee mismatches: 0.
+- Duplicate unpaid invoices per phone: 0.
+
+No production participant, invoice, reward, payment or audit rows were changed by the audit. No temporary test rows were left behind.
+
+### Verification still outstanding
+
+The Cloudflare control plane confirms Worker version 21 is active at 100% traffic with the existing D1 and Admin ID bindings. However, live HTTP/browser acceptance tests have not yet been completed from this environment. In particular, Android verification is still required for Admin ID login, adding a new number, duplicate-number rejection, transaction approval/rejection, member WhatsApp/password login, invoice creation/recovery, and payment confirmation. These interactions must not be reported as passed until tested through the public Worker URL. The planned domain `kado2027.my.id` remains unconnected pending acceptance testing.
