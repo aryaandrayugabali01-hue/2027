@@ -638,3 +638,23 @@ The source correction has been committed to `main` in commit `84f5bcb3625cdf3b28
 The existing D1 `payments.fee` field already stores the admin-fee amount, so no schema or historical payment migration is required. Reward catalog values and the 27 reward choices remain unchanged.
 
 **Corrected release acceptance checks:** verify that the displayed invoice amount equals `payments.fee` for each test invoice, with no reward value added. Confirm the same amount appears in the member Profile, Admin pending/history/detail and QRIS illustration. The prior test examples of Rp300.000 and Rp13.300.000 are not payable invoice totals; they must not be used as payment amounts.
+
+
+## Corrected implementation deployed — Worker version 24
+
+- GitHub source commit: `84f5bcb3625cdf3b28058274ddc4b34a1715cb83`
+- Source blob SHA: `b25373d7350764db170fa401c94937f20f9e47bb`
+- Worker version: **24**
+- Version ID: `3332d09a-49d0-423e-9f77-9da6b907bb5d`
+- Deployment ID: `8b74ac2c-f0f5-40e8-860b-e0c86d8c9410`
+- Traffic: **100%**
+- Existing `DB` and `ADMIN_ID` bindings retained.
+
+Version 24 now:
+- Uses `payments.fee` as the only payable invoice amount.
+- Removes reward value from invoice payment payload and from invoice payment summaries.
+- Labels the invoice amount **BIAYA ADMIN · TOTAL PEMBAYARAN** and states that no other payment amount is due.
+- Displays only the admin fee in member Profile, Admin pending/history/detail and QRIS placeholder.
+- Keeps reward name, image and specifications as catalog/reward information without charging its value.
+
+Static verification after the correction: both embedded JavaScript blocks parse successfully; source checks confirm no reward-value-plus-fee invoice formula remains, the QRIS endpoint reads only the existing admin-fee field, and the member/Admin payment views display the admin-fee component. Browser interaction remains not tested.
