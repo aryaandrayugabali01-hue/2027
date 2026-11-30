@@ -149,7 +149,7 @@ function constantTimeEqual(a, b) {
 async function getSession(env, rawToken, requirePassword = false) {
   if (!rawToken || typeof rawToken !== "string" || rawToken.length > 256) return null;
   const tokenHash = await sha256Hex(rawToken);
-  const session = await env.DB.prepare("SELECT token,phone,expires_at,password_verified_at FROM claim_sessions WHERE token=? AND expires_at>? LIMIT 1")
+  const session = await env.DB.prepare("SELECT token,phone,reference_id,expires_at,password_verified_at FROM claim_sessions WHERE token=? AND expires_at>? LIMIT 1")
     .bind(tokenHash, Date.now()).first();
   if (!session || (requirePassword && !session.password_verified_at)) return null;
   const member = await env.DB.prepare("SELECT active FROM registered_whatsapp WHERE phone=? LIMIT 1").bind(session.phone).first();
@@ -222,27 +222,12 @@ async function adminRoute(request, env, url) {
     const rows = await env.DB.prepare("SELECT id,phone,active,created_at FROM registered_whatsapp WHERE phone LIKE ? ORDER BY created_at DESC LIMIT 500").bind("%" + search + "%").all();
     return jsonResponse({ items: rows.results || [] });
   }
-  if (path === "/api/admin/whatsapp" && method === "POST") {
-    const body = await request.json();
-    const phone = normalizePhone(body.phone);
-    if (phone.length < 10 || phone.length > 15) return jsonResponse({ error: "Nomor WhatsApp tidak valid." }, 400);
-    await env.DB.prepare("INSERT INTO registered_whatsapp(phone,active) VALUES(?,1) ON CONFLICT(phone) DO UPDATE SET active=1").bind(phone).run();
-    return jsonResponse({ ok: true, phone });
-  }
-  const waMatch = path.match(/^\/api\/admin\/whatsapp\/(\d+)$/);
-  if (waMatch && method === "PATCH") {
-    const body = await request.json();
-    if (typeof body.active !== "boolean") return jsonResponse({ error: "Status aktif harus berupa boolean." }, 400);
-    const result = await env.DB.prepare("UPDATE registered_whatsapp SET active=? WHERE id=?").bind(body.active ? 1 : 0, Number(waMatch[1])).run();
-    if (!result.meta?.changes) return jsonResponse({ error: "Nomor WhatsApp tidak ditemukan." }, 404);
-    return jsonResponse({ ok: true });
-  }
   if (path === "/api/admin/pending" && method === "GET") {
-    const result = await env.DB.prepare("SELECT p.id,p.phone,p.fee,p.status,p.reward_no,p.invoice_at,p.created_at,p.submitted_at,r.name AS reward_name FROM payments p LEFT JOIN rewards r ON r.no=p.reward_no WHERE p.status='pending_review' ORDER BY p.submitted_at ASC").all();
+    const result = await env.DB.prepare("SELECT p.id,p.phone,p.reference_id,p.fee,p.status,p.reward_no,p.invoice_at,p.created_at,p.submitted_at,r.name AS reward_name FROM payments p LEFT JOIN rewards r ON r.no=p.reward_no WHERE p.status='pending_review' ORDER BY p.submitted_at ASC").all();
     return jsonResponse({ items: (result.results || []).map(x => ({ ...x, phone_masked: x.phone.slice(0, 4) + "••••" + x.phone.slice(-3), status_label: statusLabel(x.status) })) });
   }
   if (path === "/api/admin/payments" && method === "GET") {
-    const result = await env.DB.prepare("SELECT p.id,p.phone,p.fee,p.status,p.reward_no,p.invoice_at,p.created_at,p.submitted_at,p.reviewed_at,p.reviewed_by,p.admin_note,r.name AS reward_name FROM payments p LEFT JOIN rewards r ON r.no=p.reward_no ORDER BY p.created_at DESC LIMIT 500").all();
+    const result = await env.DB.prepare("SELECT p.id,p.phone,p.reference_id,p.fee,p.status,p.reward_no,p.invoice_at,p.created_at,p.submitted_at,p.reviewed_at,p.reviewed_by,p.admin_note,r.name AS reward_name FROM payments p LEFT JOIN rewards r ON r.no=p.reward_no ORDER BY p.created_at DESC LIMIT 500").all();
     return jsonResponse({ items: (result.results || []).map(x => ({ ...x, phone_masked: x.phone.slice(0, 4) + "••••" + x.phone.slice(-3), status_label: statusLabel(x.status) })) });
   }
   const paymentMatch = path.match(/^\/api\/admin\/payments\/([A-Z0-9-]+)$/);
@@ -267,33 +252,12 @@ async function adminRoute(request, env, url) {
     const result = await env.DB.prepare("SELECT id,payment_id,action,note,admin_id,created_at FROM admin_audit ORDER BY created_at DESC,id DESC LIMIT 500").all();
     return jsonResponse({ items: result.results || [] });
   }
-  if (path === "/api/admin/qris" && method === "GET") {
-    const result = await env.DB.prepare("SELECT gift_no,admin_fee,file_key,status,uploaded_at FROM qris_assets ORDER BY gift_no").all();
-    const items = result.results || [];
-    const uploaded = items.filter(x => x.status === "uploaded").length;
-    return jsonResponse({ items, uploaded, confirmation_enabled: true, payment_verification_enabled: true, qris_display_only: true });
-  }
-  const qrisMatch = path.match(/^\/api\/admin\/qris\/(\d{1,2})$/);
-  if (qrisMatch && method === "POST") {
-    const no = Number(qrisMatch[1]);
-    if (no < 1 || no > 27) return jsonResponse({ error: "Nomor hadiah harus 1 sampai 27." }, 400);
-    const form = await request.formData();
-    const file = form.get("file");
-    if (!file || typeof file.arrayBuffer !== "function") return jsonResponse({ error: "File gambar QRIS wajib dipilih." }, 400);
-    if (file.size > 1536 * 1024) return jsonResponse({ error: "Ukuran gambar maksimum 1,5 MB." }, 413);
-    const data = new Uint8Array(await file.arrayBuffer());
-    if (!validImageType(file.type, data)) return jsonResponse({ error: "Format harus PNG, JPG, atau WebP yang valid." }, 400);
-    const row = await env.DB.prepare("SELECT admin_fee FROM qris_assets WHERE gift_no=?").bind(no).first();
-    if (!row) return jsonResponse({ error: "Pemetaan QRIS tidak ditemukan." }, 404);
-    await env.DB.prepare("UPDATE qris_assets SET image_data=?,mime_type=?,status='uploaded',uploaded_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE gift_no=?").bind(data, file.type, no).run();
-    return jsonResponse({ ok: true, gift_no: no, admin_fee: row.admin_fee, status: "uploaded" });
-  }
   return jsonResponse({ error: "Endpoint admin tidak ditemukan." }, 404);
 }
 
 async function handle(request, env) {
   const url = new URL(request.url);
-  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { "Allow": "GET, POST, PATCH, OPTIONS", "Cache-Control": "no-store" } });
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { "Allow": "GET, POST, OPTIONS", "Cache-Control": "no-store" } });
   const origin = request.headers.get("Origin");
   if (origin && origin !== url.origin) return jsonResponse({ error: "Cross-origin request tidak diizinkan." }, 403);
   if (url.pathname === "/" && request.method === "GET") return htmlResponse(USER_PAGE);
@@ -315,15 +279,17 @@ async function handle(request, env) {
   if (url.pathname === "/api/validate" && request.method === "POST") {
     const body = await request.json();
     const phone = normalizePhone(body.phone);
+    const referenceId = String(body.reference_id || "").trim().slice(0, 80);
     if (phone.length < 10 || phone.length > 15) return jsonResponse({ error: "Nomor WhatsApp tidak valid." }, 400);
+    if (referenceId.length < 2) return jsonResponse({ error: "ID Akun / Reference ID wajib diisi." }, 400);
     const registered = await env.DB.prepare("SELECT phone FROM registered_whatsapp WHERE phone=? AND active=1 LIMIT 1").bind(phone).first();
     if (!registered) return jsonResponse({ error: "Nomor WhatsApp belum terdaftar atau sedang nonaktif." }, 403);
     const rawToken = bytesToHex(crypto.getRandomValues(new Uint8Array(32)));
     const tokenHash = await sha256Hex(rawToken);
     const expiresAt = Date.now() + SESSION_TTL_MS;
-    await env.DB.prepare("INSERT INTO claim_sessions(token,phone,expires_at) VALUES(?,?,?)").bind(tokenHash, phone, expiresAt).run();
+    await env.DB.prepare("INSERT INTO claim_sessions(token,phone,reference_id,expires_at) VALUES(?,?,?,?)").bind(tokenHash, phone, referenceId, expiresAt).run();
     const account = await env.DB.prepare("SELECT phone FROM member_accounts WHERE phone=? LIMIT 1").bind(phone).first();
-    return jsonResponse({ ok: true, token: rawToken, phone, has_password: !!account, expires_in_seconds: SESSION_TTL_MS / 1000 });
+    return jsonResponse({ ok: true, token: rawToken, phone, reference_id: referenceId, has_password: !!account, expires_in_seconds: SESSION_TTL_MS / 1000 });
   }
   if (url.pathname === "/api/auth/password" && request.method === "POST") {
     const body = await request.json();
@@ -349,11 +315,11 @@ async function handle(request, env) {
     if (!session) return jsonResponse({ error: "Sesi belum diverifikasi dengan password atau telah kedaluwarsa." }, 401);
     const no = Number(body.reward_no);
     if (!Number.isInteger(no) || no < 1 || no > 27) return jsonResponse({ error: "Pilihan hadiah tidak valid." }, 400);
-    const reward = await env.DB.prepare("SELECT no,name,admin_fee FROM rewards WHERE no=?").bind(no).first();
+    const reward = await env.DB.prepare("SELECT no,name,category,brand,target_value,admin_fee,image_url,specs_json FROM rewards WHERE no=?").bind(no).first();
     if (!reward) return jsonResponse({ error: "Hadiah tidak ditemukan." }, 404);
     const id = "GD27-" + crypto.randomUUID().slice(0, 8).toUpperCase();
-    await env.DB.prepare("INSERT INTO payments(id,phone,fee,status,session_token,reward_no,invoice_at) VALUES(?,?,?,'unpaid',?,?,CURRENT_TIMESTAMP)").bind(id, session.phone, reward.admin_fee, session.token, no).run();
-    return jsonResponse({ payment: { id, fee: reward.admin_fee, name: reward.name, reward_no: no, status: "unpaid" }, confirmation_enabled: true, qris_display_only: true });
+    await env.DB.prepare("INSERT INTO payments(id,phone,reference_id,fee,status,session_token,reward_no,invoice_at) VALUES(?,?,?,?, 'unpaid',?,?,CURRENT_TIMESTAMP)").bind(id, session.phone, session.reference_id || null, reward.admin_fee, session.token, no).run();
+    return jsonResponse({ payment: { id, phone: session.phone, reference_id: session.reference_id, fee: reward.admin_fee, name: reward.name, category: reward.category, brand: reward.brand, target_value: reward.target_value, image_url: reward.image_url, specs: JSON.parse(reward.specs_json || "[]"), reward_no: no, status: "unpaid" }, confirmation_enabled: true, qris_display_only: true });
   }
   if (url.pathname === "/api/payments/confirm" && request.method === "POST") {
     const body = await request.json();
@@ -368,8 +334,8 @@ async function handle(request, env) {
     const body = await request.json();
     const session = await getSession(env, body.token, true);
     if (!session) return jsonResponse({ error: "Sesi tidak valid atau telah kedaluwarsa. Validasi WhatsApp kembali." }, 401);
-    const result = await env.DB.prepare("SELECT p.id,p.fee,p.status,p.invoice_at,p.created_at,p.submitted_at,p.reviewed_at,p.admin_note,p.reward_no,r.name AS reward_name FROM payments p LEFT JOIN rewards r ON r.no=p.reward_no WHERE p.phone=? ORDER BY p.created_at DESC LIMIT 20").bind(session.phone).all();
-    return jsonResponse({ phone: session.phone, payments: (result.results || []).map(x => ({ ...x, status_label: statusLabel(x.status) })) });
+    const result = await env.DB.prepare("SELECT p.id,p.fee,p.status,p.reference_id,p.invoice_at,p.created_at,p.submitted_at,p.reviewed_at,p.admin_note,p.reward_no,r.name AS reward_name FROM payments p LEFT JOIN rewards r ON r.no=p.reward_no WHERE p.phone=? ORDER BY p.created_at DESC LIMIT 20").bind(session.phone).all();
+    return jsonResponse({ phone: session.phone, reference_id: session.reference_id, payments: (result.results || []).map(x => ({ ...x, status_label: statusLabel(x.status) })) });
   }
   return jsonResponse({ error: "Not found" }, 404);
 }
