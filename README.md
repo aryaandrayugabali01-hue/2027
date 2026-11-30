@@ -21,10 +21,10 @@ The repository is the source-control home for the implementation. The existing W
 
 ## Important payment safeguard
 
-QRIS is display-only. The invoice shows **ILUSTRASI QRIS – BELUM UNTUK PEMBAYARAN**. QRIS images are optional and do not affect invoice creation, payment confirmation, admin review, or Profile status.
+QRIS is always served as a generated illustration labeled **ILUSTRASI QRIS – BELUM UNTUK PEMBAYARAN**. QRIS records or uploaded image data are not part of invoice creation, payment confirmation, admin review, or Profile status.
 
 ## Current release status
 
-The production source is tracked in GitHub and deployed to the existing Worker as version 17 (100% traffic). The catalog is public; selection is limited to eligible unpaid members. IP and approximate city are recorded at WhatsApp validation and displayed read-only in admin. Admin write actions are restricted to approve/reject payment. Existing D1 and Cloudflare Access bindings are preserved. QRIS remains display-only. Live API/browser acceptance testing remains pending. Reward #16 is confirmed as Dom Pérignon Vintage 2013.
+The production source is tracked in GitHub and deployed to the existing Worker as version 18 (100% traffic). The catalog is public; selection is limited to eligible active registered WhatsApp members or existing accounts. Admin write actions are limited to adding a WhatsApp number and approving/rejecting a pending transaction. Rewards, QRIS, participant records and history are read-only in admin; the backend exposes no delete/deactivate or reward/QRIS mutation route. Unpaid invoices resume idempotently, while a partial unique D1 index prevents concurrent duplicate unpaid invoices. IP and approximate city are captured at validation and displayed read-only. GitHub and deployed Worker source blobs match exactly. Live HTTP/browser acceptance testing remains pending. Reward #16 remains unchanged.
 
 See [worker documentation](worker/README.md) and [production audit](docs/PRODUCTION_AUDIT.md).
