@@ -79,7 +79,7 @@ The only admin write operations are adding a WhatsApp number and approving/rejec
 
 ## Deployment note
 
-The `wrangler.toml` points to the existing Worker and existing D1 database. Keep the two existing Access variables in the Cloudflare Worker settings during deployment, then verify the Worker settings and version binding list after publishing. Latest production deployment is Worker version 20 (`64ad096c-1038-44df-aab5-c46c986dedb0`), deployment `2f1e2ec3-d60f-417d-a5f4-9405443fd529`, with 100% traffic. Cloudflare readback confirms the existing D1 binding and `ADMIN_ID` secret remain bound. The admin Cloudflare Access application has been removed. Live browser/API acceptance testing is still pending.
+The `wrangler.toml` points to the existing Worker and existing D1 database. Deployments retain the `DB` binding and the existing `ADMIN_ID` secret-text binding; no Cloudflare Access variables or Access application are used for admin routes. Latest production deployment is Worker version 21 (`959ac465-fd52-429f-9ff6-5c2d8dcf644b`), deployment `545acadf-f80f-47aa-9408-076c617ab036`, with 100% traffic. Cloudflare readback confirms both existing bindings remain present. Version 21 restores the missing token/password/session and invoice helper functions, uses `env.ADMIN_ID` consistently for administrative writes, and makes payment status updates plus audit insertion atomic. Live browser/API acceptance testing is still pending.
 
 
 ## Member navigation, startup loading and admin ID
