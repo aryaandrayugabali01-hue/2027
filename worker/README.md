@@ -18,14 +18,12 @@ This configuration reuses the existing Worker and D1 database. It does not creat
 - `src/index.js`: active source under version control. The first import commit preserves the unmodified production script in Git history.
 - `wrangler.toml`: Worker name, compatibility settings and existing D1 binding.
 
-## Existing runtime variables
+## Existing runtime bindings
 
-The current Worker has these plain-text variables configured in Cloudflare:
+- `DB`: the existing D1 database binding.
+- `ADMIN_ID`: a `secret_text` Worker binding containing the sole admin credential `kukuruyuk`. The value is stored outside GitHub source.
 
-- `CF_ACCESS_TEAM_DOMAIN`
-- `CF_ACCESS_AUD`
-
-Keep these values configured in the existing Worker environment when deploying. They are intentionally not duplicated in this repository. After any deployment, re-check that the `DB`, `CF_ACCESS_TEAM_DOMAIN`, and `CF_ACCESS_AUD` bindings remain present.
+No Cloudflare Access application, JWT, email allow-list, IP allow-list, or device identity is used for admin paths. Anyone who knows the Admin ID can access the panel and API from any location/device.
 
 ## User endpoints
 
@@ -45,7 +43,7 @@ The Reference ID field is not used as a validation key.
 
 ## Admin endpoints
 
-All admin pages and API routes require Cloudflare Access on `/admin*` and `/api/admin/*`. The backend validates the Access JWT signature, issuer, audience, expiration, not-before time and exact administrator email, and requires `X-Admin-ID: kukuruyuk`.
+The `/admin` page is publicly reachable. The only authentication check is the exact `X-Admin-ID` value validated server-side against the `ADMIN_ID` Worker secret binding. No email, Cloudflare Access login, JWT, IP allow-list, or device binding is required.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -75,21 +73,21 @@ The only admin write operations are adding a WhatsApp number and approving/rejec
 
 - Member password hash: PBKDF2-HMAC-SHA-256, 120,000 iterations, random 16-byte salt.
 - Member sessions expire after 30 minutes.
-- Admin Access session is configured for 12 hours.
-- Admin API endpoints require a valid Cloudflare Access JWT and the `X-Admin-ID: kukuruyuk` header.
+- Admin endpoints require only the Admin ID `kukuruyuk`, validated by the Worker against its `ADMIN_ID` secret binding.
+- No email account, Cloudflare Access session, JWT, or per-device identity is required. Any device/location can access the panel when the ID is supplied.
 - The user app and admin app use same-origin requests; cross-origin requests are rejected.
 
 ## Deployment note
 
-The `wrangler.toml` points to the existing Worker and existing D1 database. Keep the two existing Access variables in the Cloudflare Worker settings during deployment, then verify the Worker settings and version binding list after publishing. Latest production deployment is Worker version 17 (`dfb42424-56d5-4c59-9718-ca61ed96ecce`), deployment `5543f072-aa1c-4905-ad33-010418a7b602`, with 100% traffic. Cloudflare readback confirms the existing D1 and both Access variables remain bound. Live browser/API acceptance testing is still pending.
+The `wrangler.toml` points to the existing Worker and existing D1 database. Keep the two existing Access variables in the Cloudflare Worker settings during deployment, then verify the Worker settings and version binding list after publishing. Latest production deployment is Worker version 20 (`64ad096c-1038-44df-aab5-c46c986dedb0`), deployment `2f1e2ec3-d60f-417d-a5f4-9405443fd529`, with 100% traffic. Cloudflare readback confirms the existing D1 binding and `ADMIN_ID` secret remain bound. The admin Cloudflare Access application has been removed. Live browser/API acceptance testing is still pending.
 
 
 ## Member navigation, startup loading and admin ID
 
 - The first app visit shows a branded startup screen while the Worker health endpoint is checked. The loading display has a five-second upper bound.
 - Hadiah and Profile tabs can be opened before member validation; they show a clear prompt to validate a registered WhatsApp number. The catalog and payment profile remain member-gated.
-- Once Cloudflare Access has admitted the admin to `/admin`, the app asks for the Admin ID before revealing the dashboard.
-- Admin API authorization still requires both the exact `X-Admin-ID: kukuruyuk` and a valid Cloudflare Access JWT. The Cloudflare Access rule continues to protect `/admin*` and `/api/admin/*`.
+- The `/admin` page opens directly and asks only for Admin ID `kukuruyuk`.
+- The admin API validates only the supplied Admin ID against the `ADMIN_ID` Worker secret. It has no Cloudflare Access/JWT/email requirement.
 - The public health route returns product count, QRIS display-slot count, uploaded display-image count and `payment_confirmation_enabled: true`. QRIS is not used as a condition for invoice or payment review.
 
 
