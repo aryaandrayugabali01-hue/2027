@@ -81,7 +81,7 @@ The only admin write operations are adding a WhatsApp number and approving/rejec
 
 ## Deployment note
 
-The `wrangler.toml` points to the existing Worker and existing D1 database. Deployments retain the `DB` binding and the existing `ADMIN_ID` secret-text binding; no Cloudflare Access variables or Access application are used for admin routes. Latest production deployment is Worker version 28 (`3fc4d46f-42bc-450d-ad05-2d7b7c2e5e44`), deployment `16b56c8f-6e5b-4289-be7d-4c0cfcd5f069`, with 100% traffic. Source commit: `7ee7f775fd64399fb51cd7e70e747d317b11a674`; source blob: `07c1d858c5fadccc5d0706222843e0a700679a77`. Cloudflare readback confirms the same `DB` and `ADMIN_ID` bindings remain present. Version 26 keeps splash dismissal within two seconds. Version 27 adds the Home WhatsApp and Reference ID fields; active registered WhatsApp is the only server-side eligibility key, while Reference ID stays in browser state and is not persisted. Version 28 locks the gift-selection button until WhatsApp validation succeeds and restores the member's latest invoice after password login. Member Profile history also provides a **Lihat Invoice** action for each transaction. Payment amount remains the admin fee only. Browser/API and source checks pass; live positive member-password/payment workflow and physical Android checks remain pending.
+The `wrangler.toml` points to the existing Worker and existing D1 database. Deployments retain the `DB` binding and the existing `ADMIN_ID` secret-text binding; no Cloudflare Access variables or Access application are used for admin routes. Latest production source update is Worker version 29 (`3d418789-7b79-4de8-aed0-98b388d9a80e`), deployment `be77b524-9e55-4258-86dc-fe4bf8430685`. Source commit: `5fe4c91bf9414e64602c3323c65f4daac5c6fb24`; source blob: `fb7fe825b75723c160c250776d998bb038794b3d`. The successful version-upload response confirms the existing `DB` and `ADMIN_ID` bindings are retained. The deployment request was configured for 100% traffic, and the production mobile HTML readback contains all version 29 Home/Gifts/Profile identity and modal components. A later Cloudflare control-plane deployment/settings readback returned intermittent HTTP 503, so traffic allocation could not be independently re-read after deployment. Version 26 keeps splash dismissal within two seconds. Version 27 adds Home WhatsApp and Reference ID fields; only active registered WhatsApp is checked server-side, while Reference ID stays browser-only. Version 28 locks selection until validation and restores the member's latest invoice after password login. Version 29 adds missing-data and success modals, changes Home to a verified-member summary, and displays the member identity on Home, Gifts and Profile. Payment amount remains the admin fee only. Real positive member-password/payment workflow and physical Android checks remain pending.
 
 
 ## Member navigation, startup loading and admin ID
@@ -125,15 +125,14 @@ The `wrangler.toml` points to the existing Worker and existing D1 database. Depl
 
 The backend continues to enforce account password verification for invoice creation and payment confirmation. A pending-review or approved payment blocks a new selection; an unpaid invoice is resumed; a rejected transaction can be followed by a new invoice. The member history endpoint returns the reward name, category, brand, image, specifications and fee for the authenticated member's invoices only. It does not return the participant's Reference ID.
 
-## Member validation feedback and cross-page identity display — source pending deployment
+## Member validation feedback and cross-page identity display — Worker version 29
 
-GitHub source commit `5fe4c91bf9414e64602c3323c65f4daac5c6fb24` adds the requested validation result dialogs and identity summary:
-
-- If WhatsApp is not registered/active, or required Home fields are missing, a modal explains that the participant data is unavailable or incomplete.
-- If WhatsApp validation succeeds, a **Selamat, Data Berhasil Diverifikasi** modal appears before the user continues to the Hadiah catalogue with **Lanjut ke Katalog Hadiah**.
-- After successful validation, Home replaces the input form with a verified participant summary.
-- The same WhatsApp and Reference ID summary is displayed on Hadiah and Profile.
-- Reference ID remains browser-only and is not sent to Worker or stored in D1.
-- A modal z-index correction ensures the validation modal can be seen above the member account modal.
-
-Static syntax/DOM checks passed for the member and Admin scripts. This source update is **not yet deployed**: Cloudflare version upload repeatedly returned HTTP 503 before accepting the source. The latest confirmed production deployment remains Worker version 28 until a successful version upload and deployment readback are recorded.
+- Missing Home data and failed WhatsApp registration checks display a clear modal.
+- Successful WhatsApp validation displays a **Selamat, Data Berhasil Diverifikasi** modal before the user opens the Gifts catalogue.
+- Home replaces the verification inputs with the verified WhatsApp and Reference ID summary.
+- The same member summary is displayed on Gifts and Profile.
+- Reference ID remains browser-only and is not saved or sent to the backend.
+- Production mobile HTML rendering confirms the new modal, Home summary, Gifts summary and Profile summary are present.
+- Member and Admin scripts parse successfully; 48 unique DOM IDs are present with no missing direct script references.
+- Cloudflare version upload succeeded with the existing D1 and Admin bindings. The deployment was submitted for 100% traffic. A subsequent control-plane readback hit intermittent 503 errors, so the exact traffic allocation was not independently re-read.
+- Positive member validation/login/payment testing and physical Android testing remain pending.
