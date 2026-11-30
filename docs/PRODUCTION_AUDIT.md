@@ -619,3 +619,22 @@ Use dedicated test numbers/invoices only. After acceptance testing, temporary re
 - **Domain `kado2027.my.id`:** not connected; keep on hold pending the 17 acceptance tests.
 
 The application is ready for controlled production acceptance testing through its existing `workers.dev` URL. It is **not yet certified for public launch or domain cutover** until the outstanding browser tests pass.
+
+
+---
+
+# Business-rule correction — 1 December 2026
+
+**This correction supersedes the invoice-total formula and example amounts in the earlier version 23 audit section above.** The previous version 23 change incorrectly treated reward value as a payable amount. The authoritative rule is:
+
+- The only amount payable by the participant is the selected reward's **biaya admin**.
+- Reward value, product price and reward specifications are catalog information only. They are not added to the invoice and are not part of the payment amount.
+- Member invoice, member Profile, Admin pending cards, Admin payment history, Admin invoice detail and QRIS illustration must all show the admin fee only.
+- Invoice wording must clearly say **BIAYA ADMIN** and explain that it is the only payment required.
+- QRIS remains an illustration and must display **ILUSTRASI QRIS – BELUM UNTUK PEMBAYARAN**.
+
+The source correction has been committed to `main` in commit `84f5bcb3625cdf3b28058274ddc4b34a1715cb83`. Worker deployment is tracked separately below after Cloudflare activation.
+
+The existing D1 `payments.fee` field already stores the admin-fee amount, so no schema or historical payment migration is required. Reward catalog values and the 27 reward choices remain unchanged.
+
+**Corrected release acceptance checks:** verify that the displayed invoice amount equals `payments.fee` for each test invoice, with no reward value added. Confirm the same amount appears in the member Profile, Admin pending/history/detail and QRIS illustration. The prior test examples of Rp300.000 and Rp13.300.000 are not payable invoice totals; they must not be used as payment amounts.
