@@ -27,7 +27,7 @@ No Cloudflare Access application, JWT, email allow-list, IP allow-list, or devic
 
 ## User endpoints
 
-The member HTML loads its application logic from same-origin `GET /app.js` (served as `application/javascript`; same-origin is allowed by the page CSP). A CSS startup fail-safe hides the boot overlay after nine seconds if the startup script does not finish.
+The member HTML loads its application logic from same-origin `GET /app.js` (served as `application/javascript`; same-origin is allowed by the page CSP). The boot overlay is dismissed on the first animation frame after `/app.js` starts. A valid CSS animation independently hides it after a 1.5-second delay plus 0.18-second animation (about 1.68 seconds after the page styles are parsed), even if JavaScript never starts.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -86,7 +86,7 @@ The `wrangler.toml` points to the existing Worker and existing D1 database. Depl
 
 ## Member navigation, startup loading and admin ID
 
-- The first app visit shows a branded startup screen while the Worker health endpoint is checked. The loading display has a five-second upper bound.
+- The first app visit shows a branded startup screen briefly. Health and catalog requests run in the background and do not block the Home screen. JavaScript dismisses the overlay immediately; CSS provides an independent approximately 1.68-second fail-safe.
 - Hadiah and Profile tabs can be opened before member validation; they show a clear prompt to validate a registered WhatsApp number. The catalog and payment profile remain member-gated.
 - The `/admin` page opens directly and asks only for Admin ID `kukuruyuk`.
 - The admin API validates only the supplied Admin ID against the `ADMIN_ID` Worker secret. It has no Cloudflare Access/JWT/email requirement.
