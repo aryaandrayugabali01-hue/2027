@@ -409,3 +409,33 @@ Pre-existing participant, invoice, reward, payment and audit records were preser
 ### Verification still outstanding
 
 The Cloudflare control plane confirms Worker version 21 is active at 100% traffic with the existing D1 and Admin ID bindings. However, live HTTP/browser acceptance tests have not yet been completed from this environment. In particular, Android verification is still required for Admin ID login, adding a new number, duplicate-number rejection, transaction approval/rejection, member WhatsApp/password login, invoice creation/recovery, and payment confirmation. These interactions must not be reported as passed until tested through the public Worker URL. The planned domain `kado2027.my.id` remains unconnected pending acceptance testing.
+
+## Follow-up hardening and Worker version 22
+
+After the version 21 repair, an additional source review found two cleanup opportunities in the member catalog path: catalog load rejection could escape a click handler unhandled, and the public reward endpoint returned internal pricing/source metadata not used by either interface.
+
+- The Hadiah tab now catches catalog-load failure after showing its inline error message.
+- The public `/api/rewards` response is limited to `no`, `name`, `category`, `brand`, `target_value`, `admin_fee`, `image_url`, `specs_json`, `fit`, `package_info`, and `warranty`. The fields required for the member product detail view and the read-only admin catalog remain available; unused internal source/pricing fields are no longer returned.
+- The `detailRow` helper was retained because the product detail view uses it for fit, package contents and warranty. The unused `blockingStatus` state was removed.
+
+### Version 22 source and deployment
+
+- Source commit: `a867f3fb6ac4a730a90caa0219f075b2220f8591`.
+- Source blob: `efa91574e5e24ceb57aa727d2350829c123d3039`.
+- Worker version: `22`.
+- Version ID: `8d057b76-01d4-47b8-873e-b7d9cac8d243`.
+- Deployment ID: `9b5cefa7-4fcb-4762-b263-811597f4878b`.
+- Traffic allocation: `100%`.
+- Cloudflare source readback Git blob SHA-1 matches the exact GitHub source blob.
+- The existing `DB` D1 binding and `ADMIN_ID` secret-text binding remain present.
+
+### Version 22 source checks
+
+- Worker module and both embedded page scripts parse successfully.
+- All six member/session/invoice helpers and the product detail helper each have one definition.
+- No undeclared bare `ADMIN_ID` references remain.
+- The public catalog query contains no unused source-image, price-check, or price-delta internal fields.
+- The member detail view still receives fit, package and warranty fields.
+- The catalog-load event handler catches the rejected promise.
+
+Version 22 does not modify D1 records, reward values, admin-fee values, QRIS slots, participant records, or payment history. The production D1 state and smoke-test cleanup described above remain unchanged. Live HTTP/browser acceptance testing remains pending.
