@@ -658,3 +658,41 @@ Version 24 now:
 - Keeps reward name, image and specifications as catalog/reward information without charging its value.
 
 Static verification after the correction: both embedded JavaScript blocks parse successfully; source checks confirm no reward-value-plus-fee invoice formula remains, the QRIS endpoint reads only the existing admin-fee field, and the member/Admin payment views display the admin-fee component. Browser interaction remains not tested.
+
+
+---
+
+# Mobile startup incident and fix — 1 December 2026
+
+## Reported symptom
+
+The Android screenshot showed the member app staying on the branded **"Menyiapkan aplikasi…"** startup screen. Source review showed the app should resolve startup after a 4.5-second timeout even if API requests fail, but the live page remained on the overlay. Browser Rendering reproduced the stuck startup using a 390 × 844 mobile viewport.
+
+## Implementation
+
+Commit: `3339be9e04cf1e08c47d47e471a2bdcc5f686cdd`
+
+- Extracted the member-page JavaScript into a same-origin Worker endpoint: `GET /app.js`.
+- The member page now loads `/app.js` using a deferred script tag.
+- Added a CSS fail-safe that fades and hides the boot overlay after nine seconds if JavaScript startup does not finish.
+- Left the Admin page, member eligibility, invoice/payment logic, reward catalog, D1 schema and stored participant data unchanged.
+- Kept the existing `DB` and `ADMIN_ID` bindings.
+
+## Deployment
+
+- Worker version: **25**
+- Version ID: `62893a81-f001-4add-a6c7-87085cf8e83e`
+- Deployment ID: `8a1a18bd-ec56-4f1e-ae12-cd5d999310d5`
+- Traffic: **100%**
+- Source blob SHA: `58a8f971011c16c7ea968fb20684502979c92813`
+
+## Browser verification
+
+Using Cloudflare Browser Rendering at mobile viewport 390 × 844:
+
+1. Opened the production Worker URL and waited 11 seconds. The startup screen disappeared and the Home screen rendered.
+2. Clicked **Cek Hadiah Saya**. The Hadiah tab opened and displayed product cards from the 27-item catalog.
+
+This verifies the production browser flow through Home and catalog on a simulated mobile viewport. It does not substitute for checking the user’s Android browser directly. A separate Browser Rendering call for endpoint response inspection encountered a rate limit; no database or payment actions were made during the test.
+
+**Current status:** startup + catalog flow verified in mobile browser simulation; real Android-device check and member/payment end-to-end checks remain outstanding.
