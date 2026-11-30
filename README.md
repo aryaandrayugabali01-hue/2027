@@ -25,6 +25,6 @@ QRIS is display-only. The invoice shows **ILUSTRASI QRIS – BELUM UNTUK PEMBAYA
 
 ## Current release status
 
-The production source is tracked in GitHub and deployed to the existing Worker as version 13. The post-deployment source hash matches GitHub `main`; the existing D1 and Cloudflare Access bindings are preserved. QRIS is display-only, so original QRIS files are not required. Live API/browser acceptance testing remains pending. Reward #16 is confirmed as Dom Pérignon Vintage 2013.
+The production source is tracked in GitHub and deployed to the existing Worker as version 15 (100% traffic). The existing D1 and Cloudflare Access bindings are preserved. The member app has a startup screen and navigable member gates; the admin app asks for Admin ID after Cloudflare Access. QRIS remains display-only and original QRIS files are not required. Live API/browser acceptance testing remains pending. Reward #16 is confirmed as Dom Pérignon Vintage 2013.
 
 See [worker documentation](worker/README.md) and [production audit](docs/PRODUCTION_AUDIT.md).
