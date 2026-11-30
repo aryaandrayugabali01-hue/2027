@@ -696,3 +696,135 @@ Using Cloudflare Browser Rendering at mobile viewport 390 × 844:
 This verifies the production browser flow through Home and catalog on a simulated mobile viewport. It does not substitute for checking the user’s Android browser directly. A separate Browser Rendering call for endpoint response inspection encountered a rate limit; no database or payment actions were made during the test.
 
 **Current status:** startup + catalog flow verified in mobile browser simulation; real Android-device check and member/payment end-to-end checks remain outstanding.
+
+
+---
+
+# Production release follow-up — Worker version 26 — 1 December 2026
+
+## Splash startup correction
+
+- GitHub source commit: `2321b525d9019811f14d5277221660d2472aaf90`
+- Worker source blob SHA: `5b29e82a5d936a283f494ac1d7b3ffc9f6d809fe`
+- Worker version: **26**
+- Version ID: `55efa2dd-db12-4db2-b310-0898ecfd1226`
+- Deployment ID: `52fd882e-d968-45d6-82e2-1f47f21d5b97`
+- Traffic: **100%**
+- Startup change:
+  - Splash dismissal no longer waits for `/api/health` or `/api/rewards`.
+  - JavaScript requests dismissal on the first animation frame after `/app.js` starts.
+  - CSS fallback is configured at 1.5 seconds plus a 0.18-second fade (nominally 1.68 seconds after styles are parsed).
+  - The malformed CSS declaration from version 25 was corrected into separate valid `.boot-screen` and `.boot-screen.fade-out` rules.
+  - Health and catalog requests continue in the background; the Home screen is already present behind the splash.
+
+## Deployment and production readback
+
+- Version 26 upload was accepted by Cloudflare with the `fetch` handler and no upload errors.
+- Cloudflare reported Worker startup time of 1 ms for the uploaded module.
+- The active deployment readback identifies version 26 at 100% traffic.
+- Existing bindings were retained:
+  - `DB` → existing D1 database `b99f76d4-e2e5-4284-a2c1-a5ae1184d4de`.
+  - `ADMIN_ID` → existing `secret_text` binding.
+- Compatibility date remains `2026-11-30`; `nodejs_compat` remains enabled.
+- No new Worker, D1 database, repository, domain, or DNS route was created or changed.
+
+## Browser and database verification
+
+- Production member page returned HTTP 200 in Cloudflare Browser Rendering at 390 × 844 mobile viewport.
+- Page title was `Global Distribution 2027`; Home CTA `Cek Hadiah Saya` and deferred same-origin `/app.js` tag were present.
+- With JavaScript enabled, Browser Rendering confirmed that `#bootScreen` became hidden within a 2,000 ms selector wait.
+- A separate JavaScript-disabled CSS-animation test could not be certified by this Browser Rendering interface: `waitForSelector(hidden)` also timed out on a minimal CSS-only animation fixture. This result is a limitation of the test method, not evidence that the production CSS did or did not hide the splash. The CSS declaration and timing are source-verified, but the CSS-only real-device behavior remains outstanding.
+- Read-only D1 checks returned:
+  - 27 rewards; no missing brand, image, valid JSON specifications, fit, package information, or warranty fields.
+  - 27 QRIS illustration slots; all 27 remain placeholders and 0 are uploaded.
+  - Admin fee minimum Rp50.000, maximum Rp700.000, and 0 fee formula errors.
+  - Partial unique index `idx_payments_one_unpaid_per_phone` exists; 0 duplicate unpaid phones.
+  - `registered_whatsapp`: 1; `member_accounts`: 0; `claim_sessions`: 2; `payments`: 0; `admin_audit`: 0.
+- No production row was inserted, updated, or deleted during this follow-up.
+
+## 54-point source, configuration and data audit
+
+The following 54 checks passed at the stated verification level. A PASS for a source-route check means the handler and rule are present in the deployed source; it does not claim a completed user transaction.
+
+| # | Check | Evidence level | Result |
+|---:|---|---|---|
+| 1 | Existing GitHub repository is accessible | GitHub readback | PASS |
+| 2 | Production source branch is `main` | GitHub branch readback | PASS |
+| 3 | Splash correction is committed | GitHub commit readback | PASS |
+| 4 | Existing Worker name is retained | Cloudflare control plane | PASS |
+| 5 | Worker version 26 exists | Cloudflare version readback | PASS |
+| 6 | Version 26 deployment exists | Cloudflare deployment readback | PASS |
+| 7 | Version 26 receives 100% traffic | Cloudflare deployment readback | PASS |
+| 8 | Existing D1 database ID is retained | Binding readback | PASS |
+| 9 | Existing `ADMIN_ID` secret binding is retained | Binding readback | PASS |
+| 10 | Compatibility date and `nodejs_compat` are retained | Settings readback | PASS |
+| 11 | Version upload was accepted without errors | Cloudflare upload response | PASS |
+| 12 | Worker module reports a 1 ms startup time | Upload response | PASS |
+| 13 | Production member root returns HTTP 200 | Browser Rendering | PASS |
+| 14 | Production page title is correct | Browser Rendering | PASS |
+| 15 | Home CTA is present | Rendered HTML | PASS |
+| 16 | Member script is loaded with `defer` | Rendered HTML | PASS |
+| 17 | Member script route is same-origin `/app.js` | Rendered HTML and source | PASS |
+| 18 | Splash overlay element is present | Rendered HTML | PASS |
+| 19 | JavaScript dismissal is scheduled on first animation frame | Source inspection | PASS |
+| 20 | Splash dismissal is independent of health request completion | Source inspection | PASS |
+| 21 | Splash dismissal is independent of catalog request completion | Source inspection | PASS |
+| 22 | CSS fallback timing is configured below 2 seconds | Source inspection | PASS |
+| 23 | CSS fade-out selector is correctly separated and structured | Source inspection | PASS |
+| 24 | CSS fallback keyframes are present | Source inspection | PASS |
+| 25 | User-page CSS braces are balanced | Static check | PASS |
+| 26 | Home renders at 390 × 844 mobile viewport | Browser Rendering | PASS |
+| 27 | User page contains 36 unique element IDs | Static DOM audit | PASS |
+| 28 | No duplicate user-page element IDs exist | Static DOM audit | PASS |
+| 29 | 31 direct script element references were identified | Static DOM audit | PASS |
+| 30 | No missing direct script element references were found | Static DOM audit | PASS |
+| 31 | Tablet/desktop CSS breakpoint exists | Static CSS audit | PASS |
+| 32 | Narrow mobile CSS breakpoint exists | Static CSS audit | PASS |
+| 33 | Reduced-motion CSS preference is handled | Static CSS audit | PASS |
+| 34 | Health endpoint route is defined | Deployed source | PASS |
+| 35 | Public rewards endpoint route is defined | Deployed source | PASS |
+| 36 | Member WhatsApp validation route is defined | Deployed source | PASS |
+| 37 | Member password create/login route is defined | Deployed source | PASS |
+| 38 | Invoice creation route is defined | Deployed source | PASS |
+| 39 | Payment confirmation route is defined | Deployed source | PASS |
+| 40 | Member Profile route is defined | Deployed source | PASS |
+| 41 | Admin page route is defined | Deployed source | PASS |
+| 42 | Admin API compares the supplied ID server-side against the secret binding | Deployed source | PASS |
+| 43 | Admin WhatsApp-add POST route is defined | Deployed source | PASS |
+| 44 | Admin transaction-review POST route is defined | Deployed source | PASS |
+| 45 | Rejected transactions require a reason | Deployed source | PASS |
+| 46 | Review decision and audit insertion use one D1 batch | Deployed source | PASS |
+| 47 | Member password hashing uses PBKDF2 | Deployed source | PASS |
+| 48 | Member session TTL is 30 minutes | Deployed source | PASS |
+| 49 | Gift selection is checked against active registered member/account eligibility | Deployed source | PASS |
+| 50 | Existing unpaid invoice is resumed instead of duplicated | Deployed source | PASS |
+| 51 | Partial unique unpaid-invoice index exists and has no duplicate rows | D1 read-only query | PASS |
+| 52 | All 27 catalog rows have brand, image, valid specifications, fit, package and warranty data | D1 read-only query | PASS |
+| 53 | All 27 admin fees follow the Rp50.000 + Rp25.000-per-level formula | D1 read-only query | PASS |
+| 54 | All 27 QRIS entries are labeled placeholder; no uploaded payment QRIS exists | D1 read-only query | PASS |
+
+**54/54 checks above passed for source, control-plane configuration, rendered Home page and read-only database integrity.** This is not a 54/54 end-to-end transaction certification.
+
+## Remaining release acceptance gates
+
+The following actions still require tests that exercise real member/admin workflows or a real Android device. They remain **NOT TESTED**, not passed:
+
+1. Admin login with the configured ID and successful panel unlock.
+2. Add a dedicated test WhatsApp number through Admin.
+3. Duplicate-number rejection through the HTTP endpoint.
+4. Positive validation of a registered test number.
+5. Member account creation and password verification.
+6. Rejection of an unregistered number.
+7. Open a catalog item and select it as a member.
+8. Create invoice and confirm the amount equals admin fee only.
+9. Resume an existing unpaid invoice without duplication.
+10. Submit payment confirmation to `pending_review`.
+11. Admin approval of a test invoice.
+12. Admin rejection of a test invoice with mandatory reason.
+13. Confirm matching status in member and Admin history.
+14. Verify pending/approved payment blocks another gift selection.
+15. Verify rejected status allows a new invoice.
+16. Verify the same Admin ID on two separate devices.
+17. Real Android-device startup measurement, including CSS-only fallback when script execution is unavailable.
+
+The JavaScript-enabled mobile browser check is passing. The CSS-only browser timing check is still unconfirmed because the available Browser Rendering wait operation did not recognize CSS-only hidden state even on a minimal control fixture. Keep the custom domain `kado2027.my.id` on hold until the real Android and transaction acceptance gates have been completed.
