@@ -109,6 +109,73 @@ function normalizePhone(value) {
   else if (phone.startsWith("8")) phone = "62" + phone;
   return phone;
 }
+async function sha256Hex(value) {
+  const bytes = new TextEncoder().encode(String(value));
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return bytesToHex(new Uint8Array(digest));
+}
+async function pbkdf2(password, saltHex, iterations = PASSWORD_ITERATIONS) {
+  const saltValue = String(saltHex || "");
+  const rounds = Number(iterations);
+  if (!/^[a-f0-9]{32}$/i.test(saltValue) || !Number.isSafeInteger(rounds) || rounds < 1000 || rounds > 2000000) {
+    throw new Error("Parameter keamanan akun tidak valid.");
+  }
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(String(password)), "PBKDF2", false, ["deriveBits"]);
+  const salt = new Uint8Array(saltValue.match(/.{2}/g).map(byte => parseInt(byte, 16)));
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: rounds, hash: "SHA-256" }, key, 256);
+  return bytesToHex(new Uint8Array(bits));
+}
+function constantTimeEqual(left, right) {
+  const a = new TextEncoder().encode(String(left));
+  const b = new TextEncoder().encode(String(right));
+  let difference = a.length ^ b.length;
+  const length = Math.max(a.length, b.length);
+  for (let i = 0; i < length; i++) difference |= (a[i] || 0) ^ (b[i] || 0);
+  return difference === 0;
+}
+async function getSession(env, rawToken, requirePassword = false) {
+  const token = String(rawToken || "");
+  if (!/^[a-f0-9]{64}$/i.test(token)) return null;
+  const tokenHash = await sha256Hex(token.toLowerCase());
+  const session = await env.DB.prepare(
+    "SELECT token,phone,reference_id,ip_address,city_name,region_name,country_code,expires_at,password_verified_at FROM claim_sessions WHERE token=? LIMIT 1"
+  ).bind(tokenHash).first();
+  if (!session || Number(session.expires_at) <= Date.now()) return null;
+  if (requirePassword && !session.password_verified_at) return null;
+  return session;
+}
+async function findUnpaidInvoice(env, phone) {
+  return await env.DB.prepare(
+    "SELECT p.id,p.phone,p.reference_id,p.fee,p.status,p.reward_no,COALESCE(p.invoice_at,p.created_at) AS invoice_at,p.created_at,r.name,r.category,r.brand,r.target_value,r.image_url,r.specs_json FROM payments p LEFT JOIN rewards r ON r.no=p.reward_no WHERE p.phone=? AND p.status='unpaid' ORDER BY p.created_at DESC LIMIT 1"
+  ).bind(phone).first();
+}
+function invoicePayload(row, reused = false) {
+  if (!row) throw new Error("Invoice tidak tersedia.");
+  let specs = [];
+  try {
+    const parsed = JSON.parse(row.specs_json || "[]");
+    if (Array.isArray(parsed)) specs = parsed;
+  } catch (_) {}
+  return {
+    payment: {
+      id: row.id,
+      phone: row.phone,
+      reference_id: row.reference_id,
+      fee: row.fee,
+      status: row.status,
+      reward_no: row.reward_no,
+      invoice_at: row.invoice_at,
+      created_at: row.created_at,
+      name: row.name || "Hadiah",
+      category: row.category || "",
+      brand: row.brand || "",
+      target_value: row.target_value,
+      image_url: row.image_url || "",
+      specs
+    },
+    reused: Boolean(reused)
+  };
+}
 function bytesToHex(bytes) {
   return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
 }
@@ -142,7 +209,7 @@ async function adminRoute(request, env, url) {
     try {
       const saved = await env.DB.batch([
         env.DB.prepare("INSERT INTO registered_whatsapp(phone,active) VALUES(?,1)").bind(phone),
-        env.DB.prepare("INSERT INTO admin_audit(payment_id,action,note,admin_id) VALUES(?,?,?,?)").bind("WA:" + phone, "whatsapp_added", "Nomor WhatsApp ditambahkan sebagai peserta aktif.", ADMIN_ID)
+        env.DB.prepare("INSERT INTO admin_audit(payment_id,action,note,admin_id) VALUES(?,?,?,?)").bind("WA:" + phone, "whatsapp_added", "Nomor WhatsApp ditambahkan sebagai peserta aktif.", env.ADMIN_ID)
       ]);
       if (!saved || !saved[0] || !saved[0].meta || !saved[0].meta.changes) return jsonResponse({ error: "Nomor WhatsApp sudah tercatat." }, 409);
     } catch (error) {
@@ -172,9 +239,12 @@ async function adminRoute(request, env, url) {
     const note = String(body.note || "").trim().slice(0, 1000);
     if (!id || !["approved", "rejected"].includes(status)) return jsonResponse({ error: "Invoice atau status keputusan tidak valid." }, 400);
     if (status === "rejected" && !note) return jsonResponse({ error: "Alasan penolakan wajib diisi." }, 400);
-    const result = await env.DB.prepare("UPDATE payments SET status=?,admin_note=?,reviewed_at=CURRENT_TIMESTAMP,reviewed_by=? WHERE id=? AND status='pending_review'").bind(status, note || null, ADMIN_ID, id).run();
-    if (!result.meta?.changes) return jsonResponse({ error: "Pembayaran tidak ditemukan atau sudah ditinjau." }, 404);
-    await env.DB.prepare("INSERT INTO admin_audit(payment_id,action,note,admin_id) VALUES(?,?,?,?)").bind(id, status, note || null, ADMIN_ID).run();
+    const results = await env.DB.batch([
+      env.DB.prepare("UPDATE payments SET status=?,admin_note=?,reviewed_at=CURRENT_TIMESTAMP,reviewed_by=? WHERE id=? AND status='pending_review'").bind(status, note || null, env.ADMIN_ID, id),
+      env.DB.prepare("INSERT INTO admin_audit(payment_id,action,note,admin_id) SELECT ?,?,?,? WHERE changes()=1").bind(id, status, note || null, env.ADMIN_ID)
+    ]);
+    if (!results?.[0]?.meta?.changes) return jsonResponse({ error: "Pembayaran tidak ditemukan atau sudah ditinjau." }, 404);
+    if (!results?.[1]?.meta?.changes) throw new Error("Keputusan tidak dapat dicatat dalam audit.");
     return jsonResponse({ ok: true, status, status_label: statusLabel(status) });
   }
   if (path === "/api/admin/audit" && method === "GET") {
