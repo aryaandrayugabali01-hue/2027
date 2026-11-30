@@ -11,9 +11,9 @@ Evidence read directly from the GitHub and Cloudflare APIs:
 - GitHub repository permission for the connected primary identity: `admin=true`, `push=true`.
 - Initial Worker deployment: version `8a050896-8f2b-4e18-afb7-055336de51a8` (version 9), created `2026-11-30T20:04:05.399194Z`.
 - Exact initial source: 56,716 bytes, 383 lines; SHA-256 `98c0120503956bde8c60f4198584e3a21dfee14913679c53f205fe7fa6a29a5e` (matched the user-provided deployment hash).
-- After source reconciliation and product-detail fix, Worker version 10 `1cc12830-90df-44d4-959f-1b5a70a60769` was deployed at 100% traffic. Deployment ID: `31d62811-746b-4811-8e05-b938ae279b65`.
-- Version 10 source: 56,874 bytes; SHA-256 `78cb5ce392d5e0b4160ba06cd9ff364e21c0d0c34bb89eaf0acb86d787e788a3`. This hash was independently computed from both GitHub `main` and a fresh Cloudflare Worker source download; they match exactly.
-- Version 10 retains `DB` pointing to database ID `b99f76d4-e2e5-4284-a2c1-a5ae1184d4de`, plus `CF_ACCESS_TEAM_DOMAIN` and `CF_ACCESS_AUD`.
+- After source reconciliation and product-detail fix, Worker version 10 was deployed. On the user's later instruction that QRIS is display-only, versions 11–13 were deployed to the same Worker. Current active version is 13: `683731f1-e900-4afb-b121-d3597dc0b73d` at 100% traffic; deployment ID `26e0353e-1517-4b7a-8817-98030d3fc9ed`.
+- Current version 13 source: 55,762 bytes; SHA-256 `8e91a08125fcf5e72f45ddbbcc8d7a0cf59522540b2f5c75a549653de924c4cf`. The hash was independently computed from GitHub `main` and a fresh Cloudflare Worker source download; they match exactly.
+- Version 13 retains `DB` pointing to database ID `b99f76d4-e2e5-4284-a2c1-a5ae1184d4de`, plus `CF_ACCESS_TEAM_DOMAIN` and `CF_ACCESS_AUD`.
 - Existing Worker runtime variables: `CF_ACCESS_TEAM_DOMAIN` and `CF_ACCESS_AUD`; values are kept in Cloudflare and not copied into source control.
 - Compatibility date: `2026-11-30`; compatibility flag: `nodejs_compat`.
 
@@ -61,7 +61,9 @@ No test participant, account, session, invoice, payment decision or audit row re
 - Member session lifetime is 30 minutes.
 - Invoice creation reads `admin_fee` from the selected reward record.
 - QRIS is mapped by reward number; placeholder rendering contains the required non-payment disclaimer.
-- Confirmation endpoint returns HTTP 409 while all 27 original QRIS assets are not uploaded.
+- QRIS is display-only. The health, invoice creation and payment-confirmation source paths do not query `qris_assets` and do not depend on QRIS upload count or status.
+- The user invoice still displays a clearly labeled illustration: `ILUSTRASI QRIS – BELUM UNTUK PEMBAYARAN`. The upload screen is optional visual-asset management only.
+- Manual payment confirmation can move an invoice into `pending_review` regardless of the QRIS image; admin review remains the authoritative decision.
 - Admin API includes participant management, pending payments, payment history/details, approval/rejection, required rejection reason, audit history and QRIS image upload.
 - Admin backend verifies Cloudflare Access JWT and requires `X-Admin-ID: kukuruyuk`.
 
@@ -76,7 +78,7 @@ The existing Access application was read back from Cloudflare:
 - Session duration: 12 hours.
 - Backend source independently validates JWT signature, issuer, audience, expiration and not-before time.
 
-The configuration was re-read after version 10 deployment and is still intact. A real interactive browser login and a live admin request have not yet been completed.
+The configuration was re-read after version 13 deployment and is still intact. A real interactive browser login and a live admin request have not yet been completed.
 
 ## Pending verification / release gate
 
@@ -90,11 +92,11 @@ The execution environment could read Cloudflare control-plane APIs and D1, but c
 - Admin upload, approve/reject, and Profile synchronization using a temporary test payment.
 - Cleanup after those live end-to-end tests.
 
-The source inspection, GitHub-to-Worker hash match, D1 simulations and Cloudflare binding readback do not replace live HTTP/browser tests. Public Worker requests could not be executed from the current tool environment; both direct Worker URL access attempts were blocked before reaching the Worker.
+The source inspection, GitHub-to-Worker hash match, read-only D1 checks and Cloudflare binding readback do not replace live HTTP/browser tests. Public Worker requests could not be executed from the current tool environment; direct Worker URL access attempts were blocked before reaching the Worker. A larger 27-invoice SQL simulation was not executed in this turn; the earlier 10/10 D1 simulation remains the completed database-flow test.
 
 ## Release recommendation
 
-**Do not connect `kado2027.my.id` yet.** First complete live API/browser testing against the already deployed version 10, then obtain and verify the 27 original QRIS images. Real payment confirmation must remain disabled until all 27 authentic QRIS files are supplied and individually checked against their mapped fee.
+**Do not connect `kado2027.my.id` yet.** Complete live API/browser testing against the already deployed version 13. QRIS images are not a release requirement and are not part of transaction validation. The displayed placeholder remains clearly marked as not payable; payment status is managed through manual admin review.
 
 ## Catalog reconciliation confirmed by project owner
 
@@ -106,7 +108,7 @@ The supplied `katalog_27_pilihan_hadiah_biaya_admin_revisi.zip` and D1 record `r
 - Reference price: Rp5.150.000
 - Admin fee: Rp425.000
 
-The project owner explicitly confirmed that **No. 16 remains Dom Pérignon**. The ZIP and D1 therefore agree with the approved selection. The previously reported No. 16 catalog mismatch is resolved; no product data change is required. Price remains a reference, not a guaranteed checkout price.
+The project owner explicitly confirmed that **No. 16 remains Dom Pérignon**. The ZIP and D1 therefore agree with the approved selection. No. 16 is not a blocker; no product data change is required. Price remains a reference, not a guaranteed checkout price.
 
 
 ## Deployment verification — Worker version 10
@@ -121,3 +123,27 @@ The project owner explicitly confirmed that **No. 16 remains Dom Pérignon**. Th
 ## Project-owner confirmation for reward 16
 
 The supplied ZIP and D1 both list `Dom Pérignon Vintage 2013 Champagne 750ml`, category `Minuman beralkohol`, brand `Dom Pérignon`, reference price Rp5.150.000 and admin fee Rp425.000. The project owner confirmed that this is the intended selection. No. 16 is therefore not a release blocker.
+
+
+## QRIS scope decision and version 13 deployment
+
+The project owner explicitly instructed that QRIS is an illustrative image only and must not influence any application workflow. Accordingly:
+
+- QRIS uploads are optional display assets, not a release dependency.
+- The invoice page always labels the illustration `ILUSTRASI QRIS – BELUM UNTUK PEMBAYARAN`.
+- The admin QRIS tab is optional image management only.
+- `/api/health`, `/api/payments/create`, and `/api/payments/confirm` no longer query `qris_assets`.
+- Manual payment confirmation and admin review work independently of whether an image was uploaded.
+
+Version 13 release verification:
+
+- Active version: `683731f1-e900-4afb-b121-d3597dc0b73d`, version number 13, 100% traffic.
+- Deployment ID: `26e0353e-1517-4b7a-8817-98030d3fc9ed`.
+- Source SHA-256 from GitHub `main` and Cloudflare production download: `8e91a08125fcf5e72f45ddbbcc8d7a0cf59522540b2f5c75a549653de924c4cf` (exact match).
+- Static source checks passed: health endpoint independent of QRIS, invoice creation independent of QRIS, confirmation endpoint independent of QRIS, no 27-upload gate, and clear display-only wording.
+- Cloudflare version 13 bindings verified: `DB` (existing D1 ID unchanged), `CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD`.
+- Post-deployment D1 read-only check: 27 rewards, 27 QRIS visual slots, 0 uploaded images, 0 fee errors, and 0 test data rows.
+
+## Remaining release checks
+
+Interactive login and live API/browser tests through Android Chrome remain unverified because the public Worker URL was not accessible to the available execution environment. This is the remaining evidence gap before connecting `kado2027.my.id`; authentic QRIS images are not required.
