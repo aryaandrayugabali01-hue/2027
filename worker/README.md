@@ -34,7 +34,7 @@ No Cloudflare Access application, JWT, email allow-list, IP allow-list, or devic
 | GET | `/api/rewards` | 27 reward catalog records (public display fields only) |
 | POST | `/api/validate` | Validate active registered WhatsApp |
 | POST | `/api/auth/password` | Create or verify member password |
-| POST | `/api/payments/create` | Create invoice using the selected admin fee |
+| POST | `/api/payments/create` | Create an invoice using the selected reward value and admin fee |
 | POST | `/api/payments/confirm` | Submit payment for manual review |
 | POST | `/api/profile` | Read current member payment status |
 | GET | `/qris/:giftNo` | Serve mapped QRIS image or clearly marked placeholder |
@@ -61,11 +61,11 @@ The only admin write operations are adding a WhatsApp number and approving/rejec
 
 ## Payment and QRIS safeguards
 
-- Invoice amount is the admin fee only.
+- Invoice total is `reward.target_value + payments.fee`. The `payments.fee` field stores the admin-fee component; the full invoice total is derived and shown separately in the member invoice, Profile, admin pending list, payment history and invoice detail.
 - Fee formula: `Rp50.000 + (gift number - 1) × Rp25.000`.
-- QRIS records remain fixed display slots; the Worker always returns a generated illustration.
+- QRIS records remain fixed display slots; the Worker always returns a generated illustration. The invoice displays that illustration, and it shows the same full invoice total for context only.
 - The image states: **ILUSTRASI QRIS – BELUM UNTUK PEMBAYARAN**.
-- QRIS does not influence health, invoice creation, payment confirmation, manual admin review, or Profile status.
+- The QRIS image always contains the warning **ILUSTRASI QRIS – BELUM UNTUK PEMBAYARAN**. It does not initiate or verify payment and does not influence health, invoice creation, payment confirmation, manual admin review, or Profile status.
 - Manual admin approval/rejection is the payment-verification workflow; no automatic QRIS validation or payment gateway is used.
 - At most one `unpaid` invoice can exist per WhatsApp number. Repeated or concurrent invoice requests resume the existing invoice; a rejected transaction allows a new invoice.
 
