@@ -50,7 +50,7 @@ async function loadProfile(){if(!token){$("profileInfo").textContent="Login untu
 $("browseGifts").onclick=()=>show("gifts");$("openLogin").onclick=()=>openMemberModal("login");$("profileLogin").onclick=()=>openMemberModal("profile");$("checkIdentity").onclick=checkIdentity;$("memberContinue").onclick=submitMember;$("closeMemberModal").onclick=()=>$("memberModal").classList.remove("open");$("confirmPayment").onclick=confirmPayment;$("backToGifts").onclick=()=>show("gifts");$("search").oninput=renderProducts;$("category").onchange=renderProducts;document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>show(b.dataset.tab));
 async function startApp(){const screen=$("bootScreen");try{await Promise.race([Promise.all([api("/api/health"),loadProducts()]),new Promise(resolve=>setTimeout(resolve,4500))]);$("bootStatus").textContent="Aplikasi siap digunakan"}catch(e){$("bootStatus").textContent="Aplikasi dibuka dengan koneksi terbatas"}await new Promise(resolve=>setTimeout(resolve,300));screen.classList.add("fade-out");await new Promise(resolve=>setTimeout(resolve,360));screen.remove()}startApp();
 })();
-</script></body></html>`;`;
+</script></body></html>`;
 
 const ADMIN_PAGE = `<!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080a0a"><title>Admin · Global Distribution 2027</title><style>
@@ -77,7 +77,7 @@ async function loadAudit(){try{const r=await call("/api/admin/audit");$("auditLi
 async function refreshAll(){await Promise.all([loadPhones(),loadPayments(),loadAudit()])}
 $("adminLoginBtn").onclick=unlockAdmin;$("adminId").addEventListener("keydown",e=>{if(e.key==="Enter")unlockAdmin()});document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
 })();
-</script></body></html>`;`;
+</script></body></html>`;
 
 function jsonResponse(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), {
