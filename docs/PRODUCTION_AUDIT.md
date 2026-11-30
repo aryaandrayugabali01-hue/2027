@@ -237,3 +237,65 @@ The visitor IP/city notice is displayed in the identity form before the user sub
 - Existing Cloudflare Access app still protects `/admin*` and `/api/admin/*`, allow email `aryaandrayugabali01@gmail.com`.
 
 The available web inspection client could not open the public `/api/health` URL. Real Android browser flow and interactive Cloudflare Access login therefore remain user-side acceptance checks before connecting `kado2027.my.id`.
+
+
+## Final admin-scope and invoice-safety deployment — Worker version 18
+
+On 1 December 2026, the production Worker was updated in place. No new Worker, database, repository, or domain was created.
+
+### Source and deployment
+
+- Repository: `aryaandrayugabali01-hue/2027`, branch `main`.
+- Source commit: `51de87b40ad440b3908ff3cf812e26d52a40d90c`.
+- Source blob for `worker/src/index.js`: `353b9732ed9114b49297c5e6898dd9a14e4d8fd0`.
+- Worker: `global-distribution-2027`.
+- Worker version: `18`.
+- Version ID: `ef5f94d4-b992-4b46-9c89-b57999a52afe`.
+- Deployment ID: `007f15f1-55c8-4391-a268-dbe8461bee26`.
+- Traffic allocation: `100%`.
+- A fresh Worker source download was converted to a Git blob SHA and matched the GitHub `main` source blob exactly.
+
+### Admin permission boundary
+
+- Restored the admin UI form and backend `POST /api/admin/whatsapp` to add a new WhatsApp number.
+- Number normalization supports Indonesian local input and international country-code digits; server-side format validation and database uniqueness reject invalid or duplicate numbers.
+- The number insert and `admin_audit` event are submitted in one D1 batch.
+- Approval/rejection remains restricted to `POST /api/admin/review`; rejection requires a reason and the decision is recorded in `admin_audit`.
+- Participant data, rewards, invoices, payments and audit history are read-only.
+- Admin backend has no route for deleting/deactivating a WhatsApp number, changing rewards, or uploading/changing QRIS. The old upload data path is not used by the public QRIS route; it always serves the explicit illustration.
+- The admin panel includes a read-only 27-reward catalog view.
+
+### Member and invoice safeguards
+
+- The location notice now explicitly says city is an IP-based estimate, not a precise physical address.
+- Invoice creation returns an existing unpaid invoice for continuation rather than making a second invoice.
+- The payment confirmation handler permits the same authenticated phone to resume/confirm an unpaid invoice after a fresh member session.
+- A partial unique D1 index, `idx_payments_one_unpaid_per_phone`, enforces at most one unpaid invoice for each phone, including concurrent submissions.
+- Pending-review and approved transactions continue to lock selection. Rejected transactions do not permanently lock the member.
+- QRIS always renders `ILUSTRASI QRIS – BELUM UNTUK PEMBAYARAN` and does not influence invoice or review status.
+
+### Cloudflare configuration verification
+
+- Existing D1 binding `DB` still points to `b99f76d4-e2e5-4284-a2c1-a5ae1184d4de`.
+- Existing `CF_ACCESS_TEAM_DOMAIN` and `CF_ACCESS_AUD` values remain bound.
+- Added `CF_ACCESS_ADMIN_EMAIL=aryaandrayugabali01@gmail.com`; Worker JWT verification now requires and compares this exact email claim.
+- Access application `Global Distribution 2027 Admin` remains on `/admin*` and `/api/admin/*`, with an exact-email allow policy and 12-hour session.
+- Compatibility date remains `2026-11-30`; `nodejs_compat` remains enabled.
+
+### D1 readback and checks
+
+- `rewards`: 27.
+- `qris_assets`: 27 slots; uploaded image count: 0.
+- `registered_whatsapp`: 1.
+- `member_accounts`: 0.
+- `claim_sessions`: 2.
+- `payments`: 0.
+- `admin_audit`: 0.
+- The new partial unique unpaid-invoice index was applied and read back from `sqlite_master`.
+- Pre-migration duplicate-unpaid query returned zero rows.
+- Static syntax checks passed for the Worker module and both embedded member/admin scripts. Static source assertions passed for the add-phone UI/API, audit event, approval/rejection controls, required rejection reason, read-only reward view, QRIS illustration-only handler, strict Access email validation, invoice reuse, and absence of prohibited admin mutation SQL/routes.
+- No test participants or invoices were inserted. Existing participant and historical session data were preserved.
+
+### Verification still outstanding
+
+The available public web inspection client could not access `/api/health` on the Worker URL. The source, deployment, Access application, binding, D1 schema and row counts were verified through GitHub/Cloudflare control-plane APIs, but the following live checks remain unconfirmed: interactive Cloudflare Access login, admin UI use on Android, POST add-number success/duplicate HTTP responses, real approve/reject HTTP flows, and end-to-end member invoice resumption. Do not treat those live HTTP/browser tests as passed. The planned domain `kado2027.my.id` remains unconnected pending Android acceptance testing.
