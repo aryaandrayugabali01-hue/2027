@@ -83,7 +83,7 @@ A rejection requires a non-empty reason. Review decisions are written to `admin_
 
 ## Deployment note
 
-The `wrangler.toml` points to the existing Worker and existing D1 database. Keep the two existing Access variables in the Cloudflare Worker settings during deployment, then verify the Worker settings and version binding list after publishing. Latest production deployment is Worker version 15 (`f857cb59-c1ec-42ec-afb7-774a9fa9915d`), deployment `eb64dd77-58a1-48f3-87bb-eed951e6ec32`, with 100% traffic. Cloudflare readback confirms the existing D1 and both Access variables remain bound. Live browser/API acceptance testing is still pending.
+The `wrangler.toml` points to the existing Worker and existing D1 database. Keep the two existing Access variables in the Cloudflare Worker settings during deployment, then verify the Worker settings and version binding list after publishing. Latest production deployment is Worker version 16 (`b5e992f7-bd6c-43cd-899b-7a6fdb4652da`), deployment `7ad10b81-3a3c-43a3-a5db-3052b6afe07c`, with 100% traffic. Cloudflare readback confirms the existing D1 and both Access variables remain bound. Live browser/API acceptance testing is still pending.
 
 
 ## Member navigation, startup loading and admin ID
@@ -93,3 +93,26 @@ The `wrangler.toml` points to the existing Worker and existing D1 database. Keep
 - Once Cloudflare Access has admitted the admin to `/admin`, the app asks for the Admin ID before revealing the dashboard.
 - Admin API authorization still requires both the exact `X-Admin-ID: kukuruyuk` and a valid Cloudflare Access JWT. The Cloudflare Access rule continues to protect `/admin*` and `/api/admin/*`.
 - The public health route returns product count, QRIS display-slot count, uploaded display-image count and `payment_confirmation_enabled: true`. QRIS is not used as a condition for invoice or payment review.
+
+
+## Member selection eligibility
+
+- The product catalog is public and can be browsed without login.
+- The member selection action requires an active registered WhatsApp number or an existing member account.
+- After validation/account login, selection is allowed only while no payment for that phone is in `pending_review` or `approved` status.
+- The same eligibility condition is enforced on the server during invoice creation. An unpaid invoice or a rejected payment does not permanently block selection.
+- The participant-supplied reference ID is stored/displayed; it is not checked against a master ID list because no such directory exists in the current schema.
+
+## Visitor IP and approximate city
+
+- The Worker captures `CF-Connecting-IP` and Cloudflare request metadata `request.cf.city`, `request.cf.region`, and `request.cf.country` during WhatsApp validation.
+- The values are stored on the member session and copied to each created invoice.
+- Admin participant/payment views show IP and estimated city/region/country. Historical sessions from before Worker version 16 have no location snapshot.
+- IP geolocation estimates a city; it does not identify a precise street address.
+
+## Admin permissions
+
+- Participants, payment history, invoice details and audit history are read-only.
+- The only admin write endpoint is `POST /api/admin/review` for approve/reject. Reject requires a reason.
+- Admin UI/API no longer provides participant create/toggle or QRIS upload controls.
+- D1 migration `migrations/0003_ip_city_tracking.sql` adds IP and location fields to sessions and payments.
