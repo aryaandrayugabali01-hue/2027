@@ -31,7 +31,7 @@ No Cloudflare Access application, JWT, email allow-list, IP allow-list, or devic
 |---|---|---|
 | GET | `/` | Member Home, gifts, invoice and Profile |
 | GET | `/api/health` | Worker and D1 health summary |
-| GET | `/api/rewards` | 27 reward catalog records |
+| GET | `/api/rewards` | 27 reward catalog records (public display fields only) |
 | POST | `/api/validate` | Validate active registered WhatsApp |
 | POST | `/api/auth/password` | Create or verify member password |
 | POST | `/api/payments/create` | Create invoice using the selected admin fee |
@@ -79,7 +79,7 @@ The only admin write operations are adding a WhatsApp number and approving/rejec
 
 ## Deployment note
 
-The `wrangler.toml` points to the existing Worker and existing D1 database. Deployments retain the `DB` binding and the existing `ADMIN_ID` secret-text binding; no Cloudflare Access variables or Access application are used for admin routes. Latest production deployment is Worker version 21 (`959ac465-fd52-429f-9ff6-5c2d8dcf644b`), deployment `545acadf-f80f-47aa-9408-076c617ab036`, with 100% traffic. Cloudflare readback confirms both existing bindings remain present. Version 21 restores the missing token/password/session and invoice helper functions, uses `env.ADMIN_ID` consistently for administrative writes, and makes payment status updates plus audit insertion atomic. Live browser/API acceptance testing is still pending.
+The `wrangler.toml` points to the existing Worker and existing D1 database. Deployments retain the `DB` binding and the existing `ADMIN_ID` secret-text binding; no Cloudflare Access variables or Access application are used for admin routes. Latest production deployment is Worker version 22 (`8d057b76-01d4-47b8-873e-b7d9cac8d243`), deployment `9b5cefa7-4fcb-4762-b263-811597f4878b`, with 100% traffic. Cloudflare readback confirms both existing bindings remain present. Versions 21–22 restore missing token/password/session and invoice helper functions, use `env.ADMIN_ID` consistently for administrative writes, make payment status updates plus audit insertion atomic, handle catalog-load failures, and restrict the public catalog response to the fields used by the member and admin displays. Live browser/API acceptance testing is still pending.
 
 
 ## Member navigation, startup loading and admin ID
