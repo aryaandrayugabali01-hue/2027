@@ -172,3 +172,52 @@ Deployment evidence:
 Static validation on the deployed source passed: Worker module syntax, member script syntax, admin script syntax, unique page element IDs, no missing direct element references, balanced HTML structure, Admin ID validation, Cloudflare JWT validation, and QRIS-independent confirmation logic. D1 read-only state: 27 rewards, 27 QRIS slots, 0 uploaded QRIS images, 0 active WhatsApp participants, 0 member accounts, 0 payments and 0 admin audit entries.
 
 Live public HTTP/API execution, actual Cloudflare Access sign-in and Android browser interaction are not confirmed from this environment. The user-provided earlier health output showed `payment_confirmation_enabled: false`; the deployed source now returns `true`, but the public response still needs an on-device refresh/verification. No real QRIS images are required.
+
+
+## Member eligibility, IP/city logging and Worker version 16
+
+The project owner's latest requirements were implemented on the existing source and production Worker:
+
+### Reward selection and payment eligibility
+
+- The 27-item catalog remains publicly viewable without login.
+- The member CTA is a login gate until a member validates a WhatsApp number and completes the account/password flow.
+- Eligibility is granted to an active registered WhatsApp number or an existing member account.
+- Gift selection is blocked when the member has a payment with status `pending_review` or `approved`.
+- A prior `unpaid` invoice or a `rejected` payment does not permanently block selection.
+- The same rule is enforced server-side. Invoice creation uses a conditional `INSERT ... SELECT ... WHERE NOT EXISTS` check to prevent a second invoice after a submitted or approved payment, including concurrent requests.
+- The ID/reference typed by the member is stored as supplied and displayed in the invoice/admin. No master reference-ID directory exists in the current schema, so only the WhatsApp allow-list / existing account is eligibility-validated.
+
+### IP address and approximate city
+
+- At `/api/validate`, the Worker reads the visitor IP from Cloudflare's `CF-Connecting-IP` request header and location data from `request.cf.city`, `request.cf.region`, and `request.cf.country`.
+- IP/city/region/country are stored in `claim_sessions` and copied into `payments` at invoice creation.
+- The read-only participant table displays the latest captured IP, reference ID, estimated city/region/country and last validation time.
+- Pending payment cards, payment history and invoice details in admin also show the IP and estimated location recorded for that invoice.
+- The member form discloses that IP and approximate city are recorded and visible to the administrator.
+- City is IP geolocation, not a physical street address. Existing sessions created before this deployment have no IP/city values and display as unavailable until the participant validates again.
+
+### Admin permissions
+
+- Participant data, payment history, invoice details and audit history are read-only.
+- The only admin write action exposed in the admin API is `POST /api/admin/review`, restricted to approval or rejection. Rejection requires a reason.
+- Admin participant creation/status changes and QRIS image upload endpoints are removed from the admin API/page.
+- QRIS remains display-only and has no role in member eligibility or payment decisions.
+
+### D1 migration and release evidence
+
+- Migration file: `worker/migrations/0003_ip_city_tracking.sql`.
+- D1 columns verified: `ip_address`, `city_name`, `region_name`, and `country_code` on both `claim_sessions` and `payments`.
+- Worker version: `16`.
+- Active version ID: `b5e992f7-bd6c-43cd-899b-7a6fdb4652da`.
+- Deployment ID: `7ad10b81-3a3c-43a3-a5db-3052b6afe07c`.
+- Traffic allocation: `100%`.
+- GitHub source blob: `aaa166ba7e511dd91d2f104938f8c161c24a37bf`; a Cloudflare script download contained the exact GitHub source content.
+- Existing bindings retained: `DB` (database ID unchanged), `CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD`.
+- Cloudflare Access remains attached to `/admin*` and `/api/admin/*`, allow policy restricted to `aryaandrayugabali01@gmail.com`, session duration 12 hours.
+
+Read-only D1 state after deployment: 27 rewards, 1 active WhatsApp participant, 0 member accounts, 2 prior claim sessions (0 with historical IP/city, as they predate version 16), 0 invoices and 0 pending/approved payments. The existing participant rows and prior session history were preserved.
+
+Static checks passed for Worker syntax, member/admin script syntax, unique element IDs, no missing direct element references, public catalog, member eligibility gating, atomic payment gate, IP/city capture, admin IP/city display and read-only admin permissions. Admin participant/payment SQL queries executed successfully against the existing D1 schema.
+
+The public Worker health URL remains inaccessible to the available web inspection environment; live browser/API verification, real Cloudflare Access sign-in and Android interaction remain unconfirmed. The user should verify the new flow on Android before connecting `kado2027.my.id`.
