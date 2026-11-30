@@ -733,7 +733,7 @@ This verifies the production browser flow through Home and catalog on a simulate
 - Production member page returned HTTP 200 in Cloudflare Browser Rendering at 390 × 844 mobile viewport.
 - Page title was `Global Distribution 2027`; Home CTA `Cek Hadiah Saya` and deferred same-origin `/app.js` tag were present.
 - With JavaScript enabled, Browser Rendering confirmed that `#bootScreen` became hidden within a 2,000 ms selector wait.
-- A separate JavaScript-disabled CSS-animation test could not be certified by this Browser Rendering interface: `waitForSelector(hidden)` also timed out on a minimal CSS-only animation fixture. This result is a limitation of the test method, not evidence that the production CSS did or did not hide the splash. The CSS declaration and timing are source-verified, but the CSS-only real-device behavior remains outstanding.
+- With all JavaScript disabled, a mobile screenshot at the 1,750 ms checkpoint after `DOMContentLoaded` showed the Home screen and `Cek Hadiah Saya` button with no splash overlay. This visually verifies the independent CSS fallback below the two-second target in the simulated mobile browser. The `waitForSelector(hidden)` operation did not detect CSS-only hidden state (it also timed out on a minimal CSS-animation control fixture), so the screenshot was used as the runtime evidence.
 - Read-only D1 checks returned:
   - 27 rewards; no missing brand, image, valid JSON specifications, fit, package information, or warranty fields.
   - 27 QRIS illustration slots; all 27 remain placeholders and 0 are uploaded.
@@ -825,6 +825,6 @@ The following actions still require tests that exercise real member/admin workfl
 14. Verify pending/approved payment blocks another gift selection.
 15. Verify rejected status allows a new invoice.
 16. Verify the same Admin ID on two separate devices.
-17. Real Android-device startup measurement, including CSS-only fallback when script execution is unavailable.
+17. Real Android-device startup measurement on the user's physical Android device (simulated mobile browser startup paths have passed).
 
-The JavaScript-enabled mobile browser check is passing. The CSS-only browser timing check is still unconfirmed because the available Browser Rendering wait operation did not recognize CSS-only hidden state even on a minimal control fixture. Keep the custom domain `kado2027.my.id` on hold until the real Android and transaction acceptance gates have been completed.
+Both startup paths are verified in simulated mobile browser testing: JavaScript-enabled dismissal passed a 2,000 ms hidden-selector wait, and the all-JavaScript-disabled screenshot showed Home with no splash at the 1,750 ms checkpoint. Keep the custom domain `kado2027.my.id` on hold until the real Android-device and transaction acceptance gates have been completed.
