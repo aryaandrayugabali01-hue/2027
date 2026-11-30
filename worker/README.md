@@ -27,6 +27,8 @@ No Cloudflare Access application, JWT, email allow-list, IP allow-list, or devic
 
 ## User endpoints
 
+The member HTML loads its application logic from same-origin `GET /app.js` (served as `application/javascript`; same-origin is allowed by the page CSP). A CSS startup fail-safe hides the boot overlay after nine seconds if the startup script does not finish.
+
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/` | Member Home, gifts, invoice and Profile |
@@ -79,7 +81,7 @@ The only admin write operations are adding a WhatsApp number and approving/rejec
 
 ## Deployment note
 
-The `wrangler.toml` points to the existing Worker and existing D1 database. Deployments retain the `DB` binding and the existing `ADMIN_ID` secret-text binding; no Cloudflare Access variables or Access application are used for admin routes. Latest production deployment is Worker version 22 (`8d057b76-01d4-47b8-873e-b7d9cac8d243`), deployment `9b5cefa7-4fcb-4762-b263-811597f4878b`, with 100% traffic. Cloudflare readback confirms both existing bindings remain present. Versions 21–22 restore missing token/password/session and invoice helper functions, use `env.ADMIN_ID` consistently for administrative writes, make payment status updates plus audit insertion atomic, handle catalog-load failures, and restrict the public catalog response to the fields used by the member and admin displays. Live browser/API acceptance testing is still pending.
+The `wrangler.toml` points to the existing Worker and existing D1 database. Deployments retain the `DB` binding and the existing `ADMIN_ID` secret-text binding; no Cloudflare Access variables or Access application are used for admin routes. Latest production deployment is Worker version 25 (`62893a81-f001-4add-a6c7-87085cf8e83e`), deployment `8a1a18bd-ec56-4f1e-ae12-cd5d999310d5`, with 100% traffic. Cloudflare readback confirms both existing bindings remain present. Version 24 enforces the admin-fee-only invoice rule. Version 25 serves the member application script from the same-origin `/app.js` endpoint rather than embedding the large inline script, and adds a CSS fail-safe to dismiss the startup screen after nine seconds if JavaScript startup does not complete. Mobile viewport browser acceptance: startup reached Home and the `Cek Hadiah Saya` action opened the 27-item catalog; real Android user-device acceptance is still pending.
 
 
 ## Member navigation, startup loading and admin ID
