@@ -294,7 +294,8 @@ On 1 December 2026, the production Worker was updated in place. No new Worker, d
 - The new partial unique unpaid-invoice index was applied and read back from `sqlite_master`.
 - Pre-migration duplicate-unpaid query returned zero rows.
 - Static syntax checks passed for the Worker module and both embedded member/admin scripts. Static source assertions passed for the add-phone UI/API, audit event, approval/rejection controls, required rejection reason, read-only reward view, QRIS illustration-only handler, strict Access email validation, invoice reuse, and absence of prohibited admin mutation SQL/routes.
-- No test participants or invoices were inserted. Existing participant and historical session data were preserved.
+- D1 smoke tests confirmed: temporary WhatsApp insertion succeeds, duplicate phone insertion is rejected by the unique constraint, a second `unpaid` invoice is rejected by the partial unique index, and a new `unpaid` invoice is allowed after the prior payment is `rejected`. These are database-level checks, not live HTTP handler tests.
+- All temporary smoke-test rows were deleted. Post-cleanup readback found 0 test participant rows, 0 `GD27-SMOKE-*` payments and 0 matching test audit rows. Final D1 counts returned to 27 rewards, 1 participant, 0 accounts, 2 sessions, 0 payments and 0 audit entries. The pre-existing participant and sessions were preserved.
 
 ### Verification still outstanding
 
