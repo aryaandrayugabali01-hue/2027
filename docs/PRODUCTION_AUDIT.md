@@ -300,3 +300,51 @@ On 1 December 2026, the production Worker was updated in place. No new Worker, d
 ### Verification still outstanding
 
 The available public web inspection client could not access `/api/health` on the Worker URL. The source, deployment, Access application, binding, D1 schema and row counts were verified through GitHub/Cloudflare control-plane APIs, but the following live checks remain unconfirmed: interactive Cloudflare Access login, admin UI use on Android, POST add-number success/duplicate HTTP responses, real approve/reject HTTP flows, and end-to-end member invoice resumption. Do not treat those live HTTP/browser tests as passed. The planned domain `kado2027.my.id` remains unconnected pending Android acceptance testing.
+
+
+## Admin authentication simplification — Worker version 20
+
+On 1 December 2026, the project owner clarified that the admin panel must ask only for Admin ID `kukuruyuk`, without binding to an email, Cloudflare Access identity, JWT, device, IP address or other identity condition. This supersedes the earlier Access/email requirement for admin routes.
+
+### Source and active deployment
+
+- Repository: `aryaandrayugabali01-hue/2027`, branch `main`.
+- Source commit: `a1f4b38cdec85c0dfa440d86bfba16eca2b1bd31`.
+- Source blob: `51723f52c0e621fcb917008a1abe8b8997fc2629`.
+- Worker version: `20`.
+- Active version ID: `64ad096c-1038-44df-aab5-c46c986dedb0`.
+- Deployment ID: `2f1e2ec3-d60f-417d-a5f4-9405443fd529`.
+- Traffic: `100%`.
+- Production source was read back from Cloudflare and its Git blob SHA-1 matched the exact blob SHA on GitHub `main`.
+
+### Authentication change
+
+- `/admin` no longer checks for a Cloudflare Access JWT.
+- Every `/api/admin/*` route validates only the exact `X-Admin-ID` value against the Worker `ADMIN_ID` secret binding.
+- The Admin ID literal was removed from public source code; Cloudflare stores it as a `secret_text` binding.
+- Removed Cloudflare Access application `Global Distribution 2027 Admin` (ID `1690dd46-4f09-4a4c-aea9-475e72faeae1`), which previously protected `/admin*` and `/api/admin/*` with an email allow-list.
+- Cloudflare Access application list now returns zero applications.
+- Worker runtime bindings now contain only `DB` and `ADMIN_ID` (`secret_text`). No `CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD`, or `CF_ACCESS_ADMIN_EMAIL` binding remains.
+- The admin login interface continues to display only one field: Admin ID. A successful ID check unlocks the dashboard; the same ID is sent with administrative API requests.
+- Anyone who knows the ID can access the admin panel and authorized admin API from any device/location. This is the requested access model.
+
+### Admin functions retained
+
+- Add a new WhatsApp number with normalization, format validation and duplicate prevention.
+- Approve a pending transaction.
+- Reject a pending transaction with a required reason.
+- View participants, gift catalog, invoice details, transaction history and admin audit history.
+- No admin API/UI operation deletes or disables participants, edits/removes rewards, or uploads/changes QRIS.
+
+### Production configuration readback
+
+- Existing D1 `DB` binding still points to `b99f76d4-e2e5-4284-a2c1-a5ae1184d4de`.
+- `ADMIN_ID` is present as a `secret_text` Worker binding.
+- `CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD`, and `CF_ACCESS_ADMIN_EMAIL` are absent from Worker bindings.
+- Cloudflare Access application list: 0.
+- Compatibility date: `2026-11-30`; compatibility flag: `nodejs_compat`.
+- D1 state remained: 27 rewards, 27 QRIS slots, 1 registered WhatsApp number, 0 member accounts, 2 sessions, 0 invoices and 0 admin audit rows.
+
+### Verification status
+
+GitHub/Cloudflare source identity, active 100% deployment, Worker bindings, Access application removal and D1 counts were verified through the control-plane APIs. Source/module syntax checks and embedded member/admin script syntax checks passed before deployment. Live HTTP login with the Admin ID, cross-device browser access, add-number API calls and approve/reject API calls have not been verified from this environment; these remain acceptance checks. Do not treat live HTTP/browser tests as passed.
