@@ -288,8 +288,8 @@ async function handle(request, env) {
     return htmlResponse(ADMIN_PAGE);
   }
   if (url.pathname === "/api/health" && request.method === "GET") {
-    const counts = await env.DB.prepare("SELECT (SELECT COUNT(*) FROM rewards) AS products,(SELECT COUNT(*) FROM qris_assets) AS qris_slots,(SELECT COUNT(*) FROM qris_assets WHERE status='uploaded') AS qris_uploaded").first();
-    return jsonResponse({ ok: true, db: "connected", ...counts, payment_confirmation_enabled: true, qris_display_only: true, payment_verification: "manual_admin" });
+    const counts = await env.DB.prepare("SELECT COUNT(*) AS products FROM rewards").first();
+    return jsonResponse({ ok: true, db: "connected", products: counts.products, payment_confirmation_enabled: true, manual_payment_verification: "admin", qris_display_only: true });
   }
   if (url.pathname.startsWith("/api/admin/")) return adminRoute(request, env, url);
   const qrisRoute = url.pathname.match(/^\/qris\/(\d{1,2})$/);
