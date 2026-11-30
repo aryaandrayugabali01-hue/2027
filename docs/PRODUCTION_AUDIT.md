@@ -147,3 +147,28 @@ Version 13 release verification:
 ## Remaining release checks
 
 Interactive login and live API/browser tests through Android Chrome remain unverified because the public Worker URL was not accessible to the available execution environment. This is the remaining evidence gap before connecting `kado2027.my.id`; authentic QRIS images are not required.
+
+
+## UX correction and Worker version 15 deployment
+
+On 2026-12-01, the member and admin entry flows were refined in the existing Worker source:
+
+- Added a premium dark startup/loading screen. Startup health polling is capped at five seconds so a slow connection does not leave the screen spinning indefinitely.
+- Home, Hadiah and Profile tabs remain navigable. Before member validation, Hadiah and Profile display an actionable WhatsApp-validation gate rather than redirecting every tap to Home.
+- After a registered active WhatsApp validates, the member can open the catalog. Profile continues to require the member password.
+- The admin page now presents an Admin ID form before displaying dashboard functions. The backend returns separate errors for an incorrect Admin ID and an invalid Cloudflare Access session.
+- Cloudflare Access remains the outer protection for `/admin*` and `/api/admin/*`; the API still validates both the exact Admin ID and Cloudflare Access JWT. This preserves the security model.
+- Health diagnostics now report `qris_slots` and `qris_uploaded`, and explicitly return `payment_confirmation_enabled: true`. QRIS remains display-only and does not control any payment workflow.
+
+Deployment evidence:
+
+- Active Worker version: `15`.
+- Active version ID: `f857cb59-c1ec-42ec-afb7-774a9fa9915d`.
+- Deployment ID: `eb64dd77-58a1-48f3-87bb-eed951e6ec32`.
+- Traffic allocation: `100%`.
+- Existing bindings retained: `DB` (database ID unchanged), `CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD`.
+- Cloudflare Access remains attached to `/admin*` and `/api/admin/*`, allow policy restricted to `aryaandrayugabali01@gmail.com`, session duration 12 hours.
+
+Static validation on the deployed source passed: Worker module syntax, member script syntax, admin script syntax, unique page element IDs, no missing direct element references, balanced HTML structure, Admin ID validation, Cloudflare JWT validation, and QRIS-independent confirmation logic. D1 read-only state: 27 rewards, 27 QRIS slots, 0 uploaded QRIS images, 0 active WhatsApp participants, 0 member accounts, 0 payments and 0 admin audit entries.
+
+Live public HTTP/API execution, actual Cloudflare Access sign-in and Android browser interaction are not confirmed from this environment. The user-provided earlier health output showed `payment_confirmation_enabled: false`; the deployed source now returns `true`, but the public response still needs an on-device refresh/verification. No real QRIS images are required.
