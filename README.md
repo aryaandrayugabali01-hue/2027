@@ -25,6 +25,6 @@ QRIS is display-only. The invoice shows **ILUSTRASI QRIS – BELUM UNTUK PEMBAYA
 
 ## Current release status
 
-The production source is tracked in GitHub and deployed to the existing Worker as version 16 (100% traffic). The catalog is public; selection is limited to eligible unpaid members. IP and approximate city are recorded at WhatsApp validation and displayed read-only in admin. Admin write actions are restricted to approve/reject payment. Existing D1 and Cloudflare Access bindings are preserved. QRIS remains display-only. Live API/browser acceptance testing remains pending. Reward #16 is confirmed as Dom Pérignon Vintage 2013.
+The production source is tracked in GitHub and deployed to the existing Worker as version 17 (100% traffic). The catalog is public; selection is limited to eligible unpaid members. IP and approximate city are recorded at WhatsApp validation and displayed read-only in admin. Admin write actions are restricted to approve/reject payment. Existing D1 and Cloudflare Access bindings are preserved. QRIS remains display-only. Live API/browser acceptance testing remains pending. Reward #16 is confirmed as Dom Pérignon Vintage 2013.
 
 See [worker documentation](worker/README.md) and [production audit](docs/PRODUCTION_AUDIT.md).
