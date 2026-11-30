@@ -41,15 +41,20 @@ Date: 1 December 2026
 
 ## Deployment status
 
-NOT DEPLOYED TO PRODUCTION YET. Cloudflare Worker version upload repeatedly returned HTTP 503 (upstream connect error, connection termination, no healthy upstream) before the upload request was accepted. No successful upload response, new Worker version ID, or deployment ID is available for this source commit.
+The source update was successfully uploaded to the existing production Worker:
+- Worker: global-distribution-2027
+- Worker version: 29
+- Version ID: 3d418789-7b79-4de8-aed0-98b388d9a80e
+- Deployment ID returned by Cloudflare: be77b524-9e55-4258-86dc-fe4bf8430685
+- GitHub source commit: 5fe4c91bf9414e64602c3323c65f4daac5c6fb24
+- Traffic request: 100% on version 29.
 
-The latest confirmed active production deployment therefore remains Worker version 28:
-- Version ID: 3fc4d46f-42bc-450d-ad05-2d7b7c2e5e44
-- Deployment ID: 16b56c8f-6e5b-4289-be7d-4c0cfcd5f069
-- Traffic: 100%.
+The successful version upload response includes the existing DB D1 binding ID b99f76d4-e2e5-4284-a2c1-a5ae1184d4de and the existing ADMIN_ID secret_text binding. No new Worker, D1 database, route or domain was created.
 
-No D1 row, binding, Worker resource, route, or custom domain was modified as part of this source update. The existing DB and ADMIN_ID bindings are intended to be preserved at deployment.
+A production Browser Rendering response at 390 × 844 returned the new Home markup, including validationModal, homeIdentityEntry, homeIdentitySummary, giftMemberSummary, profileMemberSummary and validationAction. The Home WhatsApp input, Reference ID input and Cek Hadiah Saya button also remain in the expected order. This confirms the new source is being served by the production URL. A subsequent Cloudflare deployment/settings readback encountered intermittent HTTP 503, so the exact active traffic split could not be independently re-read after deployment.
 
-## Next release gate
+No D1 participant, account, payment or admin rows were inserted, updated or deleted for this release.
 
-Retry Worker version upload and deployment against the existing global-distribution-2027 Worker when the Cloudflare API is responding. After deployment, confirm the active version at 100%, both existing bindings, the Home modal and the three-page member identity summary. Keep kado2027.my.id on hold until the physical Android and real member workflow checks are completed.
+## Remaining release gate
+
+Complete positive member validation, account/password login, invoice restoration and payment review with a real participant/account, then check the flow on the user's physical Android device. Keep kado2027.my.id on hold until these real-user checks are completed.
