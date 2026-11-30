@@ -69,8 +69,9 @@ A rejection requires a non-empty reason. Review decisions are written to `admin_
 - Fee formula: `Rp50.000 + (gift number - 1) × Rp25.000`.
 - QRIS assets map gift number to a fixed fee and file key `qris/NN.png`.
 - Placeholder QRIS images state: **ILUSTRASI QRIS – BELUM UNTUK PEMBAYARAN**.
-- The real-payment confirmation endpoint stays locked until all 27 QRIS images are uploaded and mapped.
-- Manual admin approval/rejection is the only payment-verification workflow; no automated payment gateway is used.
+- QRIS images are display-only and optional. They do not influence health, invoice creation, payment confirmation, manual admin review, or Profile status.
+- Invoice pages always show the label **ILUSTRASI QRIS – BELUM UNTUK PEMBAYARAN**.
+- Manual admin approval/rejection is the payment-verification workflow; no automatic QRIS validation or payment gateway is used.
 
 ## Security model
 
