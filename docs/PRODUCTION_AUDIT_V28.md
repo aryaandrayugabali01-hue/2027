@@ -105,7 +105,7 @@ No new repository, Worker, database, Admin binding, domain, or DNS route was cre
 - The new profile-history SQL query parses and runs successfully against the current D1 schema.
 - No Reference ID values exist in the old nullable columns in either `claim_sessions` or `payments`.
 
-No member account or payment data was inserted, updated or deleted during this deployment. Claim-session count read as 4 at the final readback; session entries are created by normal successful WhatsApp validation activity, and this work did not insert any claim session.
+No member account or payment data was inserted, updated or deleted during this deployment. Claim-session count read as 4 at the final readback. This task did not call `/api/validate` or intentionally write a claim session; the origin of the two additional session rows compared with the previous readback is unknown. All existing claim-session and payment Reference ID values remain empty.
 
 ## Not yet end-to-end certified
 
