@@ -732,7 +732,7 @@ This verifies the production browser flow through Home and catalog on a simulate
 
 - Production member page returned HTTP 200 in Cloudflare Browser Rendering at 390 × 844 mobile viewport.
 - Page title was `Global Distribution 2027`; Home CTA `Cek Hadiah Saya` and deferred same-origin `/app.js` tag were present.
-- With JavaScript enabled, Browser Rendering confirmed that `#bootScreen` became hidden within a 2,000 ms selector wait.
+- With JavaScript enabled, Browser Rendering confirmed that `#bootScreen` became hidden within a 2,000 ms selector wait. Clicking `Cek Hadiah Saya` opened the Hadiah tab and rendered exactly 27 `.product` cards. The public `/api/health` endpoint returned HTTP 200 with `payment_confirmation_enabled` present.
 - With all JavaScript disabled, a mobile screenshot at the 1,750 ms checkpoint after `DOMContentLoaded` showed the Home screen and `Cek Hadiah Saya` button with no splash overlay. This visually verifies the independent CSS fallback below the two-second target in the simulated mobile browser. The `waitForSelector(hidden)` operation did not detect CSS-only hidden state (it also timed out on a minimal CSS-animation control fixture), so the screenshot was used as the runtime evidence.
 - Read-only D1 checks returned:
   - 27 rewards; no missing brand, image, valid JSON specifications, fit, package information, or warranty fields.
@@ -781,8 +781,8 @@ The following 54 checks passed at the stated verification level. A PASS for a so
 | 31 | Tablet/desktop CSS breakpoint exists | Static CSS audit | PASS |
 | 32 | Narrow mobile CSS breakpoint exists | Static CSS audit | PASS |
 | 33 | Reduced-motion CSS preference is handled | Static CSS audit | PASS |
-| 34 | Health endpoint route is defined | Deployed source | PASS |
-| 35 | Public rewards endpoint route is defined | Deployed source | PASS |
+| 34 | Production `/api/health` returns HTTP 200 and includes `payment_confirmation_enabled` | Browser Rendering | PASS |
+| 35 | Home CTA opens Hadiah; `/api/rewards` returns data for 27 rendered product cards | Browser Rendering | PASS |
 | 36 | Member WhatsApp validation route is defined | Deployed source | PASS |
 | 37 | Member password create/login route is defined | Deployed source | PASS |
 | 38 | Invoice creation route is defined | Deployed source | PASS |
