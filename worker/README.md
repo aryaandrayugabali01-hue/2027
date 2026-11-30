@@ -82,4 +82,4 @@ A rejection requires a non-empty reason. Review decisions are written to `admin_
 
 ## Deployment note
 
-The `wrangler.toml` points to the existing Worker and existing D1 database. Keep the two existing Access variables in the Cloudflare Worker settings during deployment, then verify the Worker settings and version binding list after publishing. The production source should be deployed only after the pending browser/API acceptance tests pass.
+The `wrangler.toml` points to the existing Worker and existing D1 database. Keep the two existing Access variables in the Cloudflare Worker settings during deployment, then verify the Worker settings and version binding list after publishing. Latest production deployment is Worker version 10 (`1cc12830-90df-44d4-959f-1b5a70a60769`), using the exact GitHub `main` source hash `78cb5ce392d5e0b4160ba06cd9ff364e21c0d0c34bb89eaf0acb86d787e788a3`. Cloudflare readback confirms the existing D1 and both Access variables remain bound. Live browser/API acceptance testing is still pending.
