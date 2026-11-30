@@ -81,7 +81,7 @@ The only admin write operations are adding a WhatsApp number and approving/rejec
 
 ## Deployment note
 
-The `wrangler.toml` points to the existing Worker and existing D1 database. Deployments retain the `DB` binding and the existing `ADMIN_ID` secret-text binding; no Cloudflare Access variables or Access application are used for admin routes. Latest production deployment is Worker version 26 (`55efa2dd-db12-4db2-b310-0898ecfd1226`), deployment `52fd882e-d968-45d6-82e2-1f47f21d5b97`, with 100% traffic. Source commit: `2321b525d9019811f14d5277221660d2472aaf90`; source blob: `5b29e82a5d936a283f494ac1d7b3ffc9f6d809fe`. Cloudflare readback confirms both existing bindings remain present. Version 24 enforces the admin-fee-only invoice rule. Version 26 dismisses the splash on the first animation frame after `/app.js` starts and includes a CSS fallback scheduled at 1.5 seconds with a 0.18-second fade. Mobile browser acceptance confirms Home renders and the splash is hidden within the two-second check; real Android-device and transaction end-to-end acceptance remain pending.
+The `wrangler.toml` points to the existing Worker and existing D1 database. Deployments retain the `DB` binding and the existing `ADMIN_ID` secret-text binding; no Cloudflare Access variables or Access application are used for admin routes. Latest production deployment is Worker version 27 (`0eddcbcf-9b7e-4ece-b78b-7d32e1de67ef`), deployment `c47f67c2-fbf3-48b5-9c47-bb8d951bcf55`, with 100% traffic. Source commit: `b218e4085cc8bcce23c952aa59b0738b58862ed9`; source blob: `64d2206c426e4c14715bcad11e363c9bf350e83b`. Cloudflare readback confirms both existing bindings remain present. Version 26 keeps splash dismissal within the two-second target. Version 27 places WhatsApp and Reference ID inputs on Home; the server validates only the active registered WhatsApp and does not persist or use the Reference ID. Mobile browser HTML confirmation shows both fields and the CTA in the required order. Positive member-password and transaction end-to-end acceptance, and real Android-device testing, remain pending.
 
 
 ## Member navigation, startup loading and admin ID
@@ -96,10 +96,10 @@ The `wrangler.toml` points to the existing Worker and existing D1 database. Depl
 ## Member selection eligibility
 
 - The product catalog is public and can be browsed without login.
-- The member selection action requires an active registered WhatsApp number or an existing member account.
+- The member selection action requires an active WhatsApp number present in `registered_whatsapp`, the Admin-managed participant list. An existing account without an active registered WhatsApp entry cannot bypass this whitelist.
 - After validation/account login, selection is allowed only while no payment for that phone is in `pending_review` or `approved` status.
 - The same eligibility condition is enforced on the server during invoice creation. An unpaid invoice or a rejected payment does not permanently block selection.
-- The participant-supplied reference ID is stored/displayed; it is not checked against a master ID list because no such directory exists in the current schema.
+- The participant-supplied Reference ID is required by the Home form, remains in browser memory for the current user interface session, and is not sent to the server, checked against a master list, saved in D1, or displayed in Admin. The existing nullable D1 `reference_id` columns are retained as unused legacy schema fields; current source does not read or write them.
 
 ## Visitor IP and approximate city
 
