@@ -95,3 +95,13 @@ The source inspection and D1 checks do not replace those runtime tests. The patc
 ## Release recommendation
 
 **Do not connect `kado2027.my.id` yet.** First complete live API/browser testing, deploy the reviewed GitHub source to the existing Worker, verify the new deployment version and D1 binding, and obtain the 27 original QRIS images. Real payment confirmation must remain disabled until all 27 authentic QRIS files are supplied and individually checked against their mapped fee.
+
+## Additional catalog reconciliation finding
+
+A direct inspection of the supplied `katalog_27_pilihan_hadiah_biaya_admin_revisi.zip` and D1 record `rewards.no=16` shows both currently contain:
+
+- `Dom Pérignon Vintage 2013 Champagne 750ml`
+- Category: `Minuman beralkohol`
+- Admin fee: Rp425.000
+
+This matches the ZIP data and D1 data, but conflicts with the previously approved product revision in the project conversation, which specified **No. 16: men's fashion, One Size**. This is a catalog-content blocker, not a fee or QRIS mapping error. The database was not modified during this audit to avoid silently choosing a replacement product. Before release, the catalog source and D1 reward #16 must be reconciled to the approved One Size men's fashion item, including its correct name, brand, specification, image, category and price reference.
