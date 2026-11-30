@@ -98,7 +98,11 @@ No D1 rows were inserted, updated, or deleted during this source/deployment chan
 
 ### Browser rendering
 
-A Cloudflare Browser Rendering mobile-viewport HTML response (390 × 844) returned the production Home page with the expected page title, `homePhone`, `homeReference`, and **Cek Hadiah Saya** button. It confirms the new fields are included in the rendered Home HTML. A subsequent additional browser-rendering request was rate-limited; no screenshot proof is recorded in this follow-up.
+A Cloudflare Browser Rendering mobile-viewport HTML response (390 × 844) returned the production Home page with the expected page title, `homePhone`, `homeReference`, and **Cek Hadiah Saya** button. The markup order is WhatsApp field → Reference ID field → CTA.
+
+The live `/api/health` endpoint returned `ok: true`, `db: connected`, `products: 27`, `qris_slots: 27`, `qris_uploaded: 0`, `payment_confirmation_enabled: true`, `manual_payment_verification: admin`, and `qris_display_only: true`.
+
+A subsequent extra browser-rendering request was rate-limited; no screenshot proof is recorded in this follow-up.
 
 ## Remaining acceptance tests
 
