@@ -221,3 +221,19 @@ Read-only D1 state after deployment: 27 rewards, 1 active WhatsApp participant, 
 Static checks passed for Worker syntax, member/admin script syntax, unique element IDs, no missing direct element references, public catalog, member eligibility gating, atomic payment gate, IP/city capture, admin IP/city display and read-only admin permissions. Admin participant/payment SQL queries executed successfully against the existing D1 schema.
 
 The public Worker health URL remains inaccessible to the available web inspection environment; live browser/API verification, real Cloudflare Access sign-in and Android interaction remain unconfirmed. The user should verify the new flow on Android before connecting `kado2027.my.id`.
+
+
+## Final privacy notice and Worker version 17 deployment
+
+The visitor IP/city notice is displayed in the identity form before the user submits WhatsApp validation.
+
+- Worker version: `17`
+- Active version ID: `dfb42424-56d5-4c59-9718-ca61ed96ecce`
+- Deployment ID: `5543f072-aa1c-4905-ad33-010418a7b602`
+- Traffic: `100%`
+- GitHub source blob: `fb405cce28ef86c50165ca1695430e74d6babba4`
+- Production script download contains the exact GitHub `main` source.
+- Existing `DB`, `CF_ACCESS_TEAM_DOMAIN`, and `CF_ACCESS_AUD` bindings verified unchanged.
+- Existing Cloudflare Access app still protects `/admin*` and `/api/admin/*`, allow email `aryaandrayugabali01@gmail.com`.
+
+The available web inspection client could not open the public `/api/health` URL. Real Android browser flow and interactive Cloudflare Access login therefore remain user-side acceptance checks before connecting `kado2027.my.id`.
