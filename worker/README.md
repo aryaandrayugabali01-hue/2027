@@ -45,33 +45,31 @@ The Reference ID field is not used as a validation key.
 
 ## Admin endpoints
 
-All admin pages and API routes require Cloudflare Access. The backend additionally validates the Access JWT signature, issuer, audience, expiration and (when configured) email claim, and requires the application Admin ID header.
+All admin pages and API routes require Cloudflare Access on `/admin*` and `/api/admin/*`. The backend validates the Access JWT signature, issuer, audience, expiration, not-before time and exact administrator email, and requires `X-Admin-ID: kukuruyuk`.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/admin` | Admin dashboard |
-| GET / POST | `/api/admin/whatsapp` | Search/list and register WhatsApp |
-| PATCH | `/api/admin/whatsapp/:id` | Activate or deactivate a participant |
 | GET | `/api/admin/health` | Admin authorization health check |
-| GET | `/api/admin/pending` | Payments awaiting review |
-| GET | `/api/admin/payments` | Payment history |
-| GET | `/api/admin/payments/:id` | Invoice and payment detail |
-| POST | `/api/admin/review` | Approve or reject a payment |
-| GET | `/api/admin/audit` | Admin decision history |
-| GET | `/api/admin/qris` | 27-slot QRIS mapping status |
-| POST | `/api/admin/qris/:giftNo` | Upload an image for one mapped QRIS slot |
+| GET | `/api/admin/whatsapp` | Read/search registered WhatsApp numbers |
+| POST | `/api/admin/whatsapp` | Add a new active WhatsApp number; duplicate numbers are rejected |
+| GET | `/api/admin/pending` | Read transactions awaiting review |
+| GET | `/api/admin/payments` | Read payment history |
+| GET | `/api/admin/payments/:id` | Read invoice and payment detail |
+| POST | `/api/admin/review` | Approve or reject a pending transaction |
+| GET | `/api/admin/audit` | Read admin activity and decision history |
 
-A rejection requires a non-empty reason. Review decisions are written to `admin_audit`.
+The only admin write operations are adding a WhatsApp number and approving/rejecting a pending payment. Rejection requires a non-empty reason. Both additions and payment decisions are recorded in `admin_audit`. There is no admin API for deleting/deactivating participants, changing rewards, or uploading/changing QRIS. The reward catalog is available in the panel as read-only data.
 
 ## Payment and QRIS safeguards
 
 - Invoice amount is the admin fee only.
 - Fee formula: `Rp50.000 + (gift number - 1) × Rp25.000`.
-- QRIS assets map gift number to a fixed fee and file key `qris/NN.png`.
-- Placeholder QRIS images state: **ILUSTRASI QRIS – BELUM UNTUK PEMBAYARAN**.
-- QRIS images are display-only and optional. They do not influence health, invoice creation, payment confirmation, manual admin review, or Profile status.
-- Invoice pages always show the label **ILUSTRASI QRIS – BELUM UNTUK PEMBAYARAN**.
+- QRIS records remain fixed display slots; the Worker always returns a generated illustration.
+- The image states: **ILUSTRASI QRIS – BELUM UNTUK PEMBAYARAN**.
+- QRIS does not influence health, invoice creation, payment confirmation, manual admin review, or Profile status.
 - Manual admin approval/rejection is the payment-verification workflow; no automatic QRIS validation or payment gateway is used.
+- At most one `unpaid` invoice can exist per WhatsApp number. Repeated or concurrent invoice requests resume the existing invoice; a rejected transaction allows a new invoice.
 
 ## Security model
 
@@ -113,6 +111,7 @@ The `wrangler.toml` points to the existing Worker and existing D1 database. Keep
 ## Admin permissions
 
 - Participants, payment history, invoice details and audit history are read-only.
-- The only admin write endpoint is `POST /api/admin/review` for approve/reject. Reject requires a reason.
-- Admin UI/API no longer provides participant create/toggle or QRIS upload controls.
-- D1 migration `migrations/0003_ip_city_tracking.sql` adds IP and location fields to sessions and payments.
+- Admin write endpoints are `POST /api/admin/whatsapp` to add a new active number and `POST /api/admin/review` to approve/reject a pending payment. Rejection requires a reason.
+- Admin participant lists, gift catalog, invoices, payment history and audit trail are read-only. No API/UI operation can delete or toggle a participant, mutate gift data, or upload/change QRIS.
+- Every phone addition and payment decision is written to `admin_audit`.
+- D1 migrations `migrations/0003_ip_city_tracking.sql` and `migrations/0004_one_unpaid_invoice_per_phone.sql` add IP/location fields and enforce one unpaid invoice per phone.
