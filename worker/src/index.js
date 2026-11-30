@@ -1,7 +1,5 @@
-const ADMIN_ID = "kukuruyuk";
 const PASSWORD_ITERATIONS = 120000;
 const SESSION_TTL_MS = 30 * 60 * 1000;
-let accessJwksCache = { expires: 0, keys: [] };
 
 const USER_PAGE = `<!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080a0a"><title>Global Distribution 2027</title>
@@ -67,7 +65,7 @@ const ADMIN_PAGE = `<!doctype html>
 const $=id=>document.getElementById(id);let adminId="";const money=n=>"Rp "+Number(n||0).toLocaleString("id-ID");function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function call(path,body,method){const opts={method:method||(body?"POST":"GET"),headers:{"X-Admin-ID":adminId}};if(body){opts.headers["Content-Type"]="application/json";opts.body=JSON.stringify(body)}const r=await fetch(path,opts);let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||"Akses ditolak");return j}
 function setView(name){["participants","rewards","payments","audit"].forEach(x=>$(x).classList.toggle("active",x===name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("secondary",b.dataset.view!==name))}
-async function unlockAdmin(){const value=$("adminId").value.trim();if(!value){$("loginMsg").textContent="Admin ID wajib diisi.";return}adminId=value;const btn=$("adminLoginBtn");btn.disabled=true;btn.textContent="Memeriksa ID…";try{const r=await call("/api/admin/health");if(r.admin_id!==adminId)throw new Error("Admin ID tidak valid.");$("adminLogin").classList.add("hidden");$("adminDashboard").classList.remove("hidden");await refreshAll()}catch(e){adminId="";$("loginMsg").textContent=e.message}finally{btn.disabled=false;btn.textContent="Masuk ke Panel Admin"}}
+async function unlockAdmin(){const value=$("adminId").value.trim();if(!value){$("loginMsg").textContent="Admin ID wajib diisi.";return}adminId=value;const btn=$("adminLoginBtn");btn.disabled=true;btn.textContent="Memeriksa ID…";try{await call("/api/admin/health");$("adminLogin").classList.add("hidden");$("adminDashboard").classList.remove("hidden");await refreshAll()}catch(e){adminId="";$("loginMsg").textContent=e.message}finally{btn.disabled=false;btn.textContent="Masuk ke Panel Admin"}}
 async function loadPhones(){try{const r=await call("/api/admin/whatsapp");const rows=r.items||[];$("statParticipants").textContent=rows.length;$("phoneList").innerHTML='<table><thead><tr><th>Nomor WhatsApp</th><th>ID Referensi</th><th>Alamat IP</th><th>Kota Perkiraan</th><th>Status</th><th>Terdaftar</th><th>Terakhir diperiksa</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.phone)+'</td><td>'+esc(x.reference_id||"-")+'</td><td>'+esc(x.ip_address||"Tidak tersedia")+'</td><td>'+esc([x.city_name,x.region_name,x.country_code].filter(Boolean).join(", ")||"Tidak terdeteksi")+'</td><td><span class="pill">'+(x.active?"Aktif":"Nonaktif")+'</span></td><td>'+esc(x.created_at)+'</td><td>'+esc(x.last_seen||"-")+'</td></tr>').join("")+'</tbody></table>';if(!rows.length)$("phoneList").innerHTML='<p class="muted">Belum ada data peserta.</p>'}catch(e){$("phoneList").textContent=e.message}}
 async function addPhone(){const input=$("newPhone"),msg=$("phoneAddMsg"),btn=$("addPhoneBtn"),value=input.value.trim();msg.textContent="";if(!value){msg.textContent="Nomor WhatsApp wajib diisi.";return}btn.disabled=true;btn.textContent="Menyimpan…";try{const result=await call("/api/admin/whatsapp",{phone:value});input.value="";msg.textContent="Nomor "+result.phone+" berhasil ditambahkan sebagai peserta aktif.";await Promise.all([loadPhones(),loadAudit()])}catch(e){msg.textContent=e.message}finally{btn.disabled=false;btn.textContent="Tambahkan nomor"}}
 async function loadRewards(){try{const r=await call("/api/rewards"),rows=r.rewards||[];$("rewardList").innerHTML='<table><thead><tr><th>No.</th><th>Nama hadiah</th><th>Kategori</th><th>Merek</th><th>Nilai hadiah</th><th>Biaya admin</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.no)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.category)+'</td><td>'+esc(x.brand)+'</td><td>'+money(x.target_value)+'</td><td>'+money(x.admin_fee)+'</td></tr>').join("")+'</tbody></table>'}catch(e){$("rewardList").textContent=e.message}}
@@ -114,92 +112,6 @@ function normalizePhone(value) {
 function bytesToHex(bytes) {
   return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
 }
-function base64UrlToBytes(value) {
-  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-  const input = value.replace(/-/g, "+").replace(/_/g, "/");
-  const bytes = [];
-  for (let i = 0; i < input.length; i += 4) {
-    const a = alphabet.indexOf(input[i]);
-    const b = alphabet.indexOf(input[i + 1]);
-    const c = input[i + 2] === "=" || input[i + 2] === undefined ? 0 : alphabet.indexOf(input[i + 2]);
-    const d = input[i + 3] === "=" || input[i + 3] === undefined ? 0 : alphabet.indexOf(input[i + 3]);
-    if (a < 0 || b < 0 || c < 0 || d < 0) throw new Error("Invalid base64");
-    bytes.push((a << 2) | (b >> 4));
-    if (input[i + 2] !== "=" && input[i + 2] !== undefined) bytes.push(((b & 15) << 4) | (c >> 2));
-    if (input[i + 3] !== "=" && input[i + 3] !== undefined) bytes.push(((c & 3) << 6) | d);
-  }
-  return new Uint8Array(bytes);
-}
-function base64UrlText(value) {
-  return new TextDecoder().decode(base64UrlToBytes(value));
-}
-async function sha256Hex(value) {
-  return bytesToHex(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value))));
-}
-async function pbkdf2(password, saltHex, iterations = PASSWORD_ITERATIONS) {
-  const salt = new Uint8Array(saltHex.match(/.{2}/g).map(x => parseInt(x, 16)));
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations, hash: "SHA-256" }, key, 256);
-  return bytesToHex(new Uint8Array(bits));
-}
-function constantTimeEqual(a, b) {
-  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
-}
-async function getSession(env, rawToken, requirePassword = false) {
-  if (!rawToken || typeof rawToken !== "string" || rawToken.length > 256) return null;
-  const tokenHash = await sha256Hex(rawToken);
-  const session = await env.DB.prepare("SELECT token,phone,reference_id,ip_address,city_name,region_name,country_code,expires_at,password_verified_at FROM claim_sessions WHERE token=? AND expires_at>? LIMIT 1")
-    .bind(tokenHash, Date.now()).first();
-  if (!session || (requirePassword && !session.password_verified_at)) return null;
-  const member = await env.DB.prepare("SELECT active FROM registered_whatsapp WHERE phone=? LIMIT 1").bind(session.phone).first();
-  const account = await env.DB.prepare("SELECT phone FROM member_accounts WHERE phone=? LIMIT 1").bind(session.phone).first();
-  if ((!member || member.active !== 1) && !account) return null;
-  return session;
-}
-async function getAccessJwks(teamDomain) {
-  if (accessJwksCache.expires > Date.now() && accessJwksCache.keys.length) return accessJwksCache.keys;
-  const response = await fetch("https://" + teamDomain + "/cdn-cgi/access/certs", { cf: { cacheTtl: 300, cacheEverything: true } });
-  if (!response.ok) throw new Error("Access JWKS unavailable");
-  const data = await response.json();
-  accessJwksCache = { expires: Date.now() + 5 * 60 * 1000, keys: data.keys || [] };
-  return accessJwksCache.keys;
-}
-async function hasValidAccessJwt(request, env) {
-  const token = request.headers.get("CF-Access-Jwt-Assertion");
-  const domain = String(env.CF_ACCESS_TEAM_DOMAIN || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
-  const audExpected = String(env.CF_ACCESS_AUD || "");
-  const emailExpected = String(env.CF_ACCESS_ADMIN_EMAIL || "").toLowerCase();
-  if (!token || !domain || !audExpected || !emailExpected) return false;
-  try {
-    const parts = token.split(".");
-    if (parts.length !== 3) return false;
-    const header = JSON.parse(base64UrlText(parts[0]));
-    const payload = JSON.parse(base64UrlText(parts[1]));
-    const now = Date.now() / 1000;
-    const audiences = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
-    if (header.alg !== "RS256" || !payload.exp || payload.exp <= now || (payload.nbf && payload.nbf > now)) return false;
-    if (payload.iss !== "https://" + domain || !audiences.includes(audExpected)) return false;
-    if (String(payload.email || "").toLowerCase() !== emailExpected) return false;
-    const keys = await getAccessJwks(domain);
-    const jwk = keys.find(k => k.kid === header.kid);
-    if (!jwk) return false;
-    const publicKey = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-    return await crypto.subtle.verify("RSASSA-PKCS1-v1_5", publicKey, base64UrlToBytes(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
-  } catch {
-    return false;
-  }
-}
-async function findUnpaidInvoice(env, phone) {
-  return env.DB.prepare("SELECT p.id,p.phone,p.reference_id,p.fee,p.status,p.reward_no,p.invoice_at,p.created_at,r.name AS name,r.category,r.brand,r.target_value,r.image_url,r.specs_json FROM payments p LEFT JOIN rewards r ON r.no=p.reward_no WHERE p.phone=? AND p.status='unpaid' ORDER BY p.created_at DESC LIMIT 1").bind(phone).first();
-}
-function invoicePayload(row, reused = false) {
-  let specs = [];
-  try { specs = JSON.parse(row.specs_json || "[]"); } catch { specs = []; }
-  return { payment: { id: row.id, phone: row.phone, reference_id: row.reference_id, invoice_at: row.invoice_at || row.created_at, fee: row.fee, name: row.name, category: row.category, brand: row.brand, target_value: row.target_value, image_url: row.image_url, specs, reward_no: row.reward_no, status: row.status }, confirmation_enabled: true, qris_display_only: true, reused };
-}
 function statusLabel(status) {
   return ({ unpaid: "Belum bayar", pending_review: "Menunggu verifikasi admin", approved: "Pembayaran disetujui", rejected: "Pembayaran ditolak" })[status] || status;
 }
@@ -214,11 +126,10 @@ async function serveQris(env, no) {
   return qrisPlaceholder(no, row.admin_fee);
 }
 async function adminRoute(request, env, url) {
-  if (request.headers.get("X-Admin-ID") !== ADMIN_ID) return jsonResponse({ error: "Admin ID tidak valid." }, 403);
-  if (!await hasValidAccessJwt(request, env)) return jsonResponse({ error: "Sesi Cloudflare Access tidak valid atau tidak diizinkan." }, 403);
+  if (!env.ADMIN_ID || request.headers.get("X-Admin-ID") !== env.ADMIN_ID) return jsonResponse({ error: "Admin ID tidak valid." }, 403);
   const path = url.pathname;
   const method = request.method;
-  if (path === "/api/admin/health" && method === "GET") return jsonResponse({ ok: true, admin_id: ADMIN_ID });
+  if (path === "/api/admin/health" && method === "GET") return jsonResponse({ ok: true });
   if (path === "/api/admin/whatsapp" && method === "GET") {
     const search = String(url.searchParams.get("search") || "").replace(/[%_]/g, "").slice(0, 32);
     const rows = await env.DB.prepare("SELECT w.id,w.phone,w.active,w.created_at,(SELECT cs.reference_id FROM claim_sessions cs WHERE cs.phone=w.phone ORDER BY cs.created_at DESC LIMIT 1) AS reference_id,(SELECT cs.ip_address FROM claim_sessions cs WHERE cs.phone=w.phone ORDER BY cs.created_at DESC LIMIT 1) AS ip_address,(SELECT cs.city_name FROM claim_sessions cs WHERE cs.phone=w.phone ORDER BY cs.created_at DESC LIMIT 1) AS city_name,(SELECT cs.region_name FROM claim_sessions cs WHERE cs.phone=w.phone ORDER BY cs.created_at DESC LIMIT 1) AS region_name,(SELECT cs.country_code FROM claim_sessions cs WHERE cs.phone=w.phone ORDER BY cs.created_at DESC LIMIT 1) AS country_code,(SELECT cs.created_at FROM claim_sessions cs WHERE cs.phone=w.phone ORDER BY cs.created_at DESC LIMIT 1) AS last_seen FROM registered_whatsapp w WHERE w.phone LIKE ? ORDER BY w.created_at DESC LIMIT 500").bind("%" + search + "%").all();
@@ -280,7 +191,6 @@ async function handle(request, env) {
   if (origin && origin !== url.origin) return jsonResponse({ error: "Cross-origin request tidak diizinkan." }, 403);
   if (url.pathname === "/" && request.method === "GET") return htmlResponse(USER_PAGE);
   if (url.pathname === "/admin" && request.method === "GET") {
-    if (!await hasValidAccessJwt(request, env)) return jsonResponse({ error: "Halaman admin hanya tersedia melalui Cloudflare Access." }, 403);
     return htmlResponse(ADMIN_PAGE);
   }
   if (url.pathname === "/api/health" && request.method === "GET") {
