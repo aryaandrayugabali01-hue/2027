@@ -401,7 +401,7 @@ Read-only queries against the existing production D1 database returned:
 - Reward/admin-fee versus QRIS-slot fee mismatches: 0.
 - Duplicate unpaid invoices per phone: 0.
 
-No production participant, invoice, reward, payment or audit rows were changed by the audit. No temporary test rows were left behind.
+Pre-existing participant, invoice, reward, payment and audit records were preserved. A controlled D1 smoke test inserted two temporary participants and pending invoices, applied one approval and one rejection using the same conditional update-plus-audit batch pattern as the Worker, and verified exactly one matching audit entry for each decision. All temporary participant, payment and audit rows were then deleted; post-cleanup counts for those test identifiers were all zero.
 
 ### Verification still outstanding
 
