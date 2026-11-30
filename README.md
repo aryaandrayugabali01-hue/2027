@@ -25,6 +25,6 @@ All 27 QRIS slots currently contain placeholders. They display **ILUSTRASI QRIS 
 
 ## Current release status
 
-The source was imported from the deployed Worker and its SHA-256 verified. One product-detail rendering issue was corrected in GitHub `main`. That patch has not yet been deployed. Live API/browser acceptance testing and the 27 authentic QRIS images are still pending.
+The production source was imported and hash-verified. The product-detail rendering fix is deployed to the existing Worker as version 10, and the post-deployment source hash matches GitHub `main`; the existing D1 and Cloudflare Access bindings are preserved. Live API/browser acceptance testing and the 27 authentic QRIS images are still pending. Reward #16 is confirmed as Dom Pérignon Vintage 2013.
 
 See [worker documentation](worker/README.md) and [production audit](docs/PRODUCTION_AUDIT.md).
