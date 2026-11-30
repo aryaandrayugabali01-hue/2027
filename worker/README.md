@@ -124,3 +124,16 @@ The `wrangler.toml` points to the existing Worker and existing D1 database. Depl
 3. An existing member can log in using the registered WhatsApp number and password. After successful password verification, the app loads the member's payment history and automatically opens the latest invoice when one exists. Profile also exposes **Lihat Invoice** for each history entry. The invoice can render from the server-returned invoice/product data and does not depend on a currently selected catalogue item.
 
 The backend continues to enforce account password verification for invoice creation and payment confirmation. A pending-review or approved payment blocks a new selection; an unpaid invoice is resumed; a rejected transaction can be followed by a new invoice. The member history endpoint returns the reward name, category, brand, image, specifications and fee for the authenticated member's invoices only. It does not return the participant's Reference ID.
+
+## Member validation feedback and cross-page identity display — source pending deployment
+
+GitHub source commit `5fe4c91bf9414e64602c3323c65f4daac5c6fb24` adds the requested validation result dialogs and identity summary:
+
+- If WhatsApp is not registered/active, or required Home fields are missing, a modal explains that the participant data is unavailable or incomplete.
+- If WhatsApp validation succeeds, a **Selamat, Data Berhasil Diverifikasi** modal appears before the user continues to the Hadiah catalogue with **Lanjut ke Katalog Hadiah**.
+- After successful validation, Home replaces the input form with a verified participant summary.
+- The same WhatsApp and Reference ID summary is displayed on Hadiah and Profile.
+- Reference ID remains browser-only and is not sent to Worker or stored in D1.
+- A modal z-index correction ensures the validation modal can be seen above the member account modal.
+
+Static syntax/DOM checks passed for the member and Admin scripts. This source update is **not yet deployed**: Cloudflare version upload repeatedly returned HTTP 503 before accepting the source. The latest confirmed production deployment remains Worker version 28 until a successful version upload and deployment readback are recorded.
