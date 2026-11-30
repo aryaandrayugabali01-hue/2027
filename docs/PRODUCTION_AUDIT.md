@@ -439,3 +439,183 @@ After the version 21 repair, an additional source review found two cleanup oppor
 - The catalog-load event handler catches the rejected promise.
 
 Version 22 does not modify D1 records, reward values, admin-fee values, QRIS slots, participant records, or payment history. The production D1 state and smoke-test cleanup described above remain unchanged. Live HTTP/browser acceptance testing remains pending.
+
+
+---
+
+# Final production audit — 1 December 2026 (Worker version 23)
+
+## Executive status
+
+**READY FOR CONTROLLED PRODUCTION ACCEPTANCE TESTING. HOLD DOMAIN CONNECTION until the 17 end-to-end checks below have been completed in a real browser.**
+
+The existing application, Worker, D1 database and Admin secret binding were retained. No repository, Worker, database, bot, domain, migration or production participant was created or replaced. Worker version 23 is deployed to the existing Worker at 100% traffic.
+
+## Findings
+
+### Bugs found
+
+1. **Invoice total was incorrect in the user interface.** The D1 reward records already stored `total_target_plus_admin = target_value + admin_fee`, but the invoice displayed only `payments.fee` as the total. The same fee-only amount was used in the member Profile and parts of the Admin payment views. This could understate the amount due.
+2. **QRIS illustration was not rendered in the member invoice.** The `/qris/:giftNo` endpoint already generated a clearly marked placeholder, but the invoice did not include the image. The display requirement was therefore not fulfilled on the invoice screen.
+3. **Worker README contained an obsolete amount rule.** It stated that the invoice amount was the admin fee only, which no longer matches the requested total formula.
+
+### Bugs fixed and deployed in version 23
+
+- Invoice total is now calculated as `reward.target_value + payments.fee`.
+- The invoice still itemizes the reward value and admin fee separately. The existing `payments.fee` column continues to store only the admin-fee component; no new column or D1 migration was needed.
+- The computed total is included in the invoice payload and shown consistently in the member invoice, Profile payment history, Admin pending cards, Admin payment history and Admin invoice detail.
+- The invoice now renders the placeholder QRIS image and visible warning **ILUSTRASI QRIS – BELUM UNTUK PEMBAYARAN**.
+- The QRIS illustration endpoint now obtains the reward value and admin fee from the existing D1 records and displays their sum. It remains a static illustration only; it does not create, initiate, or verify a payment.
+- `worker/README.md` now documents the full invoice formula and the QRIS display-only behavior.
+
+### Duplicate implementation audit
+
+- No duplicate HTML element IDs were found.
+- No missing references to statically declared DOM IDs were found.
+- No duplicate event-handler assignments were found in the two page scripts.
+- No duplicate route keys were found in the top-level route scan. The Admin `/api/admin/whatsapp` endpoint intentionally supports GET (read) and POST (add) as separate HTTP methods.
+- The member and Admin pages keep their small helpers in separate page scopes; identically named local helpers do not collide.
+- The two embedded JavaScript blocks parse successfully. The two CSS blocks have balanced braces and contain mobile breakpoints.
+- No destructive or unauthorized Admin write route was found. Admin write operations remain limited to adding a WhatsApp number and approving/rejecting a pending payment.
+
+## Authentication, Admin permissions and transaction rules
+
+### Admin
+
+- The Admin page is served at `/admin`.
+- Admin API authorization compares the supplied `X-Admin-ID` header with `env.ADMIN_ID`.
+- Cloudflare currently reports `ADMIN_ID` as an existing `secret_text` binding. Secret values are masked by the control plane, so the configured plaintext value cannot be independently read back here. The source comparison is confirmed; a real login using `kukuruyuk` remains an outstanding browser test.
+- Admin has only two POST write routes:
+  - `POST /api/admin/whatsapp`: add an active participant; duplicate phone numbers return conflict.
+  - `POST /api/admin/review`: approve or reject a pending transaction; rejection requires a non-empty reason.
+- Participant list, catalog, payment history, invoice detail and Admin audit are GET/read-only routes. No Admin route or UI control was found for deleting/deactivating a participant, editing rewards, or uploading/changing/deleting QRIS.
+- There is no email, Cloudflare Access, JWT, IP allow-list or device identity requirement in the Admin source. Anyone who knows the configured Admin ID can use it from another device/location, as specified.
+
+### Member and session
+
+- `POST /api/validate` accepts an active registered WhatsApp number or an existing member account. An unregistered number without an account is rejected.
+- Password hashing uses PBKDF2-HMAC-SHA-256 with 120,000 iterations and a random 16-byte salt.
+- Member sessions store a token hash and expire after 30 minutes. Password verification is recorded for the session before invoice creation.
+- There is no device binding. Each device can authenticate using the same registered WhatsApp/account and password.
+- The participant-provided Reference ID is stored/displayed, not checked against an external master directory; this remains the documented behavior because no Reference ID directory exists in the current schema.
+
+### Transactions
+
+- D1 contains the partial unique index `idx_payments_one_unpaid_per_phone` on `payments(phone)` while status is `unpaid`.
+- Invoice creation resumes the participant's existing unpaid invoice; the server also blocks a new invoice while that participant has a `pending_review` or `approved` transaction.
+- Payment confirmation performs a conditional `unpaid` → `pending_review` update.
+- Admin review conditionally updates only `pending_review` transactions and inserts the matching `admin_audit` entry in the same D1 batch. Rejection requires a non-empty reason.
+- A rejected payment does not permanently block a participant from creating a new invoice.
+- Database reads show no duplicate unpaid invoices.
+
+## Catalog and D1 integrity
+
+Read-only queries against the existing production D1 returned:
+
+| Check | Result |
+|---|---:|
+| Reward catalog rows | 27 |
+| Reward rows with brand | 27 |
+| Reward rows with image URL | 27 |
+| Reward rows with valid JSON specifications | 27 |
+| Reward rows with fit information | 27 |
+| Reward rows with package information | 27 |
+| Reward rows with warranty information | 27 |
+| QRIS display slots | 27 |
+| QRIS slots not marked placeholder | 0 |
+| Admin-fee formula errors | 0 |
+| Stored reward total formula errors | 0 |
+| Missing stored reward totals | 0 |
+| Duplicate unpaid participant numbers | 0 |
+
+The fee progression is correct for all 27 records: `Rp50.000 + (nomor hadiah - 1) × Rp25.000`, from Rp50.000 for reward 1 to Rp700.000 for reward 27. The stored reward total equals target value plus admin fee for every row. Reward #16 remains unchanged.
+
+The new QRIS join query was verified read-only at the endpoints of the catalog:
+- Reward 1: Rp250.000 + Rp50.000 = **Rp300.000**.
+- Reward 27: Rp12.600.000 + Rp700.000 = **Rp13.300.000**.
+
+The production D1 schema contains the expected reward, WhatsApp, member account, claim session, payment, QRIS and Admin audit tables. The existing payment foreign keys reference registered WhatsApp and reward records. The existing partial unique unpaid index is present. No migration was applied.
+
+### Production data snapshot after deployment
+
+| D1 table | Rows |
+|---|---:|
+| rewards | 27 |
+| qris_assets | 27 |
+| registered_whatsapp | 1 |
+| member_accounts | 0 |
+| claim_sessions | 2 |
+| payments | 0 |
+| admin_audit | 0 |
+
+No production rows were inserted, updated or deleted during this audit. No test participant or test invoice was created, so no test-data cleanup was required.
+
+**Catalog availability note:** all 27 reward choices are present in D1 with their product data and images. The individual `availability` notes still say that stock, variant, seller, shipping area or local delivery availability must be rechecked for several products. This audit confirms catalog presence and data completeness, not real-time seller inventory or a delivery quote.
+
+## Cloudflare and GitHub production state
+
+- GitHub repository: `aryaandrayugabali01-hue/2027`
+- Branch: `main`
+- Source commit for Worker version 23: `2ae3681726ad58593ea6e87df403a6878fa71ad7`
+- Worker source blob SHA-1: `0711525680ef56850910259466602a39507f9253`
+- Cloudflare source readback was extracted from the existing Worker script content endpoint and its Git blob SHA-1 matched the GitHub source blob exactly.
+- Existing Worker: `global-distribution-2027`
+- Production URL: `https://global-distribution-2027.premiumdigital-id.workers.dev`
+- Active Worker version: **23**
+- Version ID: `ada7a0ae-c826-4911-9ee8-d54980724d0f`
+- Deployment ID: `a9422bd9-42c2-4a2b-8c69-f309902338d3`
+- Traffic allocation: **100%**
+- Deployment time: `2026-11-30T22:20:10Z` (`2026-12-01 05:20:10 WIB`)
+- Existing D1 binding: `DB` → `global-distribution-2027` (`b99f76d4-e2e5-4284-a2c1-a5ae1184d4de`)
+- Existing Admin binding: `ADMIN_ID` → `secret_text`
+- Compatibility date and flag remain `2026-11-30` and `nodejs_compat`.
+- Cloudflare account readback found exactly one Worker with this application name. The existing D1 database ID/name remains the sole matching application database.
+- Worker routes/custom domain are not configured in the active script settings. The application remains on its existing `workers.dev` URL. No domain/DNS change was made.
+
+## Test execution status
+
+### Completed in this audit
+
+- Read GitHub `main`, the production audit history, Worker source, Worker README, Wrangler config and existing migration files.
+- Read Cloudflare Worker deployment/version/settings and verified the active 100% deployment.
+- Uploaded version 23; Cloudflare accepted the module and reported the `fetch` handler with no upload errors.
+- Verified the new version has exactly the required `DB` and `ADMIN_ID` bindings.
+- Verified the production Worker script content readback matches the GitHub source blob SHA-1 exactly.
+- Executed read-only D1 checks for catalog counts, image/spec completeness, formulas, QRIS status, unpaid uniqueness and sample QRIS amount calculations.
+- Parsed both embedded page JavaScript blocks; checked DOM ID references, duplicate IDs, duplicate event handler assignments and CSS brace balance.
+- Verified production table counts were unchanged after deployment.
+
+### Not yet executed
+
+The public Worker HTTP endpoint could not be opened from this work environment, and no real browser/Android session is available here. Therefore the following end-to-end acceptance tests remain **NOT TESTED**, not passed:
+
+1. Admin enters `kukuruyuk` and opens the panel.
+2. Admin adds a new test WhatsApp number.
+3. Duplicate test number is rejected by the Admin endpoint.
+4. Registered WhatsApp validation succeeds in the member UI.
+5. Member account creation and password login succeed.
+6. Unregistered WhatsApp without an account is rejected.
+7. A logged-in participant selects a reward.
+8. Invoice UI displays the exact reward value + admin fee total.
+9. An existing unpaid invoice is resumed instead of duplicated.
+10. Payment confirmation moves the invoice to `pending_review`.
+11. Admin approves a pending test transaction.
+12. Admin rejects a pending test transaction and requires a reason.
+13. Member history and Admin history show the same transaction state.
+14. A pending or approved participant is prevented from selecting another reward.
+15. A rejected participant can create a new invoice.
+16. The same Admin ID works from two separate devices.
+17. The invoice displays the QRIS illustration and exact warning without affecting payment confirmation.
+
+Use dedicated test numbers/invoices only. After acceptance testing, temporary records must be removed directly from D1 by their test identifiers; the Admin panel intentionally has no deletion/deactivation control. The Android test flow should be completed before connecting the custom domain.
+
+## Readiness decision
+
+- **Code and deployment:** version 23 active; invoice-total and QRIS-display corrections deployed.
+- **Existing bindings and D1:** verified.
+- **Catalog data and formulas:** verified for all 27 records.
+- **Critical source/data issue found in this audit:** corrected and deployed.
+- **Browser/HTTP acceptance:** outstanding.
+- **Domain `kado2027.my.id`:** not connected; keep on hold pending the 17 acceptance tests.
+
+The application is ready for controlled production acceptance testing through its existing `workers.dev` URL. It is **not yet certified for public launch or domain cutover** until the outstanding browser tests pass.
