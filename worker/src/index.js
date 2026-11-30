@@ -197,7 +197,8 @@ function validImageType(type, data) {
   return false;
 }
 async function adminRoute(request, env, url) {
-  if (request.headers.get("X-Admin-ID") !== ADMIN_ID) return jsonResponse({ error: "Admin ID tidak valid." }, 403);\n  if (!await hasValidAccessJwt(request, env)) return jsonResponse({ error: "Sesi Cloudflare Access tidak valid atau tidak diizinkan." }, 403);
+  if (request.headers.get("X-Admin-ID") !== ADMIN_ID) return jsonResponse({ error: "Admin ID tidak valid." }, 403);
+  if (!await hasValidAccessJwt(request, env)) return jsonResponse({ error: "Sesi Cloudflare Access tidak valid atau tidak diizinkan." }, 403);
   const path = url.pathname;
   const method = request.method;
   if (path === "/api/admin/health" && method === "GET") return jsonResponse({ ok: true, admin_id: ADMIN_ID });
