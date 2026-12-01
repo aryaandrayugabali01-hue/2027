@@ -85,7 +85,7 @@ The only admin write operations are adding a WhatsApp number and approving/rejec
 
 ## Deployment note
 
-The `wrangler.toml` points to the existing Worker and existing D1 database. Production is deployed as Worker **version 60** (100% traffic): version ID `01e18f26-4da2-4017-b6bd-d7e030c61041`, deployment ID `b9dca2ad-0c3d-4258-af41-bddf216f0318`, source commit `742e31fb8c772aee2cfcabd30be1c78d39630617`, and source blob `11334553929e3e6aeb8de57d79af539b30e18657`. Cloudflare upload and deployment readback confirm the existing D1 binding `DB` (database ID `b99f76d4-e2e5-4284-a2c1-a5ae1184d4de`) and secret-text binding `ADMIN_ID` are retained.
+The `wrangler.toml` points to the existing Worker and existing D1 database. Current production is Worker **version 63** (100% traffic): version ID `197fe1eb-4f03-4153-8be8-cbaf9039fc91`, deployment ID `2ff4ca1d-ad69-45df-bf68-6d9319ff6ac8`, source commit `f050e6f8211b42f36c0238317e255a1005087dda`, and source blob `2e2f69c3bb12d4d21135afe71416ae714a79987f`. Cloudflare deployment readback confirms the existing D1 binding `DB` (database ID `b99f76d4-e2e5-4284-a2c1-a5ae1184d4de`) and secret-text binding `ADMIN_ID` are retained.
 
 Version 60 refreshes product imagery for 19 of the 27 catalog rewards, retains 8 existing sources, and reads back 27/27 non-empty image URLs with 27 unique URLs. The frontend serves the current D1 image URL directly, tries a per-product backup URL for the updated products if the primary image fails, and then renders a product-specific SVG visual with brand, product name and category. Product cards and detail images use a larger, premium image stage. No endpoint, API payload, table, schema, payment rule, invoice workflow, or Admin permission was changed. External CDN rendering could not be verified from the audit execution environment; physical Android browser acceptance remains pending.
 
@@ -361,4 +361,4 @@ The backend continues to enforce account password verification for invoice creat
 - Deployment ID: `2ff4ca1d-ad69-45df-bf68-6d9319ff6ac8`; deployment readback confirms **100%** traffic on v63.
 - Source commit: `f050e6f8211b42f36c0238317e255a1005087dda`.
 - Existing D1 `DB` and `ADMIN_ID` secret bindings remain attached. Worker persistent invocation/error logging remains enabled to diagnose any further account-creation failure.
-- The current participant record readback still shows an active WhatsApp, no member account, one valid session and no invoice. Registration on a real Android browser is not yet confirmed after v63.
+- Latest D1 readback: the participant WhatsApp remains active, no member account exists, no invoice exists, and all prior validation sessions have expired under the existing 30-minute session policy. The latest stored session predates Worker v62/v63, so no account-registration attempt has yet exercised the new diagnostic handler. A fresh WhatsApp validation is required for the next live signup test.
