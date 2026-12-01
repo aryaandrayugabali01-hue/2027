@@ -23,7 +23,7 @@ const USER_PAGE = `<!doctype html>
 .home-panel .hero-slide{border-radius:0;background:#050505}
 .home-panel .hero-image{display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:1.72/1;object-fit:cover;object-position:center}
 .home-panel .hero-pagination{bottom:12px}
-.home-welcome-card{position:relative;margin:0 0 14px;padding:18px 16px 18px;border:2px solid #d9a329;border-radius:27px;background:linear-gradient(155deg,rgba(20,17,10,.98),rgba(5,7,7,.99) 72%);box-shadow:0 0 9px rgba(255,190,40,.68),0 0 26px rgba(255,169,0,.32),inset 0 0 22px rgba(255,184,36,.08)}
+.home-welcome-card{position:relative;margin:0 0 14px;padding:0 16px 18px;border:0;border-radius:0;background:transparent;box-shadow:none}
 .home-welcome-title{margin:0 4px 13px;color:#fff;font-size:clamp(22px,5.5vw,30px);font-weight:800;line-height:1.2}
 .home-field-group{margin:0 0 8px}
 .home-field-group label{display:block;margin:8px 4px 4px;color:#f6ebd2;font-size:15px;font-weight:600}
@@ -39,7 +39,7 @@ const USER_PAGE = `<!doctype html>
 .home-alliance-block{margin:18px 0 0;padding:0;background:transparent;border:0;box-shadow:none}
 .home-alliance-block .alliance-board{display:block;width:100%;height:auto;border:1px solid #dba00d;border-radius:15px;background:#050505;box-shadow:0 0 17px rgba(255,177,17,.22)}
 .home-welcome-card .member-summary{margin:10px 0;padding:12px;border:1px solid rgba(231,185,73,.55);border-radius:14px;background:rgba(0,0,0,.35)}
-@media(max-width:480px){.home-welcome-card{padding:16px 13px 15px;border-radius:23px}.home-welcome-title{font-size:24px}.home-field-group label{font-size:14px}.home-welcome-card .home-input{height:55px}.home-welcome-card .home-check-btn{min-height:57px;font-size:16px}}
+@media(max-width:480px){.home-welcome-card{padding:0 13px 15px;border:0;border-radius:0;box-shadow:none;background:transparent}.home-welcome-title{font-size:24px}.home-field-group label{font-size:14px}.home-welcome-card .home-input{height:55px}.home-welcome-card .home-check-btn{min-height:57px;font-size:16px}}
 </style></head><body>
 <div id="bootScreen" class="boot-screen" role="status" aria-live="polite"><div class="boot-inner"><div class="boot-mark">✦</div><div class="eyebrow">CENTRAL DISTRIBUTION HUB</div><h2 style="margin:8px 0;color:#fff;letter-spacing:.08em">GLOBAL DISTRIBUTION 2027</h2><div class="boot-spinner"></div><div id="bootStatus" class="boot-status">Menyiapkan aplikasi…</div></div></div>
 <main class="shell"><header class="site-header"><img src="data:image/webp;base64,${GD_HEADER_IMAGE}" alt="Global Distribution 2027 · Central Distribution Hub" fetchpriority="high"></header><section id="home" class="home-panel">
