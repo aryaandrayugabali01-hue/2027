@@ -391,4 +391,8 @@ The backend continues to enforce account password verification for invoice creat
 - Source commit: `bcc8ecf9244e22e62ab918a679769e72bfcf47fe`.
 - Static audit: 63 unique member-page DOM IDs; 47 member-script references; all references resolve; no duplicate member-page IDs.
 - Web Crypto PBKDF2 100,000-iteration runtime check succeeded in the available Cloudflare execution environment.
-- End-to-end participant registration and post-deployment 100% traffic readback are recorded in `docs/PRODUCTION_AUDIT_ACCOUNT_REGISTRATION_V65.md`.
+- Worker version: **65**; version ID: `12b707b6-5165-4046-8f8b-cab227d000b3`.
+- Deployment ID: `1cf5507e-e2ae-4f2e-ae91-ef5c60c51d4d`; Cloudflare deployment readback confirms **100%** traffic on v65.
+- Existing `DB` and `ADMIN_ID` bindings remain attached. Post-deployment D1 readback reports one active participant, zero member accounts and zero invoices, with zero database rows written by the audit.
+- Static audit: 63 unique member-page element IDs; 47 member-script DOM references; all references resolve. PBKDF2 100,000-iteration runtime check succeeded.
+- A real participant password submission is still needed to confirm the final browser-to-production-D1 journey; the audit does not create an account using a placeholder password. See `docs/PRODUCTION_AUDIT_ACCOUNT_REGISTRATION_V65.md`.
