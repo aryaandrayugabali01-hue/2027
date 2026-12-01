@@ -25,7 +25,7 @@ QRIS is always served as a generated illustration labeled **ILUSTRASI QRIS – B
 
 ## Current release status
 
-The existing production Worker `global-distribution-2027` is deployed at **version 67 (100% traffic)**. Version ID: `7ecc572f-ad0d-4c92-9a7b-272491bb54e3`; deployment ID: `447dc5bd-2c22-4c8f-81f2-1a6ac0ccb66c`; source commit: `f53bd2f9f3509e49452c9ad5e134e46df9a6ca28`. This release includes the Home post-login button visibility fix, the reference-aligned Reward Activation Dashboard invoice, and the read-only catalogue reward value in invoice history. Existing Worker, D1 database and `ADMIN_ID` binding are retained. Payment total remains limited to the admin/activation fee; QRIS remains a clearly marked illustration. Physical Android browser acceptance remains pending.
+The existing production Worker `global-distribution-2027` is deployed at **version 68 (100% traffic)**. Version ID: `1bb5ea68-1d4e-4adf-a2b4-86c008e748e1`; deployment ID: `aff94e75-4e32-4d33-b15a-7b887b1c784a`; source commit: `ca48931e5792a6b6116770fbabe90eb2646ab95b`. This presentation-only release removes participant WhatsApp, Reference ID and duplicate account-status text from the Gifts page only. Home and Profile summaries are preserved. Existing gift-selection eligibility, login/account flow, invoice/payment flow, API routes, D1 database and `ADMIN_ID` binding remain unchanged. Android browser visual acceptance remains pending.
 
 See [worker documentation](worker/README.md), [production audit](docs/PRODUCTION_AUDIT.md), [Profile registration audit v59](docs/PRODUCTION_AUDIT_PROFILE_REGISTER_V59.md), and [reward image audit v60](docs/PRODUCTION_AUDIT_REWARD_IMAGES_V60.md).
 
