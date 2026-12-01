@@ -174,6 +174,94 @@ const USER_PAGE = `<!doctype html>
   #home .home-alliance-grid{column-gap:7px!important;row-gap:4px!important}
   #home .home-alliance-grid .alliance-card{border-radius:9px!important}
 }
+
+/* Header cleanup: the bell and menu glyphs are baked into the header artwork */
+.site-header{position:relative;isolation:isolate}
+.site-header img{position:relative;z-index:0}
+.site-header::after{
+  content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse clamp(14px,3.6vw,25px) clamp(14px,3.7vw,25px) at 84.9% 49%,#050505 98%,transparent 100%),
+    radial-gradient(ellipse clamp(13px,3.3vw,23px) clamp(10px,2.8vw,19px) at 94.1% 49%,#050505 98%,transparent 100%);
+}
+/* Shared 3D depth system for every member page */
+:root{--gd-gold-glow:rgba(224,166,45,.23);--gd-deep-shadow:rgba(0,0,0,.58)}
+.panel:not(.home-panel){
+  position:relative;isolation:isolate;transform-style:preserve-3d;
+  background:linear-gradient(145deg,rgba(39,37,27,.98),rgba(17,21,18,.99) 46%,rgba(8,11,10,.99))!important;
+  border:1px solid rgba(220,183,100,.48)!important;border-top-color:rgba(255,226,151,.8)!important;
+  box-shadow:inset 0 1px 0 rgba(255,245,205,.17),inset 0 -2px 0 rgba(0,0,0,.48),0 2px 0 rgba(255,211,111,.16),0 8px 0 rgba(0,0,0,.32),0 17px 34px var(--gd-deep-shadow),0 0 22px var(--gd-gold-glow)!important;
+}
+.product{
+  position:relative;transform-style:preserve-3d;border:1px solid rgba(218,185,115,.52)!important;
+  border-top-color:rgba(255,231,166,.78)!important;border-radius:16px!important;
+  background:linear-gradient(145deg,#272419,#111512 48%,#080b0a)!important;
+  box-shadow:inset 0 1px 0 rgba(255,246,207,.15),inset 0 -2px 0 rgba(0,0,0,.55),0 3px 0 rgba(102,73,25,.8),0 8px 17px rgba(0,0,0,.42),0 0 12px rgba(211,164,53,.08)!important;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;
+}
+.product img{box-shadow:inset 0 2px 5px rgba(0,0,0,.15),0 2px 5px rgba(0,0,0,.22)}
+@media(hover:hover){.product:hover{transform:perspective(900px) translateY(-4px) rotateX(1.1deg);border-color:rgba(255,219,120,.9)!important;box-shadow:inset 0 1px 0 rgba(255,246,207,.2),0 4px 0 rgba(102,73,25,.75),0 13px 24px rgba(0,0,0,.5),0 0 17px rgba(211,164,53,.2)!important}}
+.btn{
+  position:relative;transform:translateY(-1px);border:1px solid rgba(255,229,159,.58);border-top-color:rgba(255,245,203,.95);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(91,57,8,.2),0 3px 0 rgba(92,62,17,.75),0 7px 13px rgba(0,0,0,.38);
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+.btn.secondary,.btn.ghost{border-color:rgba(209,176,102,.7);border-top-color:rgba(255,230,164,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 -2px 0 rgba(0,0,0,.55),0 3px 0 rgba(0,0,0,.65),0 7px 14px rgba(0,0,0,.34)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 2px 5px rgba(0,0,0,.22),0 1px 0 rgba(0,0,0,.65),0 3px 7px rgba(0,0,0,.28)}
+.input,.select{
+  border-color:rgba(188,157,94,.72)!important;border-top-color:rgba(255,224,153,.68)!important;
+  background:linear-gradient(180deg,#050706,#101311)!important;
+  box-shadow:inset 0 3px 7px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,244,196,.08),0 1px 0 rgba(255,224,153,.08)!important;
+}
+.input:focus,.select:focus{border-color:#f0c65d!important;box-shadow:inset 0 3px 7px rgba(0,0,0,.62),0 0 0 2px rgba(237,190,75,.15),0 0 13px rgba(237,190,75,.2)!important}
+.member-summary{
+  border-color:rgba(219,180,93,.66)!important;background:linear-gradient(145deg,#242116,#0b0e0d 70%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,239,184,.14),0 3px 0 rgba(0,0,0,.5),0 8px 18px rgba(0,0,0,.3)!important;
+}
+.modal-card{
+  transform:perspective(1000px) rotateX(.6deg);border:1px solid rgba(239,199,106,.8)!important;border-top-color:#ffe9ad!important;
+  background:linear-gradient(145deg,#28251b,#111613 54%,#080b0a)!important;
+  box-shadow:inset 0 1px 0 rgba(255,247,211,.16),inset 0 -3px 0 rgba(0,0,0,.5),0 4px 0 rgba(89,63,22,.85),0 22px 60px rgba(0,0,0,.78),0 0 26px rgba(224,166,45,.15)!important;
+}
+.invoice-paper{box-shadow:0 3px 0 rgba(86,62,25,.75),0 11px 22px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.65)!important}
+.invoice-reward,.invoice-fee,.invoice-total-row{box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(86,62,25,.12)}
+.tag,.status{box-shadow:inset 0 1px 0 rgba(255,243,204,.12),0 2px 4px rgba(0,0,0,.28)}
+/* Bottom navigation: evenly sized touch targets and raised active tab */
+.bottom{
+  left:0!important;right:0!important;bottom:0!important;z-index:20!important;
+  display:flex!important;align-items:stretch!important;justify-content:center!important;
+  gap:clamp(6px,2vw,12px)!important;
+  padding:10px max(10px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))!important;
+  border-top:1px solid rgba(236,194,91,.68)!important;
+  background:linear-gradient(180deg,rgba(26,22,13,.97),rgba(7,9,8,.99) 48%,#030404)!important;
+  box-shadow:0 -5px 22px rgba(0,0,0,.58),0 -1px 10px rgba(228,174,53,.17),inset 0 1px 0 rgba(255,242,194,.14)!important;
+  backdrop-filter:blur(18px);
+}
+.bottom button{
+  flex:1 1 0!important;width:0;max-width:none!important;min-width:0;min-height:64px;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:3px!important;padding:7px 4px 6px!important;
+  border:1px solid rgba(202,171,99,.24)!important;border-top-color:rgba(255,227,160,.4)!important;border-radius:16px!important;
+  background:linear-gradient(145deg,rgba(39,37,29,.72),rgba(9,12,11,.96))!important;
+  color:#b6b3aa!important;font-size:12px!important;font-weight:650!important;line-height:1.15!important;
+  box-shadow:inset 0 1px 0 rgba(255,245,210,.09),inset 0 -2px 0 rgba(0,0,0,.62),0 3px 0 rgba(0,0,0,.68),0 7px 13px rgba(0,0,0,.34)!important;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease,color .18s ease!important;
+  -webkit-tap-highlight-color:transparent;
+}
+.bottom button .ico{display:grid!important;place-items:center;width:27px;height:27px;margin:0!important;font-size:0!important}
+.bottom button .ico svg{width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.bottom button .nav-label{display:block;white-space:nowrap}
+.bottom button.active{
+  transform:perspective(500px) translateY(-4px) rotateX(1deg)!important;
+  border:1px solid #f0c64d!important;border-top-color:#fff0a5!important;
+  background:linear-gradient(145deg,#d49e34,#7b581d 36%,#31240d)!important;color:#fff0a1!important;
+  box-shadow:inset 0 2px 0 rgba(255,246,197,.52),inset 0 -3px 0 rgba(75,46,7,.7),0 3px 0 #5b3d10,0 8px 18px rgba(0,0,0,.52),0 0 17px rgba(231,178,56,.3)!important;
+}
+.bottom button:active{transform:translateY(1px)!important}
+@media(min-width:580px){.bottom{padding-left:max(16px,calc((100vw - 780px)/2 + 16px))!important;padding-right:max(16px,calc((100vw - 780px)/2 + 16px))!important}}
+@media(max-width:360px){.bottom{gap:5px!important;padding-left:7px!important;padding-right:7px!important}.bottom button{min-height:60px;font-size:11px!important;border-radius:13px!important}.bottom button .ico,.bottom button .ico svg{width:24px;height:24px}}
+@media(prefers-reduced-motion:reduce){.product,.btn,.bottom button{transition:none!important}}
+
 </style></head><body>
 <div id="bootScreen" class="boot-screen" role="status" aria-live="polite"><div class="boot-inner"><div class="boot-mark">✦</div><div class="eyebrow">CENTRAL DISTRIBUTION HUB</div><h2 style="margin:8px 0;color:#fff;letter-spacing:.08em">GLOBAL DISTRIBUTION 2027</h2><div class="boot-spinner"></div><div id="bootStatus" class="boot-status">Menyiapkan aplikasi…</div></div></div>
 <main class="shell"><header class="site-header"><img src="data:image/webp;base64,${GD_HEADER_IMAGE}" alt="Global Distribution 2027 · Central Distribution Hub" fetchpriority="high"></header><section id="home" class="home-panel">
@@ -223,7 +311,11 @@ const USER_PAGE = `<!doctype html>
 <section id="invoice" class="panel hidden"><div class="eyebrow">OFFICIAL REWARD DISTRIBUTION</div><h2>Dokumen Distribusi Hadiah</h2><div id="invoiceContainer"></div><div class="invoice-actions"><button id="confirmPayment" class="btn" disabled>ACTIVATE NOW</button><button id="backToGifts" class="btn secondary full">Kembali ke pilihan hadiah</button></div><p class="muted">Konfirmasi ini mengirim permintaan pemeriksaan pembayaran kepada admin. Status aktivasi berubah setelah admin menyetujui pembayaran.</p></section>
 <section id="profile" class="panel hidden"><div class="eyebrow">MEMBER ACCOUNT</div><h2>Profile & Status Distribusi</h2><div id="profileMemberSummary" class="member-summary hidden"></div><div id="profileInfo" class="muted">Login untuk melihat status invoice dan distribusi hadiah.</div><button id="profileLogin" class="btn full">Login</button></section>
 <div class="footer">GLOBAL DISTRIBUTION 2027 · Central Distribution Hub</div></main>
-<nav class="bottom" aria-label="Navigasi utama"><button data-tab="home" class="active"><span class="ico">⌂</span>Home</button><button data-tab="gifts"><span class="ico">✧</span>Hadiah</button><button data-tab="profile"><span class="ico">◉</span>Profile</button></nav>
+<nav class="bottom" aria-label="Navigasi utama">
+<button type="button" data-tab="home" class="active" aria-current="page"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9.5 21v-6h5v6"/></svg></span><span class="nav-label">Home</span></button>
+<button type="button" data-tab="gifts"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2.5 2.3 6.9 7.2 2.6-7.2 2.5-2.3 7-2.3-7-7.2-2.5 7.2-2.6L12 2.5Z"/></svg></span><span class="nav-label">Hadiah</span></button>
+<button type="button" data-tab="profile"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-1.4a7.5 7.5 0 0 1 15 0V21Z"/></svg></span><span class="nav-label">Profile</span></button>
+</nav>
 <div id="validationModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="validationTitle"><div class="modal-card" style="text-align:center"><div id="validationMark" class="verification-mark">!</div><h2 id="validationTitle">Pemeriksaan Data</h2><p id="validationText" class="muted">Memeriksa data peserta.</p><button id="validationAction" class="btn full">Mengerti</button></div></div>
 <div id="memberModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="memberTitle"><div class="modal-card"><div class="eyebrow">MEMBER ACCOUNT</div><h2 id="memberTitle">Sebelum melanjutkan</h2><p id="memberIntro" class="muted">Sebelum melanjutkan, silakan membuat akun terlebih dahulu untuk memudahkan distribusi hadiah.</p>
 <div id="loginEntry" class="hidden">
