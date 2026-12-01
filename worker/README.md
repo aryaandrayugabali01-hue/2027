@@ -378,3 +378,17 @@ The backend continues to enforce account password verification for invoice creat
 - Deployment ID: `27a74111-6958-48de-a429-8c4d2440ee7e`; Cloudflare deployment readback confirms **100%** traffic on v64.
 - Version upload reported a successful Worker startup (2 ms); settings readback confirms the existing `DB` database ID and `ADMIN_ID` secret-text binding remain attached.
 - Post-deployment D1 readback remains read-only and reports one active participant, zero member accounts and zero invoices. End-to-end signup still needs the participant's fresh WhatsApp session and password submission.
+
+
+## Profile registration and password hashing follow-up — Worker v65
+
+- Exposed the existing Profile **Buat Akun** action for participants who have not yet created a browser-verified session. The Profile page no longer forces the Login modal to cover the account-creation action.
+- The registration action starts the existing WhatsApp validation flow; password creation remains gated by the server's active-participant and session checks.
+- Hides member identity/status summary panels until a verified session exists.
+- Avoids a redundant second PBKDF2 derivation when the current request has successfully inserted its own password hash. Existing-account and concurrent registration paths still verify the submitted password against the committed hash.
+- Keeps PBKDF2-HMAC-SHA-256 at 100,000 iterations and keeps the guard at the supported maximum.
+- Rewords the generic account setup failure so it no longer incorrectly claims the WhatsApp session must be reverified.
+- Source commit: `bcc8ecf9244e22e62ab918a679769e72bfcf47fe`.
+- Static audit: 63 unique member-page DOM IDs; 47 member-script references; all references resolve; no duplicate member-page IDs.
+- Web Crypto PBKDF2 100,000-iteration runtime check succeeded in the available Cloudflare execution environment.
+- End-to-end participant registration and post-deployment 100% traffic readback are recorded in `docs/PRODUCTION_AUDIT_ACCOUNT_REGISTRATION_V65.md`.
