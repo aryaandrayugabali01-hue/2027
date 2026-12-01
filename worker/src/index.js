@@ -882,16 +882,31 @@ async function handle(request, env) {
     if (!session) return jsonResponse({ error: "Sesi tidak valid atau telah kedaluwarsa. Validasi WhatsApp kembali." }, 401);
     const password = String(body.password || "");
     if (password.length < 8 || password.length > 128) return jsonResponse({ error: "Password harus 8 sampai 128 karakter." }, 400);
-    const account = await env.DB.prepare("SELECT password_salt,password_hash,iterations FROM member_accounts WHERE phone=? LIMIT 1").bind(session.phone).first();
+    let account = await env.DB.prepare("SELECT password_salt,password_hash,iterations FROM member_accounts WHERE phone=? LIMIT 1").bind(session.phone).first();
+    const accountWasAlreadyPresent = !!account;
     if (!account) {
       const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
       const hash = await pbkdf2(password, salt, PASSWORD_ITERATIONS);
-      await env.DB.prepare("INSERT INTO member_accounts(phone,password_salt,password_hash,iterations) VALUES(?,?,?,?)").bind(session.phone, salt, hash, PASSWORD_ITERATIONS).run();
-    } else {
-      const candidate = await pbkdf2(password, account.password_salt, account.iterations);
-      if (!constantTimeEqual(candidate, account.password_hash)) return jsonResponse({ error: "Password tidak cocok." }, 401);
+      // Concurrent validation sessions may attempt account creation for the same phone.
+      // Keep the first committed password record and verify against that stored record.
+      await env.DB.prepare("INSERT INTO member_accounts(phone,password_salt,password_hash,iterations) VALUES(?,?,?,?) ON CONFLICT(phone) DO NOTHING")
+        .bind(session.phone, salt, hash, PASSWORD_ITERATIONS).run();
+      account = await env.DB.prepare("SELECT password_salt,password_hash,iterations FROM member_accounts WHERE phone=? LIMIT 1").bind(session.phone).first();
+      if (!account) throw new Error("Account creation did not persist.");
     }
-    await env.DB.prepare("UPDATE claim_sessions SET password_verified_at=? WHERE token=?").bind(Date.now(), session.token).run();
+    const candidate = await pbkdf2(password, account.password_salt, account.iterations);
+    if (!constantTimeEqual(candidate, account.password_hash)) {
+      return jsonResponse({
+        error: accountWasAlreadyPresent
+          ? "Password tidak cocok."
+          : "Akun untuk nomor ini sedang dibuat dari sesi lain. Gunakan password yang pertama kali dibuat, atau login kembali."
+      }, 401);
+    }
+    const verification = await env.DB.prepare("UPDATE claim_sessions SET password_verified_at=? WHERE token=?")
+      .bind(Date.now(), session.token).run();
+    if (!verification.meta?.changes) {
+      return jsonResponse({ error: "Akun sudah tersimpan, tetapi sesi WhatsApp berakhir. Periksa WhatsApp kembali lalu login." }, 401);
+    }
     return jsonResponse({ ok: true, password_verified: true });
   }
   if (url.pathname === "/api/payments/create" && request.method === "POST") {
