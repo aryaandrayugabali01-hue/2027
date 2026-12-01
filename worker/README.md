@@ -200,3 +200,17 @@ The backend continues to enforce account password verification for invoice creat
 - Source commit: `d071a47b978b0349302b6fa0dec9f72c8b62c505`; source blob: `a1a5d290a3c1a69e341e284c5a6ccbde2c7dda37`.
 - Cloudflare readback confirms the existing `DB` D1 binding and `ADMIN_ID` secret binding are retained.
 - Static source checks confirm three hero slides/images, the unchanged 1.72:1 carousel frame, and the Home-only alliance block. Live visual confirmation in a browser/physical Android session was not completed.
+
+## Latest production UI release — Worker v47
+
+- Corrected the Home **Aliansi Global** section after the previous single-image presentation did not match the requested visual.
+- Restored the title **Aliansi Global**.
+- The existing provider artwork is now displayed as **39 separate visual card elements**, arranged in **3 columns**. The original blue provider cards and their logos/characters are retained.
+- Removed the screenshot heading and arrow from the artwork presentation, as well as the outer gold frame, border, rounded wrapper, and glow.
+- The section remains on Home only.
+- The three-image Home hero carousel and its shared **1.72:1** frame remain unchanged.
+- Worker version: **47**; version ID: `b9ba17e2-3231-435c-bba7-5ca59fa0a77e`.
+- Deployment ID: `6439d1e8-1750-4723-b90e-9f9942ed9fff`; traffic allocation: **100%**.
+- Source commit: `85f761a92299fb7d4b71b3e95117181adbb07479`; source blob: `0a7c0735309c2d2499ad5d92e4e89e8f718f5ff8`.
+- Cloudflare readback confirms the existing `DB` D1 binding and `ADMIN_ID` secret binding are retained.
+- Static source checks confirm 39 generated grid items, three columns, Home-only placement, and the unchanged carousel settings. Live visual confirmation in the user's browser was not available during deployment.
