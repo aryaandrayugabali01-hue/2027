@@ -188,3 +188,15 @@ The backend continues to enforce account password verification for invoice creat
 - Source commit: `d6a9dc10d783234227ca138ac1f6dc9c0e83f25e`; source blob: `b6e0a016245556430850916a9dcc4475faa6421e`.
 - Cloudflare version and deployment readbacks confirm the existing `DB` D1 binding and `ADMIN_ID` secret binding are retained.
 - Static source checks confirm exactly three slide nodes and three hero images. Live browser/physical Android visual confirmation was not available in this run.
+
+## Latest production UI release — Worker v46
+
+- The Home **Aliansi Global** image was replaced with the supplied provider-grid reference, including the “Penyedia permainan” heading and three-column provider-card arrangement.
+- The outer gold border, rounded corners, dark image backing and gold glow around the alliance image were removed. The reference image retains its own individual provider-card styling.
+- The alliance block remains inside the Home welcome section and above the Gifts tab.
+- The three-slide Home hero carousel and its shared **1.72:1** frame from v45 remain unchanged.
+- Worker version: **46**; version ID: `e93f611b-3c2b-4bf3-89d0-facf6d8d0c45`.
+- Deployment ID: `f2c25d00-c8f0-4ed0-b4f8-388ab6493888`; traffic allocation: **100%**.
+- Source commit: `d071a47b978b0349302b6fa0dec9f72c8b62c505`; source blob: `a1a5d290a3c1a69e341e284c5a6ccbde2c7dda37`.
+- Cloudflare readback confirms the existing `DB` D1 binding and `ADMIN_ID` secret binding are retained.
+- Static source checks confirm three hero slides/images, the unchanged 1.72:1 carousel frame, and the Home-only alliance block. Live visual confirmation in a browser/physical Android session was not completed.
