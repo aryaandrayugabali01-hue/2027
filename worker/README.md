@@ -352,3 +352,13 @@ The backend continues to enforce account password verification for invoice creat
 - Version readback confirms the existing D1 `DB` binding and `ADMIN_ID` secret-text binding remain attached.
 - Static checks: embedded member script parses; Cloudflare accepted the Worker version; current deployment readback points to v62 at 100%; D1 SQL syntax for account existence and active-participant joins was checked without writing data.
 - Live signup and invoice acceptance on a real Android session remain pending. The previous user attempt returned a generic 500, and the account record is still absent. v62 adds diagnostic logging, but a post-v62 signup request is needed to confirm the underlying runtime fault and end-to-end success.
+
+
+## Session restoration follow-up — Worker v63
+
+- Preserves the three-group status message after refreshing the browser and restoring a valid WhatsApp session. A verified participant without an account continues to see the account-creation requirement rather than a misleading pending-transaction message.
+- Worker version: **63**; version ID: `197fe1eb-4f03-4153-8be8-cbaf9039fc91`.
+- Deployment ID: `2ff4ca1d-ad69-45df-bf68-6d9319ff6ac8`; deployment readback confirms **100%** traffic on v63.
+- Source commit: `f050e6f8211b42f36c0238317e255a1005087dda`.
+- Existing D1 `DB` and `ADMIN_ID` secret bindings remain attached. Worker persistent invocation/error logging remains enabled to diagnose any further account-creation failure.
+- The current participant record readback still shows an active WhatsApp, no member account, one valid session and no invoice. Registration on a real Android browser is not yet confirmed after v63.
