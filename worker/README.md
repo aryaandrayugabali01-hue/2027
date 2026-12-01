@@ -374,4 +374,7 @@ The backend continues to enforce account password verification for invoice creat
 - No D1 migration, new Worker, database, domain, or repository was created. Existing `DB` and `ADMIN_ID` bindings are retained.
 - Source commit: `b6cd579815a84696cd8db31cfa0751125b2e2976`.
 - Static verification: one password-iteration constant updated, one upper-bound guard updated, and the unchanged account/session/payment route contracts reviewed.
-- Live signup acceptance must be confirmed by the participant after the Worker v64 deployment using a fresh WhatsApp validation session.
+- Worker version: **64**; version ID: `78edeff7-53f1-4f2b-b0c5-b54de6649a19`.
+- Deployment ID: `27a74111-6958-48de-a429-8c4d2440ee7e`; Cloudflare deployment readback confirms **100%** traffic on v64.
+- Version upload reported a successful Worker startup (2 ms); settings readback confirms the existing `DB` database ID and `ADMIN_ID` secret-text binding remain attached.
+- Post-deployment D1 readback remains read-only and reports one active participant, zero member accounts and zero invoices. End-to-end signup still needs the participant's fresh WhatsApp session and password submission.
