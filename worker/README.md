@@ -336,3 +336,19 @@ The backend continues to enforce account password verification for invoice creat
 - Version readback confirms the existing D1 `DB` binding and `ADMIN_ID` secret-text binding remain attached.
 - Static checks confirmed the new SQL conflict clause is accepted by the existing D1 SQLite schema, Worker source upload was accepted by Cloudflare, and deployment readback points to v61 at 100% traffic.
 - A live end-to-end signup test on the public browser remains unverified: Cloudflare Browser Rendering returned HTTP 429 with a 10,513-second retry window, and the public health route was inaccessible to the available external inspection tool. No test participant or account data was created.
+
+
+## Three member access groups and account-first reward selection — Worker v62
+
+- **Group 1 — Unverified:** can browse the 27-item catalog and product details only. The product selection action remains disabled until the existing active-WhatsApp participant check succeeds.
+- **Group 2 — Verified, no account:** can view the catalog, is prompted to create an account, and cannot select a reward or create an invoice until password creation is saved and verified.
+- **Group 3 — Account created:** must have a password-verified member session before the selection API accepts an invoice request. A successful account/password check returns the current eligibility and pending-transaction state; eligible members can select a reward and receive the existing invoice.
+- The backend now returns an explicit `member_status` for validation, session restoration, login and password verification. The same account check is enforced again by `POST /api/payments/create`; client-side buttons are not the only access control.
+- Existing pending-review or approved transactions remain locked according to the existing payment rule. Payment formulas, QRIS display-only rule, reward catalog, session lifetime, database schema, admin access, Worker, D1 database and domain were preserved.
+- Added endpoint-specific error logging for password/account setup so a repeated registration failure can be traced to its actual Worker error. Worker Observability persistent logs and invocation logs are enabled for the existing Worker at 100% sampling for diagnosis.
+- Source commit: `f5665b2880649eca22486b6c042b7f5941b14deb`.
+- Worker version: **62**; version ID: `04de9e63-8f6c-45a1-8e75-237633cf1551`.
+- Deployment ID: `8e2379a9-61c4-4d21-b952-22a0ec5c42ff`; Cloudflare deployment readback confirms **100%** traffic on v62.
+- Version readback confirms the existing D1 `DB` binding and `ADMIN_ID` secret-text binding remain attached.
+- Static checks: embedded member script parses; Cloudflare accepted the Worker version; current deployment readback points to v62 at 100%; D1 SQL syntax for account existence and active-participant joins was checked without writing data.
+- Live signup and invoice acceptance on a real Android session remain pending. The previous user attempt returned a generic 500, and the account record is still absent. v62 adds diagnostic logging, but a post-v62 signup request is needed to confirm the underlying runtime fault and end-to-end success.
