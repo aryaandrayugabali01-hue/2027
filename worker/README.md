@@ -13,6 +13,10 @@ Source for the existing production Worker `global-distribution-2027`.
 
 This configuration reuses the existing Worker and D1 database. It does not create a second application or database.
 
+## Change control and frozen workflow
+
+The approved application workflow and business/system behavior are frozen at Worker version 31. Future work is limited to presentation-only changes: layout, spacing, responsive styling, colors, typography, icons, decorative graphics, product imagery, copywriting, labels, wording and accessibility/readability improvements that preserve behavior. Participant flow, validation, selection eligibility, accounts/passwords, session restoration, APIs, database behavior, invoice/payment rules, status transitions and Admin permissions must remain unchanged unless the project owner explicitly authorizes a functional change. See [docs/CHANGE_CONTROL.md](../docs/CHANGE_CONTROL.md) for the binding change-control rules.
+
 ## Files
 
 - `src/index.js`: active source under version control. The first import commit preserves the unmodified production script in Git history.
