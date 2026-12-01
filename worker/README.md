@@ -214,3 +214,16 @@ The backend continues to enforce account password verification for invoice creat
 - Source commit: `85f761a92299fb7d4b71b3e95117181adbb07479`; source blob: `0a7c0735309c2d2499ad5d92e4e89e8f718f5ff8`.
 - Cloudflare readback confirms the existing `DB` D1 binding and `ADMIN_ID` secret binding are retained.
 - Static source checks confirm 39 generated grid items, three columns, Home-only placement, and the unchanged carousel settings. Live visual confirmation in the user's browser was not available during deployment.
+
+## Latest production UI release — Worker v48
+
+- Removed the blue background fields from each provider tile in the Home **Aliansi Global** grid.
+- Kept the existing provider sprite, logos, characters, card order, 3-column layout, and **Aliansi Global** heading.
+- Implemented per-card browser-canvas transparency using an edge-connected blue-pixel flood fill. This preserves foreground artwork that is not connected to the tile background.
+- The outer gold frame remains removed.
+- The three-image Home hero carousel and shared **1.72:1** frame remain unchanged.
+- Worker version: **48**; version ID: `77c06ff9-2cfb-4609-9f29-e8466df5d6f2`.
+- Deployment ID: `1d2ee0cb-862d-43fb-a10c-27a52df280bf`; traffic allocation: **100%**.
+- Source commit: `6611c30b5e2fb2d1b08dad8a8fc7e28f1dea1e23`; source blob: `b34682cb353b00dc1dca517f56f26479762fbc81`.
+- Cloudflare readback confirms the existing `DB` D1 binding and `ADMIN_ID` secret binding are retained.
+- Static source validation and Cloudflare version upload succeeded. Direct public page verification returned HTTP 403, so live browser rendering could not be confirmed from the deployment check.
