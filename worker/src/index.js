@@ -19,9 +19,9 @@ const USER_PAGE = `<!doctype html>
 @keyframes bootFailSafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 /* HOME reference layout: banner is scoped to the Home tab */
 .home-panel{padding:0!important;margin:0 0 16px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible}
-.home-panel>.hero-carousel{width:100%;margin:0 0 14px;border:0;border-radius:0;background:#050505;box-shadow:none;min-height:0;overflow:hidden}
-.home-panel .hero-slide{border-radius:0;background:#050505}
-.home-panel .hero-image{display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:1.72/1;object-fit:cover;object-position:center}
+.home-panel>.hero-carousel{position:relative;width:100%;aspect-ratio:1.72/1;height:auto;margin:0 0 14px;border:0;border-radius:0;background:#050505;box-shadow:none;min-height:0;overflow:hidden}
+.home-panel .hero-slide,.home-panel .hero-slide.is-active{position:absolute;inset:0;width:100%;height:100%;min-height:0;border-radius:0;background:#050505}
+.home-panel .hero-image{display:block;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:center}
 .home-panel .hero-pagination{bottom:12px}
 .home-welcome-card{position:relative;margin:0 0 14px;padding:0 16px 18px;border:0;border-radius:0;background:transparent;box-shadow:none}
 .home-welcome-title{margin:0 4px 13px;color:#fff;font-size:clamp(22px,5.5vw,30px);font-weight:800;line-height:1.2}
