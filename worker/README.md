@@ -270,3 +270,17 @@ The backend continues to enforce account password verification for invoice creat
 - Source commit: `60ef1a14fb948b8a47ce1a9d277c97fa17bf4586`.
 - Cloudflare deployment readback confirms the existing `DB` D1 binding and `ADMIN_ID` secret remain attached.
 - The final v55 upload and deployment passed Cloudflare Worker validation. Post-deployment live image fetch verification could not be completed because Cloudflare Browser Run rate-limited further browser sessions; therefore the three upstream image responses remain runtime-unverified. The same-origin fallback path is present in the deployed source.
+
+
+## Home layout repair — Worker v56
+
+- Corrected the member bottom navigation positioning. The `.bottom` navigation now uses `position: fixed` with the existing left/right/bottom anchors, z-index, safe-area padding, 3D button styling and equal-width touch targets. It remains attached to the viewport instead of appearing after the page footer.
+- Added a scroll-to-top reset to the existing `show(name)` tab-switch function so each selected page opens at its top rather than inheriting the previous tab's scroll position.
+- Preserved the existing Home section order, three-slide Home-only carousel, **1.72:1** carousel frame, welcome card, 39-logo three-column Aliansi Global grid, footer, and navigation labels.
+- This is presentation-only. The function's existing tab visibility, Hadiah active state during Invoice, login prompts, API calls, session handling and all participant/payment rules remain unchanged.
+- Worker version: **56**; version ID: `97d6071a-2ee3-4c89-836f-6838eb4a30dc`.
+- Deployment ID: `f9e930a0-05aa-4abb-8b39-ff0a040900a1`; Cloudflare deployment readback confirms **100%** traffic on v56.
+- Source commit: `365ce2d235c922c72a05429f700e7e308c2fb0e6`.
+- Cloudflare version readback confirms the existing `DB` D1 binding and `ADMIN_ID` secret-text binding remain attached.
+- Static source checks confirmed the fixed-position declaration and scroll reset are each present exactly once in the intended CSS/JavaScript locations. Cloudflare accepted the Worker version and deployment.
+- Public HTTP/browser visual confirmation could not be completed during this run because the public route returned `Forbidden` to the available inspection request. Physical Android rendering remains to be confirmed in the user's browser.
