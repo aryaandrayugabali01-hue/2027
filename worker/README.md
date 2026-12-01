@@ -299,3 +299,21 @@ The backend continues to enforce account password verification for invoice creat
 - Cloudflare version readback confirms the existing `DB` D1 binding and `ADMIN_ID` secret-text binding remain attached.
 - Static checks confirm balanced CSS braces, the Hadiah outer-panel border removal, enhanced product and detail-image styling, preserved `object-fit: contain`, and unchanged product image source/selection code. Cloudflare accepted the Worker version and deployment.
 - Browser-rendered screenshot comparison and physical Android visual confirmation were not completed in this run.
+
+
+## Participant verification gift reveal — Worker v58
+
+- Reworked the existing validation-result modal with a presentation-only animated gift scene.
+- On a successful active-participant verification, the gift lid opens progressively over **3 seconds**. A warm light and sparkles appear as it opens; large gold trumpets enter from both sides near the end of the animation. The congratulatory title and message appear, followed by the **Pilih Hadiah** action at the 3-second mark.
+- When the WhatsApp number is not registered as an active participant, the modal uses an apology and wishes the participant better luck next year. A temporary verification/service error uses a separate retry-oriented message rather than incorrectly saying the number is unregistered.
+- The participant is still verified only by the existing `POST /api/validate` request. No browser-side success simulation was added.
+- The existing selection lock is preserved: when the participant is verified but `can_select_gift` is false because a prior transaction is pending review or approved, the modal states the restriction and offers **Lihat Katalog Hadiah**, not an enabled claim action.
+- The existing `validationAction` callback and Home-to-Hadiah navigation are retained. The success button label changes to **Pilih Hadiah** only when the existing server response permits gift selection.
+- Added a reduced-motion presentation so the gift appears open and the message/action are immediately visible when the device requests reduced motion.
+- No validation endpoint, request/response contract, eligibility condition, participant/session state, account/password flow, product selection, invoice/payment logic, database schema/query, Admin permission or binding was changed.
+- Worker version: **58**; version ID: `fa92fb40-bbda-4fd8-abec-9de0ac3e70c2`.
+- Deployment ID: `928b9f8c-905e-42af-8b9a-dc7c3f167370`; Cloudflare deployment readback confirms **100%** traffic on v58.
+- Source commit: `c4e65322e267dd8b807949a05bc5b2560ad25f85`.
+- Cloudflare version readback confirms the existing `DB` D1 binding and `ADMIN_ID` secret-text binding remain attached.
+- Static checks confirm the nested browser script parses, CSS blocks are balanced, gift opening is 3 seconds, both trumpet animations are present, the success CTA appears at 3 seconds, and the existing validation API/image paths remain intact.
+- Browser-rendered screenshots and a real Android participant-verification run were not available during this deployment. Final visual timing on the target Android device remains to be confirmed.
