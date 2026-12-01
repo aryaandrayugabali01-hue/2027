@@ -51,6 +51,129 @@ const USER_PAGE = `<!doctype html>
 .home-alliance-title{margin:0 0 10px;text-align:center;color:#f5dfa0;font-size:clamp(16px,4.5vw,21px);font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
 .home-alliance-grid{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .home-alliance-grid .alliance-card{display:block;width:100%;aspect-ratio:126/40;background-image:url("data:image/webp;base64,${GD_ALLIANCE_IMAGE}");background-repeat:no-repeat;background-size:317.46% 1710%;background-position:var(--ax) var(--ay);border:0;border-radius:0;box-shadow:none}
+
+/* Approved Home reference: compact framed welcome card + separate alliance grid */
+#home .home-welcome-card{
+  position:relative;
+  margin:26px 0 28px!important;
+  padding:12px 18px 12px!important;
+  border:2px solid #ffd04a!important;
+  border-radius:23px!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(133,88,10,.22),transparent 62%),linear-gradient(145deg,#15110a 0%,#070807 55%,#120d05 100%)!important;
+  box-shadow:0 0 14px rgba(255,183,13,.55),0 0 27px rgba(255,174,0,.18),inset 0 0 16px rgba(255,188,31,.08)!important;
+}
+#home .home-welcome-title{
+  margin:0 4px 6px!important;
+  color:#fff!important;
+  font-size:clamp(21px,3.8vw,26px)!important;
+  font-weight:850!important;
+  line-height:1.2!important;
+}
+#home .home-field-group{margin:0 0 5px!important}
+#home .home-field-group label{
+  margin:3px 4px 2px!important;
+  color:#f8f0dd!important;
+  font-size:clamp(12px,1.9vw,14px)!important;
+  line-height:1.2!important;
+}
+#home .home-field-icon{left:15px!important;font-size:22px!important}
+#home .home-tag-icon{font-size:25px!important}
+#home .home-welcome-card .home-input{
+  height:34px!important;
+  padding:5px 12px 5px 50px!important;
+  border:1.5px solid #b8a781!important;
+  border-radius:13px!important;
+  background:#050606!important;
+  color:#fff!important;
+  font-size:14px!important;
+}
+#home .home-welcome-card .home-check-btn{
+  min-height:38px!important;
+  margin-top:7px!important;
+  border:1px solid #ffda51!important;
+  border-radius:14px!important;
+  font-size:16px!important;
+  box-shadow:0 0 10px rgba(255,183,13,.25)!important;
+}
+#home .home-welcome-card .home-check-btn span{font-size:23px!important}
+#home .home-welcome-card .home-login-btn{
+  min-height:34px!important;
+  margin-top:6px!important;
+  border:2px solid #c99508!important;
+  border-radius:14px!important;
+  font-size:15px!important;
+}
+#home .home-welcome-card #homeMsg{margin:4px 4px 0!important}
+#home .home-alliance-block{
+  margin:28px 0 16px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#home .home-alliance-title{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  margin:0 0 17px!important;
+  color:#fff!important;
+  font-size:clamp(17px,3.7vw,23px)!important;
+  font-weight:850!important;
+  letter-spacing:.025em!important;
+  line-height:1.15!important;
+  text-align:center!important;
+  text-transform:uppercase!important;
+  white-space:nowrap!important;
+}
+#home .alliance-rule{
+  display:block;
+  flex:1 1 0;
+  min-width:10px;
+  max-width:125px;
+  height:2px;
+  border-radius:999px;
+  box-shadow:0 0 7px rgba(255,191,29,.9);
+}
+#home .alliance-rule-left{background:linear-gradient(90deg,transparent 0%,#ffbf28 68%,#fff1a0 100%)}
+#home .alliance-rule-right{background:linear-gradient(90deg,#fff1a0 0%,#ffbf28 32%,transparent 100%)}
+#home .alliance-handshake{
+  font-size:clamp(25px,4.8vw,34px);
+  line-height:1;
+  filter:grayscale(1) sepia(1) saturate(7) hue-rotate(3deg) drop-shadow(0 0 5px rgba(255,191,35,.75));
+}
+#home .home-alliance-grid{
+  display:grid!important;
+  width:100%!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  column-gap:clamp(7px,2.3vw,16px)!important;
+  row-gap:5px!important;
+}
+#home .home-alliance-grid .alliance-card{
+  display:block!important;
+  width:100%!important;
+  aspect-ratio:4.8/1!important;
+  border:1.4px solid #b17b09!important;
+  border-radius:12px!important;
+  background-color:#050505!important;
+  background-repeat:no-repeat!important;
+  background-size:100% 100%!important;
+  background-position:center!important;
+  box-shadow:inset 0 0 9px rgba(255,178,0,.12),0 0 5px rgba(255,169,0,.22)!important;
+  overflow:hidden!important;
+}
+@media(max-width:480px){
+  #home .home-welcome-card{padding:11px 13px 11px!important}
+  #home .home-welcome-title{font-size:22px!important}
+  #home .home-welcome-card .home-input{height:34px!important}
+  #home .home-welcome-card .home-check-btn{min-height:37px!important;font-size:15px!important}
+  #home .home-welcome-card .home-login-btn{min-height:33px!important;font-size:14px!important}
+  #home .home-alliance-title{gap:7px!important;font-size:17px!important}
+  #home .alliance-handshake{font-size:25px!important}
+  #home .home-alliance-grid{column-gap:7px!important;row-gap:4px!important}
+  #home .home-alliance-grid .alliance-card{border-radius:9px!important}
+}
 </style></head><body>
 <div id="bootScreen" class="boot-screen" role="status" aria-live="polite"><div class="boot-inner"><div class="boot-mark">✦</div><div class="eyebrow">CENTRAL DISTRIBUTION HUB</div><h2 style="margin:8px 0;color:#fff;letter-spacing:.08em">GLOBAL DISTRIBUTION 2027</h2><div class="boot-spinner"></div><div id="bootStatus" class="boot-status">Menyiapkan aplikasi…</div></div></div>
 <main class="shell"><header class="site-header"><img src="data:image/webp;base64,${GD_HEADER_IMAGE}" alt="Global Distribution 2027 · Central Distribution Hub" fetchpriority="high"></header><section id="home" class="home-panel">
@@ -85,10 +208,15 @@ const USER_PAGE = `<!doctype html>
   <div id="homeIdentitySummary" class="member-summary hidden"></div>
   <button id="openLogin" class="btn secondary full home-login-btn">Login Akun</button>
   <div id="homeMsg" class="message" role="status"></div>
-  <div class="home-alliance-block">
-    <h2 class="home-alliance-title">Aliansi Global</h2>
-    <div class="home-alliance-grid" aria-label="Aliansi Global">${GD_ALLIANCE_GRID_HTML}</div>
-  </div>
+</div>
+<div class="home-alliance-block">
+  <h2 class="home-alliance-title">
+    <span class="alliance-rule alliance-rule-left" aria-hidden="true"></span>
+    <span class="alliance-handshake" aria-hidden="true">🤝</span>
+    <span>ALIANSI GLOBAL</span>
+    <span class="alliance-rule alliance-rule-right" aria-hidden="true"></span>
+  </h2>
+  <div class="home-alliance-grid" aria-label="Aliansi Global">${GD_ALLIANCE_GRID_HTML}</div>
 </div>
 </section>
 <section id="gifts" class="panel hidden"><div class="eyebrow">MEMBER GIFT COLLECTION</div><h2>Katalog Aset Hibah Tahun Baru</h2><p class="muted">Pilih hadiah untuk melihat nilai hadiah dan spesifikasinya.</p><div id="giftMemberSummary" class="member-summary hidden"></div><div id="giftEligibilityMsg" class="message hidden" role="status"></div><div class="toolbar"><input id="search" class="input" placeholder="Cari hadiah atau merek"><select id="category" class="select"><option value="">Semua kategori</option></select></div><div id="productGrid" class="product-grid">Memuat pilihan hadiah…</div><div id="detail" class="hidden"></div></section>
