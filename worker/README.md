@@ -85,7 +85,7 @@ The only admin write operations are adding a WhatsApp number and approving/rejec
 
 ## Deployment note
 
-The `wrangler.toml` points to the existing Worker and existing D1 database. Current production is Worker **version 63** (100% traffic): version ID `197fe1eb-4f03-4153-8be8-cbaf9039fc91`, deployment ID `2ff4ca1d-ad69-45df-bf68-6d9319ff6ac8`, source commit `f050e6f8211b42f36c0238317e255a1005087dda`, and source blob `2e2f69c3bb12d4d21135afe71416ae714a79987f`. Cloudflare deployment readback confirms the existing D1 binding `DB` (database ID `b99f76d4-e2e5-4284-a2c1-a5ae1184d4de`) and secret-text binding `ADMIN_ID` are retained.
+The `wrangler.toml` targets the existing Worker and D1 database. The v63 identifiers below are a historical checkpoint; the current production release and readback are documented in the latest release section at the end of this file. Cloudflare confirms the existing D1 binding `DB` (database ID `b99f76d4-e2e5-4284-a2c1-a5ae1184d4de`) and secret-text binding `ADMIN_ID` remain attached.
 
 Version 60 refreshes product imagery for 19 of the 27 catalog rewards, retains 8 existing sources, and reads back 27/27 non-empty image URLs with 27 unique URLs. The frontend serves the current D1 image URL directly, tries a per-product backup URL for the updated products if the primary image fails, and then renders a product-specific SVG visual with brand, product name and category. Product cards and detail images use a larger, premium image stage. No endpoint, API payload, table, schema, payment rule, invoice workflow, or Admin permission was changed. External CDN rendering could not be verified from the audit execution environment; physical Android browser acceptance remains pending.
 
@@ -396,3 +396,22 @@ The backend continues to enforce account password verification for invoice creat
 - Existing `DB` and `ADMIN_ID` bindings remain attached. Post-deployment D1 readback reports one active participant, zero member accounts and zero invoices, with zero database rows written by the audit.
 - Static audit: 63 unique member-page element IDs; 47 member-script DOM references; all references resolve. PBKDF2 100,000-iteration runtime check succeeded.
 - A real participant password submission is still needed to confirm the final browser-to-production-D1 journey; the audit does not create an account using a placeholder password. See `docs/PRODUCTION_AUDIT_ACCOUNT_REGISTRATION_V65.md`.
+
+
+## Latest production release — Worker v67 (2 December 2026)
+
+- Repository: `aryaandrayugabali01-hue/2027`, branch `main`.
+- Source: `worker/src/index.js`.
+- Source commit: `f53bd2f9f3509e49452c9ad5e134e46df9a6ca28`.
+- Worker: `global-distribution-2027`.
+- Worker version: **67**; version ID: `7ecc572f-ad0d-4c92-9a7b-272491bb54e3`.
+- Deployment ID: `447dc5bd-2c22-4c8f-81f2-1a6ac0ccb66c`; Cloudflare readback confirms **100%** traffic on v67.
+- The Home **Login Akun** button now follows the same verified, password-unlocked member session as Profile. It is hidden after successful login and after a valid password-verified session is restored on page load. The account-creation and unverified-member prompts remain governed by the existing three-group eligibility state.
+- The Invoice page now follows the supplied **Reward Activation Dashboard / Digital Shipping Invoice** reference: branded header, invoice number, metadata, asset status, reward details with image, quantity/value, activation fee, total and large activation action.
+- The catalogue reward value is carried as a read-only display field in invoice creation/history responses so historical invoices can show the value even when opened from Profile. It is informational only and is not included in the total.
+- The total continues to use only `payments.fee` (admin/activation fee). QRIS remains an illustration and continues to display **ILUSTRASI QRIS – BELUM UNTUK PEMBAYARAN**. The existing confirmation endpoint, manual Admin review, status transitions, payment formula and database schema are unchanged.
+- Cloudflare version readback confirms the existing D1 `DB` binding and `ADMIN_ID` secret-text binding remain attached. No new Worker, database, domain or repository was created.
+- Static checks passed: Worker source syntax, embedded member JavaScript syntax, responsive invoice CSS structure, unique invoice section/style block, retained payment-action IDs, and fee-only invoice total.
+- Live visual acceptance in a physical Android browser remains to be completed by the user; external page inspection was inaccessible from the deployment validation environment.
+
+See [production audit — Home login and invoice v67](../docs/PRODUCTION_AUDIT_HOME_INVOICE_V67.md).
