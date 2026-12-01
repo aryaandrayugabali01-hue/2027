@@ -651,7 +651,9 @@ async function handle(request, env) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { "Allow": "GET, POST, OPTIONS", "Cache-Control": "no-store" } });
   const origin = request.headers.get("Origin");
   if (origin && origin !== url.origin) return jsonResponse({ error: "Cross-origin request tidak diizinkan." }, 403);
-  const rewardImageMatch = url.pathname.match(/^\/api\/reward-image\/(\d{1,2})$/);\n  if (rewardImageMatch && request.method === "GET") return serveRewardImage(env, Number(rewardImageMatch[1]));\n  if (url.pathname === "/app.js" && request.method === "GET") return new Response(USER_SCRIPT, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" } });
+  const rewardImageMatch = url.pathname.match(/^\/api\/reward-image\/(\d{1,2})$/);
+  if (rewardImageMatch && request.method === "GET") return serveRewardImage(env, Number(rewardImageMatch[1]));
+  if (url.pathname === "/app.js" && request.method === "GET") return new Response(USER_SCRIPT, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" } });
   if (url.pathname === "/" && request.method === "GET") return htmlResponse(USER_PAGE);
   if (url.pathname === "/admin" && request.method === "GET") {
     return htmlResponse(ADMIN_PAGE);
