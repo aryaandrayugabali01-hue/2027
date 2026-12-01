@@ -27,14 +27,16 @@ This confirms that WhatsApp validation succeeded, but account creation stopped a
 - Existing D1 database: `global-distribution-2027`.
 - No new Worker, D1 database, domain, or repository was created.
 - Existing `DB` D1 and `ADMIN_ID` secret bindings must remain attached to the deployment.
-- Pre-deployment D1 read-only checks found one active registered WhatsApp participant, zero member accounts and zero invoices. No production participant, account, session or payment records were added or changed during diagnosis.
+- Pre-deployment and post-deployment D1 read-only checks found one active registered WhatsApp participant, zero member accounts and zero invoices. The D1 readbacks show no rows were written during diagnosis or deployment.
 
 ## Verification
 
 - Production Observability log confirms the root cause and failing route.
 - Existing session expiry and registration state were checked against D1.
 - Source static checks confirm the PBKDF2 constant and maximum guard are both `100000`.
-- Cloudflare must accept the uploaded Worker version and deployment readback must confirm 100% traffic on v64.
-- A successful end-to-end signup cannot be simulated safely without the participant's current browser session and chosen password. The participant should repeat WhatsApp verification and account creation after deployment; the resulting account row and member status can then be confirmed.
+- Cloudflare accepted Worker version **64** (version ID `78edeff7-53f1-4f2b-b0c5-b54de6649a19`, upload startup time 2 ms).
+- Deployment ID: `27a74111-6958-48de-a429-8c4d2440ee7e`; deployment readback confirms **100%** traffic on v64.
+- Deployment settings readback confirms the existing `DB` D1 binding still points to database `b99f76d4-e2e5-4284-a2c1-a5ae1184d4de`, and the existing `ADMIN_ID` secret-text binding remains attached.
+- A successful end-to-end signup has not yet been completed: it requires the participant to submit the password through their live browser session. The participant should refresh the page, run **Cek Hadiah Saya** to obtain a fresh verified session, then create the account. The resulting `member_accounts` row and account-ready state can then be confirmed.
 
 Source commit: `b6cd579815a84696cd8db31cfa0751125b2e2976`.
