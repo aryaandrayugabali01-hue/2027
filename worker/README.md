@@ -77,7 +77,7 @@ The only admin write operations are adding a WhatsApp number and approving/rejec
 
 ## Security model
 
-- Member password hash: PBKDF2-HMAC-SHA-256, 120,000 iterations, random 16-byte salt.
+- Member password hash: PBKDF2-HMAC-SHA-256, 100,000 iterations, random 16-byte salt.
 - Member sessions expire after 30 minutes.
 - Admin endpoints require only the Admin ID `kukuruyuk`, validated by the Worker against its `ADMIN_ID` secret binding.
 - No email account, Cloudflare Access session, JWT, or per-device identity is required. Any device/location can access the panel when the ID is supplied.
@@ -362,3 +362,16 @@ The backend continues to enforce account password verification for invoice creat
 - Source commit: `f050e6f8211b42f36c0238317e255a1005087dda`.
 - Existing D1 `DB` and `ADMIN_ID` secret bindings remain attached. Worker persistent invocation/error logging remains enabled to diagnose any further account-creation failure.
 - Latest D1 readback: the participant WhatsApp remains active, no member account exists, no invoice exists, and all prior validation sessions have expired under the existing 30-minute session policy. The latest stored session predates Worker v62/v63, so no account-registration attempt has yet exercised the new diagnostic handler. A fresh WhatsApp validation is required for the next live signup test.
+
+
+## Member account registration runtime fix — Worker v64
+
+- Production diagnosis: Worker v63 logs at **2 December 2026 04:42 WIB** recorded `NotSupportedError` from Web Crypto PBKDF2: iteration counts above `100000` are not supported, while the application requested `120000`.
+- The participant's WhatsApp validation session was still active at that time. The request failed in password hashing, before the account insert was committed.
+- Updated `PASSWORD_ITERATIONS` from **120,000** to **100,000**, matching the runtime-supported maximum, and tightened the PBKDF2 parameter guard to reject unsupported values before calling Web Crypto.
+- The application continues to store the iteration count with each account. Existing password verification, salt generation, account upsert, session verification, member eligibility and invoice/payment behavior are unchanged.
+- Production D1 was checked read-only before deployment: one active registered participant, zero member accounts and zero invoices. No participant, account, session, or payment records were inserted or modified during the audit.
+- No D1 migration, new Worker, database, domain, or repository was created. Existing `DB` and `ADMIN_ID` bindings are retained.
+- Source commit: `b6cd579815a84696cd8db31cfa0751125b2e2976`.
+- Static verification: one password-iteration constant updated, one upper-bound guard updated, and the unchanged account/session/payment route contracts reviewed.
+- Live signup acceptance must be confirmed by the participant after the Worker v64 deployment using a fresh WhatsApp validation session.
