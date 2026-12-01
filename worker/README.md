@@ -177,3 +177,14 @@ The backend continues to enforce account password verification for invoice creat
 - Deployment ID: `5b7b9bf2-1246-4637-8add-e5916c9d835e` (100% traffic).
 - Production health check: HTTP 200; D1 connected; 27 rewards and 27 QRIS slots.
 - Audit: [Home no-frame production audit](../docs/PRODUCTION_AUDIT_HOME_NO_FRAME_V44.md).
+
+## Latest production UI release — Worker v45
+
+- The three Home hero carousel images now share one responsive canvas with a fixed **1.72:1** aspect ratio.
+- The carousel container defines the height; all three slides fill the same absolute-positioned frame, and each image fills that frame with `object-fit: cover`.
+- The change is scoped to `#home` and does not alter carousel navigation, slide timing, assets, tab visibility, member flows, APIs or database behavior.
+- Worker version: **45**; version ID: `8ef35e49-67a9-406a-937e-5c9e04869caf`.
+- Deployment ID: `5a7ba103-3bed-46ed-9b1c-d7b093255015`; traffic allocation: **100%**.
+- Source commit: `d6a9dc10d783234227ca138ac1f6dc9c0e83f25e`; source blob: `b6e0a016245556430850916a9dcc4475faa6421e`.
+- Cloudflare version and deployment readbacks confirm the existing `DB` D1 binding and `ADMIN_ID` secret binding are retained.
+- Static source checks confirm exactly three slide nodes and three hero images. Live browser/physical Android visual confirmation was not available in this run.
