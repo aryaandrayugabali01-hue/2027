@@ -255,3 +255,18 @@ The backend continues to enforce account password verification for invoice creat
 - Worker v51 source commit: `40334566cd91a74e78ba797cdc5cffff13ab6c3d`.
 - Cloudflare version upload confirms the existing D1 binding `DB` and `ADMIN_ID` secret binding remain attached.
 - Browser visual checks were completed for the header and the three-button bottom navigation at a mobile viewport.
+
+## Production audit and repair — Worker v52–v55
+
+- Worker v52 corrected navigation state handling: the active bottom-navigation item updates both its visual state and `aria-current="page"`. The redundant legacy bottom-navigation CSS block was removed.
+- Worker v53 keeps **Hadiah** highlighted while the Invoice screen is open, because Invoice belongs to the gift-selection flow.
+- Browser validation on v53 confirmed Home, Hadiah and Profile tab switching; no JavaScript page exceptions; D1 health endpoint returned HTTP 200 with `db: connected`; the catalog endpoint returned 27 rewards; the 27 product cards rendered with the shared 3D treatment; Admin login card and member panels showed the 3D surface styles.
+- The same browser audit identified three external product image hosts blocked by cross-origin resource policy and an absent favicon request returning 404.
+- Worker v55 adds a narrowly scoped same-origin image route for reward IDs **19, 20 and 21** only. The route reads each image URL from the existing D1 reward record, enforces HTTPS and an exact hostname allowlist, validates image MIME types, streams the upstream body, and caps declared image size at 8 MB.
+- When an upstream image is unavailable or returns an unsupported response, the route supplies a same-origin SVG placeholder with HTTP 200 so the product card remains visually intact.
+- Added an inline SVG favicon to both the member and Admin HTML pages to eliminate the missing `/favicon.ico` request.
+- No reward rows or image URLs were modified in D1. The image proxy is an application-layer delivery path for the three affected reward IDs only.
+- Worker version: **55**; version ID: `d4d6086d-a288-474b-bad8-05e6aa9405ef`; deployment ID: `8733f22d-02fb-45f0-b3b2-f7e741dd2116`; active traffic: **100%**.
+- Source commit: `60ef1a14fb948b8a47ce1a9d277c97fa17bf4586`.
+- Cloudflare deployment readback confirms the existing `DB` D1 binding and `ADMIN_ID` secret remain attached.
+- The final v55 upload and deployment passed Cloudflare Worker validation. Post-deployment live image fetch verification could not be completed because Cloudflare Browser Run rate-limited further browser sessions; therefore the three upstream image responses remain runtime-unverified. The same-origin fallback path is present in the deployed source.
