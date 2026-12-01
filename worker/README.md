@@ -168,3 +168,12 @@ The backend continues to enforce account password verification for invoice creat
 - Version ID: `970216d4-0db4-4c70-ae37-8a891dbad24b`
 - Deployment ID: `612faef9-4f75-4180-8b87-d24d6ee8e555`
 - Audit: [Home carousel and layout audit](../docs/PRODUCTION_AUDIT_HOME_CAROUSEL_V43.md)
+
+## Latest production UI release — Worker v44
+
+- The Home welcome section outer frame, background panel and glow were removed.
+- Input field outlines and the Aliansi Global artwork outline remain.
+- Version: `44`; version ID: `00d51e0f-d601-43c0-a504-6ff9f7817205`.
+- Deployment ID: `5b7b9bf2-1246-4637-8add-e5916c9d835e` (100% traffic).
+- Production health check: HTTP 200; D1 connected; 27 rewards and 27 QRIS slots.
+- Audit: [Home no-frame production audit](../docs/PRODUCTION_AUDIT_HOME_NO_FRAME_V44.md).
