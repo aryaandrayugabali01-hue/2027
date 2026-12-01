@@ -32,7 +32,7 @@ const USER_PAGE = `<!doctype html>
 .home-tag-icon{font-size:31px}
 .home-welcome-card .home-input{height:58px;padding:12px 15px 12px 61px;border:2px solid #82734e;border-radius:16px;background:#050706;color:#fff;font-size:16px;box-shadow:inset 0 0 12px rgba(0,0,0,.6)}
 .home-welcome-card .home-input::placeholder{color:#888b88;opacity:1}
-.home-welcome-card .home-check-btn{display:flex;align-items:center;justify-content:center;gap:13px;min-height:61px;margin-top:14px;border:1px solid #ffda56;border-radius:18px;background:linear-gradient(100deg,#eaa400 0%,#ffe15b 52%,#efaa09 100%);color:#100d05;font-size:17px;font-weight:850;box-shadow:0 0 12px rgba(255,183,13,.25)}
+ .home-check-icon{display:inline-flex;align-items:center;justify-content:center;color:#161006;flex:0 0 auto}.home-check-icon svg{display:block}.home-welcome-card .home-check-btn{display:flex;align-items:center;justify-content:center;gap:13px;min-height:61px;margin-top:14px;border:1px solid #ffda56;border-radius:18px;background:linear-gradient(100deg,#eaa400 0%,#ffe15b 52%,#efaa09 100%);color:#100d05;font-size:17px;font-weight:850;box-shadow:0 0 12px rgba(255,183,13,.25)}
 .home-check-btn span{font-size:26px;line-height:1}
 .home-welcome-card .home-login-btn{min-height:58px;margin-top:10px;border:2px solid #c99508;border-radius:17px;background:linear-gradient(90deg,#080908,#12120d);color:#ffe18b;font-size:17px;font-weight:800}
 .home-welcome-card #homeMsg{margin:8px 4px 0}
@@ -69,7 +69,7 @@ const USER_PAGE = `<!doctype html>
         <input id="homeReference" class="input home-input" autocomplete="off" placeholder="Masukkan ID Referensi" maxlength="80">
       </div>
     </div>
-    <button id="browseGifts" class="btn full home-check-btn"><span aria-hidden="true">♔</span> Cek Hadiah Saya</button>
+    <button id="browseGifts" class="btn full home-check-btn"><span class="home-check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18v11H3zM2 6h20v4H2zM12 6v15M12 6c-4.2 0-6-1.1-6-3 0-1.2.9-2 2.2-2C10.6 1 12 6 12 6Zm0 0c4.2 0 6-1.1 6-3 0-1.2-.9-2-2.2-2C13.4 1 12 6 12 6Z"/></svg></span> Cek Hadiah Saya</button>
   </div>
   <div id="homeIdentitySummary" class="member-summary hidden"></div>
   <button id="openLogin" class="btn secondary full home-login-btn">Login Akun</button>
