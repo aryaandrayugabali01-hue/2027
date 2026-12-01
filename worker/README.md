@@ -321,3 +321,18 @@ The backend continues to enforce account password verification for invoice creat
 - Cloudflare version readback confirms the existing `DB` D1 binding and `ADMIN_ID` secret-text binding remain attached.
 - Static checks confirm the nested browser script parses, CSS blocks are balanced, gift opening is 3 seconds, both trumpet animations are present, the success CTA appears at 3 seconds, and the existing validation API/image paths remain intact.
 - Browser-rendered screenshots and a real Android participant-verification run were not available during this deployment. Final visual timing on the target Android device remains to be confirmed.
+
+
+## Member account registration repair — Worker v61
+
+- Hardened `POST /api/auth/password` to make account creation safe when multiple valid WhatsApp sessions attempt registration for the same phone at nearly the same time.
+- New accounts are inserted with `ON CONFLICT(phone) DO NOTHING`, then the Worker reads the committed account record and verifies the submitted password against the stored PBKDF2 hash before marking the session as password-verified.
+- Concurrent registration with a different password now returns a clear authentication response instead of surfacing a duplicate-key exception as a generic server error.
+- The session verification update is checked; if the session is no longer available, the response explains that the account may already be stored and the participant should validate again before login.
+- Password hashing parameters, validation eligibility, login route, reward selection, invoices, payment rules, D1 schema, existing database and Admin secret were preserved. No migration or new infrastructure was added.
+- Source commit: `8dbe37828e7074e014dcdf67737e17cc561c017b`.
+- Worker version: **61**; version ID: `eeb5eb07-1542-4850-991b-8569be15107f`.
+- Deployment ID: `966f5e0c-6252-4e66-aaaa-0cdbdb07067b`; Cloudflare deployment readback confirms **100%** traffic on v61.
+- Version readback confirms the existing D1 `DB` binding and `ADMIN_ID` secret-text binding remain attached.
+- Static checks confirmed the new SQL conflict clause is accepted by the existing D1 SQLite schema, Worker source upload was accepted by Cloudflare, and deployment readback points to v61 at 100% traffic.
+- A live end-to-end signup test on the public browser remains unverified: Cloudflare Browser Rendering returned HTTP 429 with a 10,513-second retry window, and the public health route was inaccessible to the available external inspection tool. No test participant or account data was created.
