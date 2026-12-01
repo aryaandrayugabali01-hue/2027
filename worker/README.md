@@ -242,3 +242,16 @@ The backend continues to enforce account password verification for invoice creat
 - Cloudflare version/deployment readback confirms the existing `DB` D1 binding and `ADMIN_ID` secret binding remain attached.
 - Static source checks passed for the welcome frame, separated alliance block, all 39 generated logo cards, three-column grid, individual tile borders, preserved carousel ratio, and unchanged session/payment route anchors.
 - Production Browser Rendering screenshots were captured at mobile viewport sizes to visually inspect the welcome panel and alliance logo grid.
+
+## Latest production UI release — Worker v50–v51
+
+- Removed the bell and hamburger glyphs from the member header artwork using a narrowly placed dark mask. The Global Distribution logo and gold ribbon remain visible.
+- Rebuilt the member bottom navigation with three equal-width touch targets, Home/Hadiah/Profile SVG icons, safe-area spacing and a raised gold active state.
+- Applied a shared 3D visual treatment to Home, Hadiah, Invoice and Profile: beveled borders, layered shadows, inset highlights, tactile buttons, recessed form controls and dimensional product cards/modals.
+- Extended the same 3D surface treatment to the Admin login, dashboard cards, statistics, item cards, buttons, inputs, tab controls and tables.
+- The member validation, login, session restoration, catalog, invoice and payment behavior remains presentation-independent and unchanged. Existing Worker, D1 database and secret bindings were reused.
+- Worker v50: version ID `af8bc8c2-d830-4a8b-b08b-e82e8fee79d1`; source commit `f4ed6737d3d033fc6b1c719b5bbe5a3282746028`.
+- Worker v51: version ID `3b2af5ac-b166-400e-aa5f-dc2c9446824a`; deployment ID `e4c5216d-aba5-41c2-9037-d909cbe14feb`; traffic allocation verified at 100%.
+- Worker v51 source commit: `40334566cd91a74e78ba797cdc5cffff13ab6c3d`.
+- Cloudflare version upload confirms the existing D1 binding `DB` and `ADMIN_ID` secret binding remain attached.
+- Browser visual checks were completed for the header and the three-button bottom navigation at a mobile viewport.
