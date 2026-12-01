@@ -150,3 +150,13 @@ The backend continues to enforce account password verification for invoice creat
 - If the server says the session expired or is invalid, the app clears the active token state and returns to the initial Home input form, prefilled with the previous phone and Reference ID so the participant can verify again. A temporary network failure does not grant member access; the saved token remains in tab storage for retry on a later reload, and the previous phone/Reference ID remain prefilled.
 - The `/api/session/restore` endpoint is read-only. It does not create or modify participant, account, session, invoice or payment rows.
 - The member session remains time-limited by the existing 30-minute server expiry. Clearing the browser tab/session storage also removes the browser-held session token; this is not an indefinite remembered login.
+
+
+## Presentation-only UI update — Worker version 32
+
+- Production version: `32` (`5e1bb2ac-1bda-426b-b12e-41b7aa1079be`), deployment `71416df4-688d-46c0-a68c-c2daf1426366`, with 100% traffic confirmed by Cloudflare deployment readback.
+- Source commit: `d993672fa2683bad077c129fcee550dd03b88109`.
+- Approved UI-only changes: Home tagline and validation feedback; catalog title and eligible-member CTA; Shipping Order-style invoice with the label **Biaya Admin Aktivasi**; four client-side Profile status labels with a decorative pending spinner.
+- D1 `DB` binding and `ADMIN_ID` secret binding were confirmed on the uploaded version. No API, database, authorization, session, invoice, payment or status-transition behavior was changed.
+- Static syntax checks passed; the backend source from `const ADMIN_PAGE` onward is byte-for-byte unchanged from the v31 source baseline. Live Worker script content confirms the approved UI copy.
+- Physical Android visual testing and a real participant payment journey remain pending. See [docs/PRODUCTION_AUDIT_UI_V32.md](../docs/PRODUCTION_AUDIT_UI_V32.md).
