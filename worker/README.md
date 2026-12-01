@@ -227,3 +227,18 @@ The backend continues to enforce account password verification for invoice creat
 - Source commit: `6611c30b5e2fb2d1b08dad8a8fc7e28f1dea1e23`; source blob: `b34682cb353b00dc1dca517f56f26479762fbc81`.
 - Cloudflare readback confirms the existing `DB` D1 binding and `ADMIN_ID` secret binding are retained.
 - Static source validation and Cloudflare version upload succeeded. Direct public page verification returned HTTP 403, so live browser rendering could not be confirmed from the deployment check.
+
+## Latest production UI release — Worker v49
+
+- Matched the Home screen to the latest supplied mobile reference.
+- Restored the compact black-and-gold **Selamat datang** panel with its gold outer border, rounded corners and glow. WhatsApp and Reference ID fields remain bordered; the panel is shorter with tighter internal spacing.
+- Moved **Aliansi Global** outside the welcome panel, with a centered handshake mark and gold divider lines.
+- Retained all **39 provider logos** in **3 columns**. Each logo tile now has its own thin gold border, rounded corners and subtle glow. The logo grid itself has no enclosing outer frame.
+- Preserved the Home-only hero carousel and its shared **1.72:1** image frame, header, and bottom navigation.
+- This is a presentation-only release. Member validation, login, session restoration, catalog, invoice/payment routes and D1 data behavior remain unchanged.
+- Worker version: **49**; version ID: `a9683edb-960d-43f5-a4c8-7c9591a20642`.
+- Deployment ID: `32075717-398c-4f44-99f6-51e2abbda060`; traffic allocation: **100%**.
+- Source commit: `760726b1c016805a8f6cb4b2b86244d08ca225c9`.
+- Cloudflare version/deployment readback confirms the existing `DB` D1 binding and `ADMIN_ID` secret binding remain attached.
+- Static source checks passed for the welcome frame, separated alliance block, all 39 generated logo cards, three-column grid, individual tile borders, preserved carousel ratio, and unchanged session/payment route anchors.
+- Production Browser Rendering screenshots were captured at mobile viewport sizes to visually inspect the welcome panel and alliance logo grid.
