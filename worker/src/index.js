@@ -578,6 +578,18 @@ async function adminRoute(request, env, url) {
 }
 
 
+function rewardImageFallbackResponse() {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="500" height="320" viewBox="0 0 500 320"><rect width="500" height="320" fill="#eee9dc"/><text x="250" y="164" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#62583c">GAMBAR PRODUK</text></svg>';
+  return new Response(svg, {
+    status: 200,
+    headers: {
+      "Content-Type": "image/svg+xml; charset=utf-8",
+      "Cache-Control": "public, max-age=1800",
+      "X-Content-Type-Options": "nosniff"
+    }
+  });
+}
+
 async function serveRewardImage(env, rewardNo) {
   const allowedHosts = new Map([
     [19, "mobileplanet.ua"],
@@ -588,14 +600,14 @@ async function serveRewardImage(env, rewardNo) {
   if (!expectedHost) return new Response("Gambar tidak tersedia.", { status: 404 });
 
   const reward = await env.DB.prepare("SELECT image_url FROM rewards WHERE no=? LIMIT 1").bind(rewardNo).first();
-  if (!reward || !reward.image_url) return new Response("Gambar tidak ditemukan.", { status: 404 });
+  if (!reward || !reward.image_url) return rewardImageFallbackResponse();
 
   let target;
   try { target = new URL(reward.image_url); }
-  catch (_) { return new Response("Sumber gambar tidak valid.", { status: 502 }); }
+  catch (_) { return rewardImageFallbackResponse(); }
 
   if (target.protocol !== "https:" || target.hostname !== expectedHost || target.username || target.password || (target.port && target.port !== "443")) {
-    return new Response("Sumber gambar tidak diizinkan.", { status: 403 });
+    return rewardImageFallbackResponse();
   }
 
   try {
@@ -615,20 +627,20 @@ async function serveRewardImage(env, rewardNo) {
 
     if (!upstream.ok || !upstream.body || finalUrl.hostname !== expectedHost) {
       try { await upstream.body?.cancel(); } catch (_) {}
-      return new Response("Gambar sumber tidak dapat dimuat.", { status: 502 });
+      return rewardImageFallbackResponse();
     }
 
     const contentType = String(upstream.headers.get("Content-Type") || "").split(";")[0].trim().toLowerCase();
     const validImageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif"]);
     if (!validImageTypes.has(contentType)) {
       try { await upstream.body.cancel(); } catch (_) {}
-      return new Response("Respons sumber bukan gambar yang didukung.", { status: 502 });
+      return rewardImageFallbackResponse();
     }
 
     const size = Number(upstream.headers.get("Content-Length") || 0);
     if (size > 8 * 1024 * 1024) {
       try { await upstream.body.cancel(); } catch (_) {}
-      return new Response("Ukuran gambar melebihi batas.", { status: 413 });
+      return rewardImageFallbackResponse();
     }
 
     return new Response(upstream.body, {
@@ -642,7 +654,7 @@ async function serveRewardImage(env, rewardNo) {
     });
   } catch (error) {
     console.warn("Reward image proxy failed", rewardNo, error && error.message ? error.message : String(error));
-    return new Response("Gambar sumber sementara tidak tersedia.", { status: 502 });
+    return rewardImageFallbackResponse();
   }
 }
 
