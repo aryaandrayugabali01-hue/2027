@@ -48,7 +48,7 @@ Worker v63 logs identified the exact cause of the registration HTTP 500: Web Cry
 
 ## Production verification required after deployment
 
-- Cloudflare version upload accepted.
-- Deployment readback confirms 100% traffic on Worker v65.
-- Existing `DB` D1 binding and `ADMIN_ID` secret-text binding remain attached.
-- D1 is read back without writes to confirm that audit/deployment did not create participant accounts or invoices.
+- Cloudflare accepted Worker version **65** (version ID `12b707b6-5165-4046-8f8b-cab227d000b3`; Worker startup time 3 ms).
+- Deployment ID: `1cf5507e-e2ae-4f2e-ae91-ef5c60c51d4d`; deployment readback confirms **100%** traffic on v65.
+- Settings readback confirms the existing `DB` D1 binding still points to database `b99f76d4-e2e5-4284-a2c1-a5ae1184d4de`, and the `ADMIN_ID` secret-text binding remains attached.
+- Post-deployment read-only D1 check: one active registered participant, zero member accounts and zero invoices. The query reports zero rows written and `changed_db: false`.
