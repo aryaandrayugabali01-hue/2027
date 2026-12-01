@@ -415,3 +415,20 @@ The backend continues to enforce account password verification for invoice creat
 - Live visual acceptance in a physical Android browser remains to be completed by the user; external page inspection was inaccessible from the deployment validation environment.
 
 See [production audit — Home login and invoice v67](../docs/PRODUCTION_AUDIT_HOME_INVOICE_V67.md).
+
+
+## Latest production release — Worker v68 (2 December 2026)
+
+- Repository: `aryaandrayugabali01-hue/2027`, branch `main`.
+- Source: `worker/src/index.js`.
+- Source commit: `ca48931e5792a6b6116770fbabe90eb2646ab95b`.
+- Worker: `global-distribution-2027`.
+- Worker version: **68**; version ID: `1bb5ea68-1d4e-4adf-a2b4-86c008e748e1`.
+- Deployment ID: `aff94e75-4e32-4d33-b15a-7b887b1c784a`; Cloudflare deployment readback confirms **100%** traffic on v68.
+- Removed the participant WhatsApp number, Reference ID, account-status label and duplicate eligibility message from the Gifts page only.
+- Home and Profile identity/status summaries remain intact. Gift-selection eligibility checks, account/login, invoice/payment workflow, APIs and database behavior remain unchanged.
+- Static verification: zero remaining `giftMemberSummary` / `giftEligibilityMsg` references; Home/Profile renderers and existing selection/API markers remain present.
+- Cloudflare readback confirms the existing D1 `DB` and `ADMIN_ID` secret-text bindings remain attached. No D1 migration or database write was performed.
+- Physical Android browser visual acceptance remains pending.
+
+See [production audit — Gifts page identity removal v68](../docs/PRODUCTION_AUDIT_GIFT_IDENTITY_HIDDEN_V68.md).
