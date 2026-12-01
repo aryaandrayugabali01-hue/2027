@@ -284,3 +284,18 @@ The backend continues to enforce account password verification for invoice creat
 - Cloudflare version readback confirms the existing `DB` D1 binding and `ADMIN_ID` secret-text binding remain attached.
 - Static source checks confirmed the fixed-position declaration and scroll reset are each present exactly once in the intended CSS/JavaScript locations. Cloudflare accepted the Worker version and deployment.
 - Public HTTP/browser visual confirmation could not be completed during this run because the public route returned `Forbidden` to the available inspection request. Physical Android rendering remains to be confirmed in the user's browser.
+
+
+## Production Hadiah presentation refinement — Worker v57
+
+- Removed the outer border, rounded container, background panel and large glow from the **Hadiah** section only. The main Home, Invoice and Profile panel styles are unchanged.
+- Improved product cards with layered bevels, top highlights, deeper shadows, warm gold lighting, and stronger pressed/hover states. Individual product cards retain their own gold frame.
+- Replaced the product-image area's plain light background with a dark gold spotlight treatment, inset highlights and depth shadows. Product and detail images remain fully visible with `object-fit: contain`; the existing image source, fallback handler and image delivery route are unchanged.
+- Refined the catalogue title, brand chips, product names and displayed target-value text for clearer visual hierarchy.
+- No HTML behavior, event handler, catalog data, image URL, endpoint, API payload, D1 query, member validation, account/session behavior, invoice/payment logic or Admin permission was changed. The existing 27-product catalogue and product selection flow remain the same.
+- Worker version: **57**; version ID: `12d82424-c6ef-4a2f-b69a-4074a729b486`.
+- Deployment ID: `d8fd9295-7a0a-4914-ac31-1d0725e3142a`; Cloudflare deployment readback confirms **100%** traffic on v57.
+- Source commit: `50f6c7af1d6b0d00872c402474afa854f083925d`.
+- Cloudflare version readback confirms the existing `DB` D1 binding and `ADMIN_ID` secret-text binding remain attached.
+- Static checks confirm balanced CSS braces, the Hadiah outer-panel border removal, enhanced product and detail-image styling, preserved `object-fit: contain`, and unchanged product image source/selection code. Cloudflare accepted the Worker version and deployment.
+- Browser-rendered screenshot comparison and physical Android visual confirmation were not completed in this run.
