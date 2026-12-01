@@ -160,3 +160,11 @@ The backend continues to enforce account password verification for invoice creat
 - D1 `DB` binding and `ADMIN_ID` secret binding were confirmed on the uploaded version. No API, database, authorization, session, invoice, payment or status-transition behavior was changed.
 - Static syntax checks passed; the backend source from `const ADMIN_PAGE` onward is byte-for-byte unchanged from the v31 source baseline. Live Worker script content confirms the approved UI copy.
 - Physical Android visual testing and a real participant payment journey remain pending. See [docs/PRODUCTION_AUDIT_UI_V32.md](../docs/PRODUCTION_AUDIT_UI_V32.md).
+
+## Latest production UI release — 1 December 2026
+
+- Worker: `global-distribution-2027`
+- Version: `43` — Home layout aligned to the approved mobile reference; hero carousel is rendered only inside the Home tab.
+- Version ID: `970216d4-0db4-4c70-ae37-8a891dbad24b`
+- Deployment ID: `612faef9-4f75-4180-8b87-d24d6ee8e555`
+- Audit: [Home carousel and layout audit](../docs/PRODUCTION_AUDIT_HOME_CAROUSEL_V43.md)
