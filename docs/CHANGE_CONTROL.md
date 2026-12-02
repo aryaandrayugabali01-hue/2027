@@ -40,7 +40,7 @@ The following must remain unchanged:
 - Blocking of new gift selection for `pending_review` and `approved`; retry eligibility after `rejected`.
 - Member invoice history, invoice detail and restoration after login.
 - Admin authentication and Admin write permissions, which remain limited to adding WhatsApp numbers and approving/rejecting payments.
-- Existing APIs, API payload contracts, routes, database schema, D1 queries that alter business behavior, bindings, secrets, session expiry and deployment resources.
+- All other existing APIs, payloads, routes, database behavior, bindings, secrets, session expiry and deployment resources remain frozen; the only authorized exception is the Reference ID field/response addition documented in the Worker v73 addendum below.
 
 ## Required review before every presentation change
 
