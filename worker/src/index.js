@@ -948,17 +948,15 @@ body:has(#gifts:not(.hidden))::before{
   <h2 id="homeWelcomeTitle" class="home-welcome-title">Selamat datang</h2>
   <div id="homeIdentityEntry">
     <div class="home-field-group">
-      <label for="homePhone">Nomor WhatsApp terdaftar</label>
       <div class="home-field-wrap">
         <span class="home-field-icon" aria-hidden="true">◉</span>
-        <input id="homePhone" class="input home-input" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" maxlength="18">
+        <input id="homePhone" class="input home-input" type="tel" inputmode="tel" autocomplete="tel" placeholder="08******" aria-label="Nomor WhatsApp terdaftar" maxlength="18">
       </div>
     </div>
     <div class="home-field-group">
-      <label for="homeReference">ID Referensi</label>
       <div class="home-field-wrap">
         <span class="home-field-icon home-tag-icon" aria-hidden="true">◇</span>
-        <input id="homeReference" class="input home-input" autocomplete="off" placeholder="Masukkan ID Referensi" maxlength="80" aria-describedby="homeReferenceHint">
+        <input id="homeReference" class="input home-input" autocomplete="off" placeholder="(contoh: kado2027)" aria-label="ID Referensi" maxlength="80" aria-describedby="homeReferenceHint">
       </div>
     </div>
     <p id="homeReferenceHint" class="home-reference-hint"><span aria-hidden="true">ⓘ</span> ID yg digunakan bermain di situs aliansi.</p>
@@ -1118,8 +1116,8 @@ body{background:radial-gradient(ellipse at 50% -12%,#302819 0%,#151711 38%,#090b
 #home .home-primary-check{width:100%;min-height:51px;margin:0;padding:9px 12px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #ffda56;border-radius:15px;background:linear-gradient(100deg,#eaa400 0%,#ffe15b 52%,#efaa09 100%);color:#100d05;font-size:15px;font-weight:850;box-shadow:0 0 12px rgba(255,183,13,.25)}
 #home .home-primary-check .home-check-icon{color:#161006}
 #home .home-primary-check .home-check-icon svg{display:block;width:23px;height:23px}
-.welcome-modal{z-index:40}
-.welcome-modal-card{position:relative;width:min(100%,420px);max-height:92vh;padding:25px 20px 18px}
+.welcome-modal{z-index:40;padding:10px}
+.welcome-modal-card{position:relative;width:min(100%,360px);max-height:92vh;padding:14px 16px 12px}
 .welcome-modal-close{position:absolute;z-index:2;top:9px;right:11px;width:34px;height:34px;border:1px solid rgba(230,190,103,.42);border-radius:50%;background:#090c0b;color:#f6dfa6;font-size:25px;line-height:1;cursor:pointer}
 #welcomeModal .home-welcome-card{display:block!important;margin:0!important;padding:12px 0 4px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 /* Keep the welcome form visually flat inside the shared modal frame. */
@@ -1138,25 +1136,26 @@ body{background:radial-gradient(ellipse at 50% -12%,#302819 0%,#151711 38%,#090b
   transform:none!important;
   background:linear-gradient(145deg,#28251b,#111613 54%,#080b0a)!important;
 }
-#welcomeModal .home-welcome-title{margin:0 27px 16px!important;text-align:center!important;font-size:clamp(21px,5vw,25px)!important}
+#welcomeModal .home-welcome-title{margin:0 27px 9px!important;text-align:center!important;font-size:21px!important;line-height:1.15!important}
 #welcomeModal #homeIdentityEntry{display:block!important}
 #welcomeModal #homeIdentityEntry.hidden{display:none!important}
-#welcomeModal .home-field-group{margin:0 0 11px!important}
+#welcomeModal .home-field-group{margin:0 0 7px!important}
 #welcomeModal .home-field-wrap{position:relative}
-#welcomeModal .home-welcome-card .home-input{height:48px!important;min-height:48px!important;padding:8px 12px 8px 46px!important;border:1.5px solid #b8a781!important;border-radius:13px!important;background:#050606!important;color:#fff!important;font-size:15px!important}
-#welcomeModal .home-field-icon{left:14px!important;font-size:21px!important}
-#welcomeModal .home-reference-hint{margin:1px 2px 12px!important;font-size:11px!important}
+#welcomeModal .home-welcome-card .home-input{height:39px!important;min-height:39px!important;padding:6px 10px 6px 42px!important;border:1.5px solid #b8a781!important;border-radius:11px!important;background:#050606!important;color:#fff!important;font-size:14px!important}
+#welcomeModal .home-welcome-card .home-input::placeholder{color:#a9a9a3!important;opacity:1!important;font-size:13px!important}
+#welcomeModal .home-field-icon{left:13px!important;font-size:19px!important}
+#welcomeModal .home-reference-hint{margin:0 2px 7px!important;font-size:10px!important;line-height:1.25!important}
 #welcomeModal #browseGifts,
 #welcomeModal #openLogin,
-#welcomeModal #homeChooseGift{display:flex!important;align-items:center;justify-content:center;grid-column:auto!important;width:100%!important;min-height:49px!important;margin:9px 0 0!important;padding:9px 12px!important;border-radius:14px!important;font-size:15px!important}
+#welcomeModal #homeChooseGift{display:flex!important;align-items:center;justify-content:center;grid-column:auto!important;width:100%!important;min-height:40px!important;margin:6px 0 0!important;padding:7px 10px!important;border-radius:11px!important;font-size:14px!important}
 #welcomeModal #openLogin{border:1.5px solid #c99508!important;background:linear-gradient(90deg,#080908,#12120d)!important;color:#ffe18b!important}
 #welcomeModal #homeMemberAction{margin:0!important}
 #welcomeModal #homeMsg{margin:10px 3px 0!important}
 @media(max-width:390px){
   .header-profile-button{top:5px;right:46px;width:30px;height:30px}
   .home-primary-action{padding:0 10px}
-  .welcome-modal{padding:12px}
-  .welcome-modal-card{padding:23px 16px 15px}
+  .welcome-modal{padding:10px}
+  .welcome-modal-card{padding:13px 13px 11px}
 }
 </style></head><body><div class="wrap"><header class="top"><div class="gold">✦ CENTRAL DISTRIBUTION HUB</div></header>
 <section id="adminLogin" class="card login-card"><h2>Masuk ke Panel Admin</h2><p class="muted">Masukkan Admin ID untuk membuka panel pengelolaan.</p><label class="muted" for="adminId">Admin ID</label><input id="adminId" class="field" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Masukkan Admin ID"><button id="adminLoginBtn" class="btn">Masuk ke Panel Admin</button><div id="loginMsg" class="muted" role="status"></div></section>
