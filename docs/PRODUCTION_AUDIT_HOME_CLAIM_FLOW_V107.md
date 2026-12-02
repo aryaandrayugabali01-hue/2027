@@ -50,8 +50,20 @@ Static source checks before commit confirmed:
 
 ## Verification limitation
 
-A direct public browser fetch could not be completed from the audit execution environment because external DNS resolution failed. Cloudflare deployment and configuration readbacks succeeded, but physical Android Chrome visual acceptance remains pending.
+Cloudflare readback confirms the deployed Worker module exactly matches the committed GitHub source (803,257 bytes; matching SHA-256). The Worker deployment, 100% traffic allocation, and existing DB/ADMIN_ID bindings are verified. Public browser rendering and physical Android Chrome visual acceptance remain pending because the audit environment could not fetch the public URL.
 
 ## Custom domain
 
-Cloudflare readback confirms the zone `kado2027.my.id` is active and not paused. The existing Worker Domain records show both `kado2027.my.id` and `www.kado2027.my.id` enabled and attached to `global-distribution-2027` in the production environment. Both records have certificate IDs assigned. A public browser fetch could not be completed from the audit environment because DNS resolution failed, so visitor-side HTTPS rendering and physical Android acceptance remain pending.
+Cloudflare readback confirms the zone `kado2027.my.id` is active and not paused. The existing Worker Domain records show both `kado2027.my.id` and `www.kado2027.my.id` enabled and attached to `global-distribution-2027` in the production environment. Both hostnames have active certificates and proxied DNS records. The zone setting `Always Use HTTPS` was found `off` during this audit and has now been changed to `on`; a fresh Cloudflare API readback confirms `on`. Public browser rendering and physical Android acceptance remain pending.
+
+
+## Re-audit correction — 3 December 2026
+
+- Found the zone setting `Always Use HTTPS` was `off` despite active custom Worker domains and active certificates.
+- Corrected the Cloudflare zone setting to `on` using the zone settings API.
+- Readback after update confirms `always_use_https = on`.
+- DNS records for `kado2027.my.id` and `www.kado2027.my.id` are Cloudflare-proxied (`AAAA 100::`); both Worker Domain records are enabled.
+- Both certificate packs are active and cover the root and www hostnames.
+- Compared the full deployed Worker module against `worker/src/index.js`: exact byte-for-byte match, 803,257 bytes, SHA-256 `502ddd15818cf33aa89a5cb962f725e5aac8efb3c3fd728690cc33cc28e0987d`.
+- Static re-audit confirms exactly four timeline cards, one timeline section, one ambient scene, one profile button, one primary CTA, and the profile handler routes to the existing `openWelcomeModal`.
+- External public browser rendering and physical Android Chrome acceptance remain pending.
