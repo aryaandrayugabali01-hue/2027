@@ -458,3 +458,17 @@ See [legacy Reference ID recovery audit — Worker v75](../docs/PRODUCTION_AUDIT
 - Existing D1 `DB` binding and secret `ADMIN_ID` binding were confirmed attached after version upload and settings readback.
 - Audit: [Reference ID consistency and legacy recovery audit — Worker v76](../docs/PRODUCTION_AUDIT_REFERENCE_ID_CONSISTENCY_V76.md).
 - A real participant password recovery and physical Android browser acceptance remain pending.
+
+
+## Release 81 — Invoice and payment screen separation (2 December 2026)
+
+- Production Worker: `global-distribution-2027`, version **81**.
+- Version ID: `4538ad5f-c137-43b8-a079-010d9a26996f`.
+- Deployment ID: `52ef9e83-b7fe-45db-842d-d3feea9450e4`, confirmed at **100% traffic**.
+- Source commit: `05c50320a9ce5628f7a70d03641a6f08a137a9a9`.
+- The member flow now separates invoice detail from the payment screen. Invoice detail shows the invoice and a **Lanjut ke Pembayaran** action. The dedicated payment screen presents the existing static GoPay Merchant QRIS, invoice amount and manual confirmation action.
+- QRIS is no longer rendered inside the invoice-detail container. The merchant label and NMID remain `INKLUSI TEKNOLOGI, Digita` and `ID1026580028854`.
+- Existing `POST /api/payments/create` and `POST /api/payments/confirm` endpoints, invoice fee amount, D1 data, Admin manual review and payment status transitions are unchanged.
+- Profile invoice history continues to open invoice detail first. The bottom navigation keeps Hadiah active while either the invoice or payment screen is open.
+- Static source checks passed for Worker syntax, embedded member-script syntax, unique page/control IDs, QRIS placement, navigation handlers, and unchanged payment API calls.
+- Production deployment and the active 100% traffic allocation were confirmed from Cloudflare's deployment API. Live browser/device checkout acceptance remains unverified in this execution environment.
