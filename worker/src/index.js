@@ -862,6 +862,7 @@ body:has(#gifts:not(.hidden))::before{
 }
 </style>
 <style id="gd27-home-3d-animation-v2">
+/* Three-dimensional New Year ambience, adapted for mobile-first CSS rendering. */
 #gd27-ambient-scene{z-index:0!important;opacity:.38!important;perspective:1100px;transform-style:preserve-3d;overflow:hidden;pointer-events:none}
 .shell{position:relative;z-index:1}
 #gd27-ambient-scene .gd27-gift-cube,#gd27-ambient-scene .gd27-trumpet,#gd27-ambient-scene .gd27-firework{translate:var(--gd27-shift-x,0px) var(--gd27-shift-y,0px)}
@@ -886,8 +887,10 @@ body:has(#gifts:not(.hidden))::before{
 </style>
 </head><body>
 <div id="gd27-ambient-scene" aria-hidden="true">
-  <div class="gd27-ambient-stars"></div><div class="gd27-confetti"><i style="--x:4%;--delay:-2s;--duration:13s;--tone:#facc15;--drift:-16px;--turn:460deg"></i><i style="--x:10%;--delay:-7s;--duration:16s;--tone:#ef4444;--drift:20px;--turn:620deg"></i><i style="--x:17%;--delay:-4s;--duration:14s;--tone:#38bdf8;--drift:10px;--turn:540deg"></i><i style="--x:24%;--delay:-11s;--duration:18s;--tone:#22c55e;--drift:-24px;--turn:720deg"></i><i style="--x:31%;--delay:-5s;--duration:15s;--tone:#f472b6;--drift:18px;--turn:510deg"></i><i style="--x:38%;--delay:-9s;--duration:17s;--tone:#f97316;--drift:-12px;--turn:680deg"></i><i style="--x:45%;--delay:-3s;--duration:14s;--tone:#a855f7;--drift:22px;--turn:500deg"></i><i style="--x:52%;--delay:-13s;--duration:19s;--tone:#fde047;--drift:-18px;--turn:760deg"></i><i style="--x:59%;--delay:-6s;--duration:15s;--tone:#ef4444;--drift:14px;--turn:570deg"></i><i style="--x:66%;--delay:-10s;--duration:17s;--tone:#38bdf8;--drift:-20px;--turn:640deg"></i><i style="--x:73%;--delay:-2s;--duration:14s;--tone:#22c55e;--drift:18px;--turn:520deg"></i><i style="--x:80%;--delay:-8s;--duration:18s;--tone:#f472b6;--drift:-14px;--turn:700deg"></i><i style="--x:87%;--delay:-12s;--duration:16s;--tone:#facc15;--drift:20px;--turn:580deg"></i><i style="--x:94%;--delay:-4s;--duration:15s;--tone:#f97316;--drift:-22px;--turn:650deg"></i><i style="--x:14%;--delay:-15s;--duration:20s;--tone:#a855f7;--drift:12px;--turn:750deg"></i><i style="--x:57%;--delay:-17s;--duration:18s;--tone:#fde047;--drift:-16px;--turn:690deg"></i></div>
-  <div class="gd27-firework gd27-firework-a" style="--burst-delay:0.7s"><i style="--dx:0px;--dy:-43px"></i><i style="--dx:22px;--dy:-34px"></i><i style="--dx:38px;--dy:-12px"></i><i style="--dx:42px;--dy:13px"></i><i style="--dx:23px;--dy:34px"></i><i style="--dx:0px;--dy:43px"></i><i style="--dx:-23px;--dy:34px"></i><i style="--dx:-42px;--dy:13px"></i><i style="--dx:-38px;--dy:-12px"></i><i style="--dx:-22px;--dy:-34px"></i><i style="--dx:11px;--dy:-21px"></i><i style="--dx:-13px;--dy:20px"></i></div><div class="gd27-firework gd27-firework-b" style="--burst-delay:4s"><i style="--dx:0px;--dy:-43px"></i><i style="--dx:22px;--dy:-34px"></i><i style="--dx:38px;--dy:-12px"></i><i style="--dx:42px;--dy:13px"></i><i style="--dx:23px;--dy:34px"></i><i style="--dx:0px;--dy:43px"></i><i style="--dx:-23px;--dy:34px"></i><i style="--dx:-42px;--dy:13px"></i><i style="--dx:-38px;--dy:-12px"></i><i style="--dx:-22px;--dy:-34px"></i><i style="--dx:11px;--dy:-21px"></i><i style="--dx:-13px;--dy:20px"></i></div>
+  <div class="gd27-ambient-stars"></div>
+  <div class="gd27-confetti"><i style="--x:4%;--delay:-2s;--duration:13s;--tone:#facc15;--drift:-16px;--turn:460deg"></i><i style="--x:10%;--delay:-7s;--duration:16s;--tone:#ef4444;--drift:20px;--turn:620deg"></i><i style="--x:17%;--delay:-4s;--duration:14s;--tone:#38bdf8;--drift:10px;--turn:540deg"></i><i style="--x:24%;--delay:-11s;--duration:18s;--tone:#22c55e;--drift:-24px;--turn:720deg"></i><i style="--x:31%;--delay:-5s;--duration:15s;--tone:#f472b6;--drift:18px;--turn:510deg"></i><i style="--x:38%;--delay:-9s;--duration:17s;--tone:#f97316;--drift:-12px;--turn:680deg"></i><i style="--x:45%;--delay:-3s;--duration:14s;--tone:#a855f7;--drift:22px;--turn:500deg"></i><i style="--x:52%;--delay:-13s;--duration:19s;--tone:#fde047;--drift:-18px;--turn:760deg"></i><i style="--x:59%;--delay:-6s;--duration:15s;--tone:#ef4444;--drift:14px;--turn:570deg"></i><i style="--x:66%;--delay:-10s;--duration:17s;--tone:#38bdf8;--drift:-20px;--turn:640deg"></i><i style="--x:73%;--delay:-2s;--duration:14s;--tone:#22c55e;--drift:18px;--turn:520deg"></i><i style="--x:80%;--delay:-8s;--duration:18s;--tone:#f472b6;--drift:-14px;--turn:700deg"></i><i style="--x:87%;--delay:-12s;--duration:16s;--tone:#facc15;--drift:20px;--turn:580deg"></i><i style="--x:94%;--delay:-4s;--duration:15s;--tone:#f97316;--drift:-22px;--turn:650deg"></i><i style="--x:14%;--delay:-15s;--duration:20s;--tone:#a855f7;--drift:12px;--turn:750deg"></i><i style="--x:57%;--delay:-17s;--duration:18s;--tone:#fde047;--drift:-16px;--turn:690deg"></i></div>
+  <div class="gd27-firework gd27-firework-a" style="--burst-delay:0.7s"><i style="--dx:0px;--dy:-43px"></i><i style="--dx:22px;--dy:-34px"></i><i style="--dx:38px;--dy:-12px"></i><i style="--dx:42px;--dy:13px"></i><i style="--dx:23px;--dy:34px"></i><i style="--dx:0px;--dy:43px"></i><i style="--dx:-23px;--dy:34px"></i><i style="--dx:-42px;--dy:13px"></i><i style="--dx:-38px;--dy:-12px"></i><i style="--dx:-22px;--dy:-34px"></i><i style="--dx:11px;--dy:-21px"></i><i style="--dx:-13px;--dy:20px"></i></div>
+  <div class="gd27-firework gd27-firework-b" style="--burst-delay:4s"><i style="--dx:0px;--dy:-43px"></i><i style="--dx:22px;--dy:-34px"></i><i style="--dx:38px;--dy:-12px"></i><i style="--dx:42px;--dy:13px"></i><i style="--dx:23px;--dy:34px"></i><i style="--dx:0px;--dy:43px"></i><i style="--dx:-23px;--dy:34px"></i><i style="--dx:-42px;--dy:13px"></i><i style="--dx:-38px;--dy:-12px"></i><i style="--dx:-22px;--dy:-34px"></i><i style="--dx:11px;--dy:-21px"></i><i style="--dx:-13px;--dy:20px"></i></div>
   <div class="gd27-trumpet gd27-trumpet-a"><span class="gd27-trumpet-mouthpiece"></span><span class="gd27-trumpet-body"></span><span class="gd27-trumpet-bell"></span><span class="gd27-trumpet-rim"></span></div>
   <div class="gd27-trumpet gd27-trumpet-b"><span class="gd27-trumpet-mouthpiece"></span><span class="gd27-trumpet-body"></span><span class="gd27-trumpet-bell"></span><span class="gd27-trumpet-rim"></span></div>
   <div class="gd27-gift-cube gd27-gift-a"><i class="gd27-front"></i><i class="gd27-back"></i><i class="gd27-right"></i><i class="gd27-left"></i><i class="gd27-top"></i><i class="gd27-bottom"></i></div>
@@ -895,7 +898,32 @@ body:has(#gifts:not(.hidden))::before{
   <div class="gd27-gift-cube gd27-gift-c"><i class="gd27-front"></i><i class="gd27-back"></i><i class="gd27-right"></i><i class="gd27-left"></i><i class="gd27-top"></i><i class="gd27-bottom"></i></div>
 </div>
 <script>
-(()=>{const scene=document.getElementById("gd27-ambient-scene");if(!scene)return;const targets=Array.from(scene.querySelectorAll(".gd27-gift-cube,.gd27-trumpet,.gd27-firework"));let px=0,py=0,scrollShift=0,frame=0;const render=()=>{frame=0;targets.forEach((el,index)=>{const depth=(index%4+1)*.42;el.style.setProperty("--gd27-shift-x",(px*depth).toFixed(1)+"px");el.style.setProperty("--gd27-shift-y",(py*depth-scrollShift*((index%3+1)*.12)).toFixed(1)+"px")})};const schedule=()=>{if(!frame)frame=requestAnimationFrame(render)};window.addEventListener("pointermove",event=>{const width=window.innerWidth||1,height=window.innerHeight||1;px=((event.clientX/width)-.5)*10;py=((event.clientY/height)-.5)*8;schedule()},{passive:true});window.addEventListener("scroll",()=>{const range=Math.max(document.documentElement.scrollHeight-window.innerHeight,1);scrollShift=Math.min(Math.max(window.scrollY/range,0),1)*15;schedule()},{passive:true})})();
+(()=> {
+  const scene=document.getElementById("gd27-ambient-scene");
+  if(!scene)return;
+  const targets=Array.from(scene.querySelectorAll(".gd27-gift-cube,.gd27-trumpet,.gd27-firework"));
+  let px=0,py=0,scrollShift=0,frame=0;
+  const render=()=>{
+    frame=0;
+    targets.forEach((el,index)=>{
+      const depth=(index%4+1)*.42;
+      el.style.setProperty("--gd27-shift-x",(px*depth).toFixed(1)+"px");
+      el.style.setProperty("--gd27-shift-y",(py*depth-scrollShift*((index%3+1)*.12)).toFixed(1)+"px");
+    });
+  };
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(render)};
+  window.addEventListener("pointermove",event=>{
+    const width=window.innerWidth||1,height=window.innerHeight||1;
+    px=((event.clientX/width)-.5)*10;
+    py=((event.clientY/height)-.5)*8;
+    schedule();
+  },{passive:true});
+  window.addEventListener("scroll",()=>{
+    const range=Math.max(document.documentElement.scrollHeight-window.innerHeight,1);
+    scrollShift=Math.min(Math.max(window.scrollY/range,0),1)*15;
+    schedule();
+  },{passive:true});
+})();
 </script>
 <div id="bootScreen" class="boot-screen" role="status" aria-live="polite"><div class="boot-inner"><div class="boot-mark">✦</div><div class="eyebrow">CENTRAL DISTRIBUTION HUB</div><h2 style="margin:8px 0;color:#fff;letter-spacing:.08em">GLOBAL DISTRIBUTION 2027</h2><div class="boot-spinner"></div><div id="bootStatus" class="boot-status">Menyiapkan aplikasi…</div></div></div>
 <main class="shell"><header class="site-header"><img src="data:image/webp;base64,${GD_HEADER_IMAGE}" alt="Global Distribution 2027 · Central Distribution Hub" fetchpriority="high"><button id="headerProfile" class="header-profile-button" type="button" aria-label="Buka modal Selamat Datang" aria-haspopup="dialog" aria-controls="welcomeModal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20c.7-3.4 3.5-5.2 7.5-5.2s6.8 1.8 7.5 5.2"></path></svg></button></header><section id="home" class="home-panel">
@@ -1092,6 +1120,11 @@ body{background:radial-gradient(ellipse at 50% -12%,#302819 0%,#151711 38%,#090b
 #home .home-primary-check .home-check-icon svg{display:block;width:23px;height:23px}
 .welcome-modal{z-index:40}
 .welcome-modal-card{position:relative;width:min(100%,420px);max-height:92vh;padding:25px 20px 18px}
+#welcomeModal > .welcome-modal-card{
+  border:0!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
 .welcome-modal-close{position:absolute;z-index:2;top:9px;right:11px;width:34px;height:34px;border:1px solid rgba(230,190,103,.42);border-radius:50%;background:#090c0b;color:#f6dfa6;font-size:25px;line-height:1;cursor:pointer}
 #home #welcomeModal .home-welcome-card{display:block!important;margin:0!important;padding:12px 0 4px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 #home #welcomeModal .home-welcome-title{margin:0 27px 16px!important;text-align:center!important;font-size:clamp(21px,5vw,25px)!important}
