@@ -1130,11 +1130,13 @@ body{background:radial-gradient(ellipse at 50% -12%,#302819 0%,#151711 38%,#090b
   background:transparent!important;
   box-shadow:none!important;
 }
+/* Remove the outer frame from the Welcome modal only. */
 #welcomeModal > .welcome-modal-card{
-  border:1px solid rgba(239,199,106,.8)!important;
-  border-top-color:#ffe9ad!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  transform:none!important;
   background:linear-gradient(145deg,#28251b,#111613 54%,#080b0a)!important;
-  box-shadow:inset 0 1px 0 rgba(255,247,211,.16),inset 0 -3px 0 rgba(0,0,0,.5),0 4px 0 rgba(89,63,22,.85),0 22px 60px rgba(0,0,0,.78),0 0 26px rgba(224,166,45,.15)!important;
 }
 #welcomeModal .home-welcome-title{margin:0 27px 16px!important;text-align:center!important;font-size:clamp(21px,5vw,25px)!important}
 #welcomeModal #homeIdentityEntry{display:block!important}
