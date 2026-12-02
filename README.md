@@ -8,7 +8,7 @@ Version-controlled source for the existing Cloudflare Worker application.
 - Worker URL: https://global-distribution-2027.premiumdigital-id.workers.dev
 - Existing D1 database: `global-distribution-2027`
 - Binding: `DB`
-- Planned domain: `kado2027.my.id` (not connected yet)
+- Production custom domains: `kado2027.my.id` and `www.kado2027.my.id` (both enabled and attached to `global-distribution-2027`)
 
 The repository is the source-control home for the implementation. The existing Worker and D1 database remain the production resources.
 
@@ -25,7 +25,7 @@ QRIS is always served as a generated illustration labeled **ILUSTRASI QRIS – B
 
 ## Current release status
 
-The existing production Worker `global-distribution-2027` is deployed at **version 100 (100% traffic)**. Version ID: `6beab621-789b-425b-8cc7-b45e03db0538`; deployment ID: `cca4bf58-8ac5-4c91-b607-f423f5648468`; source synchronization commit: `644fa0d1470a3a3b09297ca9458024d76c24c640`. Version 100 removes the testimonial section and slide frame borders, removes the separator above the author line, and refines typography, spacing, badge and carousel controls with a restrained obsidian-and-gold luxury treatment. All 20 testimonials, the 2026 archive title, the requested introduction, `RECEIVED DEC 2026` badges, auto-rotation and previous/next controls remain in place. Existing participant, account, invoice/payment, QRIS, and Admin behavior remain unchanged. Cloudflare readback confirms the existing D1 `DB` and secret `ADMIN_ID` bindings remain attached. Browser/device visual acceptance remains pending.
+The existing production Worker `global-distribution-2027` is deployed at **version 107 (100% traffic)**. Version ID: `a0f78d9e-d31d-4985-9290-09cfedcf2fa9`; deployment ID: `6aa9cd12-4615-41a8-909f-d63d29bc7dbf`; source commit: `f556ffac32db041c457c5eab539e0296cea9129b`. Version 107 adds the four-stage vertical claim timeline under the Home hero/primary CTA, lightweight CSS 3D gift/fireworks ambience, and routes the upper-right profile icon to the existing Selamat Datang modal. The existing `Cek Hadiah Saya` CTA remains directly below the hero. Participant validation, account/password, session, reward eligibility, invoice/payment, database and Admin behavior remain unchanged. Cloudflare readback confirms the existing D1 `DB` and secret `ADMIN_ID` bindings remain attached. The active Cloudflare zone and Worker Domain readbacks show both `kado2027.my.id` and `www.kado2027.my.id` enabled and attached to this Worker. Physical Android/browser visual acceptance remains pending.
 
 See [testimonial visual refinement audit — Worker v100](docs/PRODUCTION_AUDIT_TESTIMONIAL_VISUAL_V100.md), [worker documentation](worker/README.md), [production audit](docs/PRODUCTION_AUDIT.md), [Profile registration audit v59](docs/PRODUCTION_AUDIT_PROFILE_REGISTER_V59.md), and [reward image audit v60](docs/PRODUCTION_AUDIT_REWARD_IMAGES_V60.md).
 
@@ -40,3 +40,6 @@ See [legacy Reference ID recovery audit — Worker v75](docs/PRODUCTION_AUDIT_RE
 See [worker documentation](worker/README.md), [production audit](docs/PRODUCTION_AUDIT.md), and [Profile registration audit v59](docs/PRODUCTION_AUDIT_PROFILE_REGISTER_V59.md).
 
 See [worker documentation](worker/README.md) and [production audit](docs/PRODUCTION_AUDIT.md).
+
+
+See [Home claim timeline and lightweight 3D ambience audit — Worker v107](docs/PRODUCTION_AUDIT_HOME_CLAIM_FLOW_V107.md).
