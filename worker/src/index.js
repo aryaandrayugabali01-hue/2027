@@ -1122,6 +1122,20 @@ body{background:radial-gradient(ellipse at 50% -12%,#302819 0%,#151711 38%,#090b
 .welcome-modal-card{position:relative;width:min(100%,420px);max-height:92vh;padding:25px 20px 18px}
 .welcome-modal-close{position:absolute;z-index:2;top:9px;right:11px;width:34px;height:34px;border:1px solid rgba(230,190,103,.42);border-radius:50%;background:#090c0b;color:#f6dfa6;font-size:25px;line-height:1;cursor:pointer}
 #welcomeModal .home-welcome-card{display:block!important;margin:0!important;padding:12px 0 4px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+/* Keep the welcome form visually flat inside the shared modal frame. */
+#welcomeModal > .welcome-modal-card > .home-welcome-card{
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#welcomeModal > .welcome-modal-card{
+  border:1px solid rgba(239,199,106,.8)!important;
+  border-top-color:#ffe9ad!important;
+  background:linear-gradient(145deg,#28251b,#111613 54%,#080b0a)!important;
+  box-shadow:inset 0 1px 0 rgba(255,247,211,.16),inset 0 -3px 0 rgba(0,0,0,.5),0 4px 0 rgba(89,63,22,.85),0 22px 60px rgba(0,0,0,.78),0 0 26px rgba(224,166,45,.15)!important;
+}
 #welcomeModal .home-welcome-title{margin:0 27px 16px!important;text-align:center!important;font-size:clamp(21px,5vw,25px)!important}
 #welcomeModal #homeIdentityEntry{display:block!important}
 #welcomeModal #homeIdentityEntry.hidden{display:none!important}
