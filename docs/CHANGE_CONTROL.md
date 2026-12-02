@@ -30,7 +30,7 @@ The following must remain unchanged:
 
 - Participant flow and page-navigation sequence across Home, validation popups, Gifts, account/password, invoice and Profile.
 - Home WhatsApp verification against the Admin-managed active participant list.
-- Reference ID handling: user-entered browser-side display data, not a participant lookup key or D1 field.
+- Reference ID is not a participant lookup key or authentication factor. Persistence in D1 is governed by the explicit Worker v73 authorization below.
 - Absence of a Change WhatsApp button after successful verification.
 - Session persistence and restoration after page reload, including existing `sessionStorage` behavior and server-side session validity checks.
 - Guest catalog browsing permissions and the verified-member gift-selection gate.
@@ -62,3 +62,15 @@ If a requested visual/text change cannot be completed without changing behavior,
 - Record any limitation in real-device testing. Do not claim an end-to-end test passed unless it was executed.
 
 This document governs all future implementation work unless the project owner explicitly supersedes it.
+
+## Explicit functional change authorization — 2 December 2026 (Worker v73)
+
+The project owner explicitly authorizes the following functional change, which supersedes the prior browser-only Reference ID rule:
+
+- Add nullable `member_accounts.reference_id` to the existing D1 database.
+- Persist the participant-entered Reference ID in the same member account record when the password is first created.
+- Return the persisted Reference ID from `POST /api/validate`, `POST /api/auth/login` and `POST /api/session/restore` so Home/Profile can render a stable identity after reload or login.
+- For a legacy account whose Reference ID is empty, populate it only after the submitted existing password has been successfully verified.
+- Personalize the Home heading as `Selamat datang <Reference ID>`; the first character is capitalized for display (e.g. `ucok` becomes `Ucok`).
+
+This value remains display metadata. It is not used to validate participant eligibility, identify the WhatsApp allow-list record, authenticate the account, or unlock gift selection. All other participant flow, password, payment, Admin permission, session-expiry and infrastructure rules remain frozen. The change is deployed on Worker v73 at 100% production traffic and recorded in [the v73 audit](PRODUCTION_AUDIT_REFERENCE_ID_HOME_GREETING_V73.md).
