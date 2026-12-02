@@ -510,3 +510,17 @@ See [legacy Reference ID recovery audit — Worker v75](../docs/PRODUCTION_AUDIT
 - Source commit: `be84b634b867f5c53e154cd04ac5cc3f47453580`.
 - Audit: [Testimonial archive presentation — Worker v99](../docs/PRODUCTION_AUDIT_TESTIMONIAL_ARCHIVE_PRESENTATION_V99.md).
 - Physical Android visual acceptance remains pending.
+
+## Latest testimonial visual refinement — Worker v100 (2 December 2026)
+
+- Worker: `global-distribution-2027`, version **100**, version ID `6beab621-789b-425b-8cc7-b45e03db0538`.
+- Deployment ID: `cca4bf58-8ac5-4c91-b607-f423f5648468`; Cloudflare deployment readback confirms **100%** production traffic.
+- Removed the outer testimonial section border/frame and shadow, the slide outline, and the author divider line.
+- Refined the visual treatment with a transparent section surface, restrained obsidian/gold gradients, cleaner title and body typography, improved spacing, frameless date/count badges, and softer carousel controls.
+- Preserved all 20 testimonials, `TESTIMONIAL ARCHIVE 2026`, the requested introduction, and one `RECEIVED DEC 2026` badge per slide.
+- Automatic rotation, pause behavior, previous/next navigation, responsive layout and reduced-motion support remain intact.
+- Existing D1 `DB` and secret `ADMIN_ID` bindings remain attached. No database, API, participant, invoice, payment, QRIS or Admin behavior changed.
+- Source commit: `644fa0d1470a3a3b09297ca9458024d76c24c640`.
+- Audit: [Testimonial visual refinement — Worker v100](../docs/PRODUCTION_AUDIT_TESTIMONIAL_VISUAL_V100.md).
+- Physical Android browser visual acceptance remains pending.
+
