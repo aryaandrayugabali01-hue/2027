@@ -540,3 +540,17 @@ See [legacy Reference ID recovery audit — Worker v75](../docs/PRODUCTION_AUDIT
 - The active Cloudflare zone and Worker Domain readbacks confirm both `kado2027.my.id` and `www.kado2027.my.id` are enabled on the existing production Worker.
 - Cloudflare readback confirms active certificates and proxied DNS records for both hostnames. Always Use HTTPS is enabled. Direct public browser rendering and physical Android visual acceptance remain pending.
 - Audit: [Home claim timeline and lightweight 3D ambience — Worker v107](../docs/PRODUCTION_AUDIT_HOME_CLAIM_FLOW_V107.md).
+
+
+## Home New Year 3D ambient animation — Worker v109
+
+- Existing Worker: `global-distribution-2027`; production deployment ID: `a961f61b-8501-4442-a509-03eb5ca821cc`.
+- Worker version ID: `0920f79f-5eb1-4f52-90a2-b1cd81730849`; deployed at **100%** traffic.
+- Expanded the Home ambient scene with CSS 3D-style floating gift boxes, two animated trumpets, two radial particle-firework bursts, 16 falling confetti pieces, and the starfield.
+- Added pointer and scroll parallax. The scene remains decorative and does not intercept clicks or touch interaction.
+- Mobile styling lowers visual intensity, reduces confetti density and scales the trumpet artwork. `prefers-reduced-motion` disables continuous movement.
+- The implementation uses CSS transforms and a small pointer/scroll handler. It adds no Three.js/WebGL dependency or external script.
+- The Home CTA, profile modal, claim timeline, authentication, member validation, catalog eligibility, invoice/payment workflow, API routes, D1 schema/data and Admin permissions are unchanged.
+- Cloudflare upload readback confirmed the existing `DB` D1 and `ADMIN_ID` secret-text bindings remained attached.
+- Browser screenshot and physical Android visual acceptance remain pending.
+- Audit: [Home New Year 3D ambient animation — Worker v109](../docs/PRODUCTION_AUDIT_HOME_3D_ANIMATION_V109.md).
