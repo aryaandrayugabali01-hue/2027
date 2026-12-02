@@ -25,11 +25,13 @@ QRIS is always served as a generated illustration labeled **ILUSTRASI QRIS – B
 
 ## Current release status
 
-The existing production Worker `global-distribution-2027` is deployed at **version 68 (100% traffic)**. Version ID: `1bb5ea68-1d4e-4adf-a2b4-86c008e748e1`; deployment ID: `aff94e75-4e32-4d33-b15a-7b887b1c784a`; source commit: `ca48931e5792a6b6116770fbabe90eb2646ab95b`. This presentation-only release removes participant WhatsApp, Reference ID and duplicate account-status text from the Gifts page only. Home and Profile summaries are preserved. Existing gift-selection eligibility, login/account flow, invoice/payment flow, API routes, D1 database and `ADMIN_ID` binding remain unchanged. Android browser visual acceptance remains pending.
+The existing production Worker `global-distribution-2027` is deployed at **version 73 (100% traffic)**. Version ID: `da657bdf-1fa5-454c-8c96-5ee57c1eee56`; deployment ID: `8000e8c5-eee4-4bf3-920c-f6f0623c684b`; source commit: `0687718313b7230269edf9dadbe789271d5a45aa`. This release persists the participant Reference ID in `member_accounts` when a password is created, returns the saved value during validation/login/session restoration, and personalizes the Home heading (for example, **Selamat datang Ucok**). Existing participant eligibility, password verification, gift-selection locks, invoice/payment flow and Admin permissions are preserved. Existing D1 `DB` and secret `ADMIN_ID` bindings remain attached. Physical Android acceptance and a real member login test remain pending.
 
 See [worker documentation](worker/README.md), [production audit](docs/PRODUCTION_AUDIT.md), [Profile registration audit v59](docs/PRODUCTION_AUDIT_PROFILE_REGISTER_V59.md), and [reward image audit v60](docs/PRODUCTION_AUDIT_REWARD_IMAGES_V60.md).
 
 See [comprehensive audit of all requested tasks — Worker v68](docs/PRODUCTION_AUDIT_ALL_TASKS_V68.md).
+
+See [persistent Reference ID and Home greeting audit — Worker v73](docs/PRODUCTION_AUDIT_REFERENCE_ID_HOME_GREETING_V73.md).
 
 See [worker documentation](worker/README.md), [production audit](docs/PRODUCTION_AUDIT.md), and [Profile registration audit v59](docs/PRODUCTION_AUDIT_PROFILE_REGISTER_V59.md).
 
