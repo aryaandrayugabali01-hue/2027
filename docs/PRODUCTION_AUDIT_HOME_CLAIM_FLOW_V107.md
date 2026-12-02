@@ -54,4 +54,4 @@ A direct public browser fetch could not be completed from the audit execution en
 
 ## Custom domain
 
-The project README currently records `kado2027.my.id` as not yet connected to this Worker. This release is verified against the existing `workers.dev` production deployment; the custom domain remains a separate pending connection.
+Cloudflare readback confirms the zone `kado2027.my.id` is active and not paused. The existing Worker Domain records show both `kado2027.my.id` and `www.kado2027.my.id` enabled and attached to `global-distribution-2027` in the production environment. Both records have certificate IDs assigned. A public browser fetch could not be completed from the audit environment because DNS resolution failed, so visitor-side HTTPS rendering and physical Android acceptance remain pending.
