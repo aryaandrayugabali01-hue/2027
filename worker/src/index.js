@@ -420,6 +420,30 @@ const USER_PAGE = `<!doctype html>
 @media(min-width:600px){.gd27-claim-flow{margin:22px 8px 28px;padding:21px 20px}.gd27-step-card{padding:15px 16px}.gd27-step-card p{font-size:12.5px}}
 @media(max-width:480px){#gd27-ambient-scene{opacity:.3}.gd27-gift-a{left:-17px;top:17%;--cube-size:42px}.gd27-gift-b{right:-30px;top:53%;--cube-size:51px}.gd27-gift-c{left:4%;bottom:7%;--cube-size:33px}.gd27-firework-a{right:8%;top:16%;width:66px;height:66px}.gd27-firework-b{left:15%;bottom:20%;width:55px;height:55px}.gd27-claim-flow{margin:17px 0 22px;padding:15px 11px 13px;border-radius:17px}.gd27-flow-head{margin-bottom:15px}.gd27-flow-list{gap:11px}.gd27-flow-step{grid-template-columns:33px minmax(0,1fr);gap:8px}.gd27-flow-list:before{left:16px}.gd27-step-number{width:33px;height:33px;font-size:10px}.gd27-step-card{padding:11px 10px}.gd27-step-card h3{font-size:13px}.gd27-step-card p{font-size:11.5px}.gd27-provider-list{gap:4px}.gd27-provider-list span{font-size:7px;padding:3px 6px}}
 @media(prefers-reduced-motion:reduce){.gd27-gift-cube,.gd27-ambient-stars,.gd27-firework{animation:none!important}.gd27-firework{opacity:.12}}
+
+/* Home profile placement and mobile readability correction — v108 */
+.site-header{position:relative!important;isolation:isolate!important}
+.site-header .header-profile-button{
+  position:absolute!important;top:7px!important;right:8px!important;left:auto!important;
+  z-index:20!important;display:grid!important;place-items:center!important;
+  width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+  margin:0!important;padding:0!important;box-sizing:border-box!important;
+  border:1px solid rgba(244,207,120,.9)!important;border-radius:50%!important;
+  background:rgba(5,7,6,.97)!important;color:#f7d88e!important;
+  box-shadow:0 4px 15px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.05)!important;
+  line-height:1!important;cursor:pointer!important
+}
+.site-header .header-profile-button svg{
+  display:block!important;width:22px!important;height:22px!important;fill:none!important;
+  stroke:currentColor!important;stroke-width:1.7!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important
+}
+.site-header .header-profile-button:focus-visible{outline:2px solid #ffe9a4!important;outline-offset:3px!important}
+@media(max-width:480px){
+  .gd27-step-card p{font-size:12.5px!important;line-height:1.55!important}
+  .gd27-provider-list span{font-size:9px!important;padding:4px 7px!important;min-height:24px!important}
+  #home .home-alliance-grid .alliance-card{aspect-ratio:3.2/1!important}
+}
 </style>
 <style id="gd27-home-testimonials-v1">#home .home-testimonials{margin:20px 0 22px;padding:15px 14px 12px;border:1px solid rgba(220,181,92,.5);border-top-color:rgba(255,226,154,.82);border-radius:18px;background:radial-gradient(ellipse at 50% 0,rgba(213,165,65,.16),transparent 67%),linear-gradient(145deg,rgba(38,34,24,.96),rgba(12,16,13,.98));box-shadow:inset 0 1px 0 rgba(255,245,207,.12),0 8px 20px rgba(0,0,0,.35),0 0 15px rgba(226,176,67,.1);overflow:hidden}#home .home-testimonials-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}#home .home-testimonials-kicker{display:block;color:#e7c879;font-size:10px;font-weight:850;letter-spacing:.12em;line-height:1.4}#home .home-testimonials-title{margin:3px 0 0;color:#fff5dc;font-size:clamp(18px,4.7vw,23px);font-weight:850;letter-spacing:-.02em}#home .home-testimonials-total{flex:0 0 auto;padding:5px 8px;border:1px solid rgba(226,184,93,.38);border-radius:999px;color:#f1d894;background:rgba(0,0,0,.26);font-size:9px;font-weight:850;letter-spacing:.08em}#home .home-testimonials-viewport{position:relative;min-height:164px}#home .home-testimonial-slide{position:relative;min-height:164px;padding:17px 15px 14px;border:1px solid rgba(225,184,91,.27);border-radius:14px;background:linear-gradient(145deg,rgba(5,8,6,.76),rgba(22,22,16,.8));animation:gdTestimonialIn .32s ease both}#home .home-testimonial-slide[hidden]{display:none!important}#home .home-testimonial-quote-mark{height:24px;color:#e5bc61;font-family:Georgia,serif;font-size:44px;line-height:.9;opacity:.9}#home .home-testimonial-quote{margin:7px 0 13px;color:#f3f0e7;font-size:14px;line-height:1.62;font-weight:520}#home .home-testimonial-author{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid rgba(224,186,105,.17)}#home .home-testimonial-author strong{color:#ffe6a2;font-size:13px;font-weight:850}#home .home-testimonial-author span{color:#aaa99f;font-size:10px;white-space:nowrap}#home .home-testimonials-controls{display:flex;align-items:center;justify-content:space-between;margin-top:10px}#home .home-testimonials-counter{color:#cdbb8b;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}#home .home-testimonials-arrows{display:flex;gap:8px}#home .home-testimonial-arrow{display:inline-flex;align-items:center;justify-content:center;width:38px;height:36px;min-width:38px;padding:0;border:1px solid #b98c37;border-radius:11px;background:linear-gradient(145deg,#342817,#11130e);color:#ffe39a;font-size:25px;font-weight:700;line-height:1;box-shadow:inset 0 1px 0 rgba(255,236,174,.16),0 3px 0 #624612,0 5px 10px rgba(0,0,0,.3);cursor:pointer}#home .home-testimonial-arrow:active{transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(0,0,0,.38),0 1px 0 #624612}#home .home-testimonial-arrow:focus-visible{outline:2px solid #ffe49d;outline-offset:3px}@keyframes gdTestimonialIn{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(max-width:480px){#home .home-testimonials{margin:17px 0 19px;padding:13px 11px 11px;border-radius:15px}#home .home-testimonials-viewport,#home .home-testimonial-slide{min-height:172px}#home .home-testimonial-slide{padding:15px 12px 12px}#home .home-testimonial-quote{font-size:13.5px;line-height:1.58}#home .home-testimonials-kicker{font-size:9px}#home .home-testimonials-total{font-size:8px;padding:4px 6px}}@media(prefers-reduced-motion:reduce){#home .home-testimonial-slide{animation:none!important}}</style>
 
