@@ -1417,6 +1417,14 @@ $("adminLoginBtn").onclick=unlockAdmin;$("adminId").addEventListener("keydown",e
 #memberModal #memberEyebrow.hidden{display:none!important}
 @media(max-width:390px){#memberModal #memberTitle{font-size:22px!important;letter-spacing:.04em!important}}
 </style>
+<style id="gd27-claim-flow-no-outer-frame-v1">
+/* Remove only the outer frame from the Alur Klaim Hadiah section. */
+#gd27ClaimFlow.gd27-claim-flow{
+ border:0!important;
+ outline:0!important;
+ box-shadow:0 12px 28px rgba(0,0,0,.28)!important;
+}
+</style>
 </body></html>`;
 
 function jsonResponse(data, status = 200, extra = {}) {
