@@ -1084,6 +1084,151 @@ body:has(#gifts:not(.hidden))::before{
 @media(max-width:480px){#home .home-testimonials{margin:22px 0 25px!important;padding:0!important}#home .home-testimonials-heading{align-items:flex-start!important;gap:8px!important;margin-bottom:9px!important}#home .home-testimonials-title{font-size:clamp(17px,5vw,20px)!important;letter-spacing:.015em!important}#home .home-testimonials-total{padding:5px 8px!important;font-size:7px!important}#home .home-testimonials-intro{font-size:11.5px!important;line-height:1.65!important;margin:8px 0 12px!important}#home .home-testimonials-viewport,#home .home-testimonial-slide{min-height:170px!important}#home .home-testimonial-slide{padding:18px 16px 16px!important;border-radius:18px!important}#home .home-testimonial-quote{font-size:13.5px!important;line-height:1.68!important;margin:5px 0 14px!important}#home .home-testimonial-author strong{font-size:11px!important}}
 @media(prefers-reduced-motion:reduce){#home .home-testimonial-slide{animation:none!important}#home .home-testimonial-arrow{transition:none!important}}
 </style>
+
+<style id="gd27-unified-member-modals-v2">
+/* Unified Welcome + Login modal shells: no decorative outer frame */
+#welcomeModal.modal,#memberModal.modal{
+  padding:16px!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+#welcomeModal>.welcome-modal-card,
+#memberModal>.modal-card{
+  box-sizing:border-box!important;
+  width:min(100%,440px)!important;
+  max-width:440px!important;
+  min-height:0!important;
+  max-height:calc(100dvh - 32px)!important;
+  height:auto!important;
+  margin:auto!important;
+  padding:20px!important;
+  overflow-y:auto!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:22px!important;
+  background:linear-gradient(145deg,#1b201c 0%,#111613 55%,#090c0b 100%)!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.66)!important;
+  transform:none!important;
+}
+#welcomeModal>.welcome-modal-card>.home-welcome-card{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr)!important;
+  gap:8px!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#welcomeModal .home-welcome-title,
+#memberModal #memberTitle{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  grid-column:1/-1!important;
+  margin:0 0 12px!important;
+  color:#fff!important;
+  font-size:clamp(21px,5vw,25px)!important;
+  font-weight:850!important;
+  line-height:1.2!important;
+  text-align:center!important;
+}
+#memberModal .modal-card>.eyebrow{
+  margin:0 0 5px!important;
+  color:#e9cf8f!important;
+  font-size:11px!important;
+  font-weight:850!important;
+  letter-spacing:.17em!important;
+  text-align:center!important;
+}
+#memberModal #memberIntro{
+  margin:0 0 15px!important;
+  color:#c7c8c1!important;
+  font-size:13px!important;
+  line-height:1.55!important;
+  text-align:center!important;
+}
+#welcomeModal .home-field-group,
+#welcomeModal .home-reference-hint,
+#welcomeModal #homeMemberAction,
+#welcomeModal #homeMsg{grid-column:1/-1!important}
+#welcomeModal .home-field-group{margin:0!important}
+#welcomeModal .home-welcome-card .home-input,
+#memberModal .modal-card .input{
+  width:100%!important;
+  height:46px!important;
+  min-height:46px!important;
+  padding:9px 13px!important;
+  border:1px solid #9d8c63!important;
+  border-radius:13px!important;
+  background:#050706!important;
+  color:#fff!important;
+  font-size:15px!important;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.48)!important;
+}
+#welcomeModal .home-welcome-card .home-input{padding-left:47px!important}
+#welcomeModal .home-field-icon{left:14px!important}
+#welcomeModal .home-reference-hint{
+  margin:0 0 3px!important;
+  color:#e4e1d8!important;
+  font-size:12px!important;
+  text-align:center!important;
+}
+#memberModal .modal-card label.field{
+  display:block!important;
+  margin:10px 0 5px!important;
+  color:#eee8d9!important;
+  font-size:14px!important;
+  font-weight:650!important;
+}
+#welcomeModal #browseGifts,
+#welcomeModal #openLogin,
+#welcomeModal #homeChooseGift,
+#memberModal .modal-card .btn.full{
+  min-height:46px!important;
+  margin:5px 0 0!important;
+  padding:9px 10px!important;
+  border-radius:14px!important;
+  font-size:15px!important;
+  font-weight:800!important;
+}
+#welcomeModal #browseGifts{grid-column:1!important}
+#welcomeModal #openLogin{grid-column:2!important}
+#welcomeModal #homeMsg{margin:4px 0 0!important}
+#welcomeModal .welcome-modal-close{
+  position:absolute!important;
+  top:12px!important;
+  right:12px!important;
+  z-index:3!important;
+  width:36px!important;
+  height:36px!important;
+  min-height:36px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:9px!important;
+  background:rgba(255,255,255,.16)!important;
+  color:#fff!important;
+  font-size:24px!important;
+  line-height:1!important;
+  box-shadow:none!important;
+}
+#memberModal #closeMemberModal{margin-top:16px!important}
+@media(max-width:390px){
+  #welcomeModal.modal,#memberModal.modal{padding:12px!important}
+  #welcomeModal>.welcome-modal-card,#memberModal>.modal-card{
+    width:100%!important;
+    max-height:calc(100dvh - 24px)!important;
+    padding:18px 15px!important;
+    border-radius:20px!important;
+  }
+  #welcomeModal .home-welcome-title,#memberModal #memberTitle{font-size:21px!important}
+  #welcomeModal .home-welcome-card .home-input,#memberModal .modal-card .input{height:44px!important;min-height:44px!important;font-size:14px!important}
+  #welcomeModal #browseGifts,#welcomeModal #openLogin,#welcomeModal #homeChooseGift,#memberModal .modal-card .btn.full{min-height:44px!important;font-size:13px!important}
+}
+</style>
 </body></html>`;
 
 const ADMIN_PAGE = `<!doctype html>
