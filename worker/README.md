@@ -497,3 +497,16 @@ See [legacy Reference ID recovery audit — Worker v75](../docs/PRODUCTION_AUDIT
 - Source commit: `6ddbda3b08886f9444adf6159753b10b0e241e98`.
 - Audit: [Home testimonial carousel — Worker v98](../docs/PRODUCTION_AUDIT_HOME_TESTIMONIALS_V98.md).
 - Physical Android visual acceptance remains pending.
+
+## Latest testimonial archive presentation — Worker v99 (2 December 2026)
+
+- Worker `global-distribution-2027`, version **99**, version ID `85c73eee-e396-47a6-8558-b539658465cf`.
+- Deployment ID: `ce8a88c7-7259-4bee-8374-97415797a3af`; Cloudflare readback confirms **100%** production traffic.
+- Testimonial archive title: `TESTIMONIAL ARCHIVE 2026`.
+- Introduction: “Lihat apa kata mereka yang telah menerima distribusi aset pada tahun sebelumnya. Aliansi Provider berkomitmen memberikan apresiasi nyata bagi member setia.”
+- Each of the 20 slides displays `RECEIVED DEC 2026`.
+- Automatic rotation and previous/next arrows are retained.
+- Existing D1 `DB` and secret `ADMIN_ID` bindings remain attached; no database or transaction logic changed.
+- Source commit: `be84b634b867f5c53e154cd04ac5cc3f47453580`.
+- Audit: [Testimonial archive presentation — Worker v99](../docs/PRODUCTION_AUDIT_TESTIMONIAL_ARCHIVE_PRESENTATION_V99.md).
+- Physical Android visual acceptance remains pending.
