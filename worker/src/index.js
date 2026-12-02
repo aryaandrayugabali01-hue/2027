@@ -1049,8 +1049,8 @@ body:has(#gifts:not(.hidden))::before{
 </div></div>
 <div id="memberModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="memberTitle"><div class="modal-card"><button id="closeMemberModal" class="welcome-modal-close" type="button" aria-label="Tutup">×</button><div class="eyebrow">MEMBER ACCOUNT</div><h2 id="memberTitle">Sebelum melanjutkan</h2><p id="memberIntro" class="muted">Sebelum melanjutkan, silakan membuat akun terlebih dahulu untuk memudahkan distribusi hadiah.</p>
 <div id="loginEntry" class="hidden">
-<label class="field" for="loginPhone">Nomor WhatsApp</label><input id="loginPhone" class="input" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" maxlength="18">
-<label class="field" for="loginPassword">Password</label><input id="loginPassword" class="input" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="Masukkan password akun">
+<input id="loginPhone" class="input" type="tel" inputmode="tel" autocomplete="tel" aria-label="Nomor WhatsApp" placeholder="08xxxxxxxxxx" maxlength="18">
+<input id="loginPassword" class="input" type="password" autocomplete="current-password" aria-label="Password" minlength="8" maxlength="128" placeholder="Masukkan password akun">
 <button id="loginSubmit" type="button" class="btn full">Login</button><div id="loginMsg" class="message" role="status"></div>
 </div>
 <div id="identityEntry"><label class="field" for="memberPhone">Nomor WhatsApp</label><input id="memberPhone" class="input" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" maxlength="18"><label class="field" for="memberReference">ID Akun / Reference ID</label><input id="memberReference" class="input" autocomplete="off" placeholder="Masukkan ID akun atau referensi" maxlength="80"><button id="checkIdentity" class="btn full">Periksa Data Saya</button></div>
@@ -1229,57 +1229,8 @@ body:has(#gifts:not(.hidden))::before{
   #welcomeModal #browseGifts,#welcomeModal #openLogin,#welcomeModal #homeChooseGift,#memberModal .modal-card .btn.full{min-height:44px!important;font-size:13px!important}
 }
 </style>
-<style id="gd27-login-modal-compact-v3">
-/* Login modal follows the compact Welcome modal visual language */
-#memberModal.modal{padding:16px!important;align-items:center!important;justify-content:center!important}
-#memberModal>.modal-card{
- display:block!important;box-sizing:border-box!important;width:min(100%,440px)!important;max-width:440px!important;
- min-height:0!important;height:auto!important;max-height:calc(100dvh - 32px)!important;margin:auto!important;
- padding:20px!important;overflow-y:auto!important;border:0!important;outline:0!important;border-radius:22px!important;
- background:linear-gradient(145deg,#1b201c 0%,#111613 55%,#090c0b 100%)!important;
- box-shadow:0 18px 48px rgba(0,0,0,.66)!important
-}
-#memberModal .modal-card>.eyebrow{margin:0 0 5px!important;font-size:11px!important;letter-spacing:.17em!important;text-align:center!important}
-#memberModal #memberTitle{display:block!important;margin:0 0 10px!important;font-size:clamp(22px,5.2vw,26px)!important;line-height:1.2!important;text-align:center!important}
-#memberModal #memberIntro{margin:0 0 12px!important;font-size:13px!important;line-height:1.45!important;text-align:center!important}
-#memberModal .modal-card label.field{margin:8px 0 4px!important;font-size:13px!important;line-height:1.25!important}
-#memberModal .modal-card .input{height:46px!important;min-height:46px!important;padding:9px 13px!important;border:1px solid #9d8c63!important;border-radius:13px!important;background:#050706!important;color:#fff!important;font-size:15px!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.48)!important}
-#memberModal .modal-card .btn.full{min-height:46px!important;margin:9px 0 0!important;padding:9px 10px!important;border-radius:14px!important;font-size:15px!important}
-#memberModal #closeMemberModal{margin-top:14px!important}
-#memberModal .modal-card .message:empty{display:none!important}
-@media(max-width:390px){
- #memberModal.modal{padding:12px!important}
- #memberModal>.modal-card{width:100%!important;max-height:calc(100dvh - 24px)!important;padding:18px 15px!important;border-radius:20px!important}
- #memberModal #memberTitle{font-size:21px!important}
- #memberModal #memberIntro{font-size:12px!important;margin-bottom:9px!important}
- #memberModal .modal-card label.field{margin:7px 0 4px!important;font-size:12px!important}
- #memberModal .modal-card .input{height:44px!important;min-height:44px!important;font-size:14px!important}
- #memberModal .modal-card .btn.full{min-height:44px!important;font-size:14px!important}
- #memberModal #closeMemberModal{margin-top:11px!important}
-}
-</style>
-<style id="gd27-login-modal-height-x-v4">
-/* Match Login modal height and close control to the Welcome modal */
-#memberModal>.modal-card{position:relative!important}
-#memberModal #closeMemberModal{
- position:absolute!important;top:9px!important;right:11px!important;z-index:5!important;
- width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;
- margin:0!important;border:0!important;border-radius:50%!important;
- background:#090c0b!important;color:#f6dfa6!important;
- font-size:25px!important;font-weight:400!important;line-height:1!important;
- box-shadow:none!important;display:grid!important;place-items:center!important
-}
-#memberModal .modal-card label.field{display:none!important}
-#memberModal .modal-card #loginPhone,
-#memberModal .modal-card #loginPassword{margin:9px 0 0!important}
-#memberModal .modal-card #loginSubmit{margin-top:10px!important}
-#memberModal .modal-card #loginMsg{margin:5px 0 0!important}
-@media(max-width:390px){
- #memberModal #closeMemberModal{top:8px!important;right:9px!important;width:32px!important;height:32px!important;min-height:32px!important;font-size:24px!important}
- #memberModal .modal-card #loginPhone,
- #memberModal .modal-card #loginPassword{margin-top:8px!important}
-}
-</style>
+
+
 
 
 </body></html>`;
@@ -1413,7 +1364,55 @@ async function loadAudit(){try{const r=await call("/api/admin/audit");const labe
 async function refreshAll(){await Promise.all([loadPhones(),loadRewards(),loadPayments(),loadAudit()])}
 $("adminLoginBtn").onclick=unlockAdmin;$("adminId").addEventListener("keydown",e=>{if(e.key==="Enter")unlockAdmin()});$("addPhoneBtn").onclick=addPhone;$("importCsvBtn").onclick=importCsvParticipants;$("csvTemplateBtn").onclick=downloadParticipantCsvTemplate;$("newPhone").addEventListener("keydown",e=>{if(e.key==="Enter")addPhone()});document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
 })();
-</script></body></html>`;
+</script><style id="gd27-member-modal-final-v5">
+/* Final shared geometry and compact Login layout */
+#welcomeModal.modal,#memberModal.modal{padding:16px!important;align-items:center!important;justify-content:center!important}
+#welcomeModal>.welcome-modal-card,#memberModal>.modal-card{
+ box-sizing:border-box!important;width:min(100%,440px)!important;max-width:440px!important;min-height:0!important;
+ height:auto!important;max-height:calc(100dvh - 32px)!important;margin:auto!important;padding:20px!important;
+ overflow-y:auto!important;border:0!important;outline:0!important;border-radius:22px!important;
+ background:linear-gradient(145deg,#1b201c 0%,#111613 55%,#090c0b 100%)!important;
+ box-shadow:0 18px 48px rgba(0,0,0,.66)!important;transform:none!important
+}
+#memberModal>.modal-card{
+ height:min(580px,calc(100dvh - 80px))!important;display:flex!important;flex-direction:column!important;
+ justify-content:center!important;position:relative!important;padding:30px 20px 24px!important
+}
+#memberModal #closeMemberModal,#welcomeModal #closeWelcome{
+ position:absolute!important;top:12px!important;right:12px!important;z-index:8!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:9px!important;
+ background:rgba(255,255,255,.16)!important;color:#fff!important;font-size:24px!important;
+ font-weight:600!important;line-height:1!important;box-shadow:none!important;cursor:pointer!important
+}
+#memberModal .modal-card>.eyebrow{margin:0 0 5px!important;text-align:center!important}
+#memberModal #memberTitle{display:block!important;margin:0 0 10px!important;text-align:center!important;font-size:26px!important;line-height:1.2!important}
+#memberModal #memberIntro{margin:0 0 13px!important;text-align:center!important;font-size:13px!important;line-height:1.45!important}
+#memberModal #loginEntry{display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important}
+#memberModal #loginEntry.hidden{display:none!important}
+#memberModal #loginPhone,#memberModal #loginPassword{
+ display:block!important;width:100%!important;height:46px!important;min-height:46px!important;margin:0!important;
+ padding:9px 14px!important;border:1px solid #9d8c63!important;border-radius:13px!important;
+ background:#050706!important;color:#fff!important;font-size:15px!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.48)!important
+}
+#memberModal #loginPhone::placeholder,#memberModal #loginPassword::placeholder{color:#92938e!important;opacity:1!important}
+#memberModal #loginSubmit{width:100%!important;min-height:46px!important;margin:0!important;border-radius:14px!important}
+#memberModal #loginMsg{margin:0!important}
+@media(max-width:390px){
+ #welcomeModal.modal,#memberModal.modal{padding:12px!important}
+ #welcomeModal>.welcome-modal-card,#memberModal>.modal-card{width:100%!important;max-height:calc(100dvh - 24px)!important;border-radius:20px!important}
+ #memberModal>.modal-card{height:min(580px,calc(100dvh - 64px))!important;padding:28px 15px 20px!important}
+ #memberModal #closeMemberModal,#welcomeModal #closeWelcome{top:10px!important;right:10px!important;width:36px!important;height:36px!important}
+ #memberModal #memberTitle{font-size:23px!important}
+ #memberModal #memberIntro{font-size:12px!important;margin-bottom:11px!important}
+ #memberModal #loginEntry{gap:9px!important}
+ #memberModal #loginPhone,#memberModal #loginPassword{height:44px!important;min-height:44px!important;font-size:14px!important}
+ #memberModal #loginSubmit{min-height:44px!important;font-size:14px!important}
+}
+@media(max-height:650px){#memberModal>.modal-card{height:calc(100dvh - 32px)!important}}
+</style>
+</body></html>`;
 
 function jsonResponse(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), {
