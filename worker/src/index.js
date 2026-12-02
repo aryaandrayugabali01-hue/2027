@@ -1425,6 +1425,90 @@ $("adminLoginBtn").onclick=unlockAdmin;$("adminId").addEventListener("keydown",e
  box-shadow:none!important;
 }
 </style>
+<style id="gd27-shared-modal-theme-v6">
+/* One shared visual system for Welcome and Login modals */
+#welcomeModal.modal,#memberModal.modal{
+ padding:16px!important;align-items:center!important;justify-content:center!important;
+}
+#welcomeModal>.welcome-modal-card,#memberModal>.modal-card{
+ box-sizing:border-box!important;position:relative!important;display:flex!important;
+ flex-direction:column!important;align-items:stretch!important;justify-content:center!important;
+ width:min(100%,440px)!important;max-width:440px!important;
+ height:min(390px,calc(100dvh - 32px))!important;min-height:0!important;
+ max-height:calc(100dvh - 32px)!important;margin:auto!important;
+ padding:30px 20px 24px!important;overflow-y:auto!important;
+ border:0!important;outline:0!important;border-radius:22px!important;
+ background:linear-gradient(145deg,#1b201c 0%,#111613 55%,#090c0b 100%)!important;
+ box-shadow:0 18px 48px rgba(0,0,0,.66)!important;transform:none!important;
+}
+#welcomeModal>.welcome-modal-card>.home-welcome-card{
+ display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr)!important;
+ align-content:center!important;align-items:center!important;gap:8px!important;
+ width:100%!important;margin:0!important;padding:0!important;
+ border:0!important;outline:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#welcomeModal #closeWelcome,#memberModal #closeMemberModal{
+ position:absolute!important;top:12px!important;right:12px!important;z-index:10!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:9px!important;
+ background:rgba(255,255,255,.16)!important;color:#fff!important;
+ font-size:24px!important;font-weight:600!important;line-height:1!important;
+ box-shadow:none!important;cursor:pointer!important;
+}
+#welcomeModal .home-welcome-title,#memberModal #memberTitle{
+ grid-column:1/-1!important;margin:0 0 10px!important;color:#fff!important;
+ font-size:clamp(21px,5vw,25px)!important;font-weight:850!important;
+ line-height:1.2!important;text-align:center!important;
+}
+#welcomeModal .home-field-group,#welcomeModal .home-reference-hint,
+#welcomeModal #homeMemberAction,#welcomeModal #homeMsg{grid-column:1/-1!important}
+#welcomeModal .home-field-group,#welcomeModal .home-reference-hint{margin:0!important}
+#welcomeModal .home-welcome-card .home-input,#memberModal #loginPhone,#memberModal #loginPassword{
+ box-sizing:border-box!important;width:100%!important;height:46px!important;min-height:46px!important;
+ margin:0!important;padding:9px 13px!important;border:1px solid #9d8c63!important;
+ border-radius:13px!important;background:#050706!important;color:#fff!important;
+ font-size:15px!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.48)!important;
+}
+#welcomeModal .home-welcome-card .home-input{padding-left:47px!important}
+#welcomeModal .home-field-icon{left:14px!important}
+#welcomeModal .home-reference-hint{margin:0 0 3px!important;color:#e4e1d8!important;font-size:12px!important;text-align:center!important}
+#welcomeModal #browseGifts,#memberModal #loginSubmit{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-height:46px!important;margin:5px 0 0!important;padding:9px 10px!important;
+ border:1px solid #ffda56!important;border-radius:14px!important;
+ background:linear-gradient(100deg,#eaa400 0%,#ffe15b 52%,#efaa09 100%)!important;
+ color:#100d05!important;font-size:15px!important;font-weight:850!important;
+ box-shadow:0 0 10px rgba(255,183,13,.25)!important;
+}
+#welcomeModal #openLogin{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-height:46px!important;margin:5px 0 0!important;padding:9px 10px!important;
+ border:2px solid #c99508!important;border-radius:14px!important;
+ background:linear-gradient(90deg,#080908,#12120d)!important;color:#ffe18b!important;
+ font-size:15px!important;font-weight:800!important;
+}
+#memberModal #memberIntro{margin:0 0 13px!important;text-align:center!important;font-size:13px!important;line-height:1.45!important}
+#memberModal #loginEntry{display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important}
+#memberModal #loginEntry.hidden{display:none!important}
+#memberModal #loginMsg{margin:0!important}
+@media(max-width:390px){
+ #welcomeModal.modal,#memberModal.modal{padding:12px!important}
+ #welcomeModal>.welcome-modal-card,#memberModal>.modal-card{
+  width:100%!important;height:min(390px,calc(100dvh - 24px))!important;
+  max-height:calc(100dvh - 24px)!important;padding:28px 15px 20px!important;border-radius:20px!important;
+ }
+ #welcomeModal #closeWelcome,#memberModal #closeMemberModal{top:10px!important;right:10px!important;width:36px!important;height:36px!important}
+ #welcomeModal .home-welcome-title,#memberModal #memberTitle{font-size:21px!important}
+ #welcomeModal .home-welcome-card .home-input,#memberModal #loginPhone,#memberModal #loginPassword{height:44px!important;min-height:44px!important;font-size:14px!important}
+ #welcomeModal #browseGifts,#welcomeModal #openLogin,#memberModal #loginSubmit{min-height:44px!important;font-size:13px!important}
+ #memberModal #loginEntry{gap:9px!important}
+}
+@media(max-height:650px){
+ #welcomeModal>.welcome-modal-card,#memberModal>.modal-card{height:calc(100dvh - 32px)!important;max-height:calc(100dvh - 32px)!important}
+}
+</style>
 </body></html>`;
 
 function jsonResponse(data, status = 200, extra = {}) {
