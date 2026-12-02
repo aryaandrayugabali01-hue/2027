@@ -667,7 +667,135 @@ body:has(#gifts:not(.hidden))::before{
 #profile .gd27-profile-status-row>b.is-pending{color:#f2d28a}
 #profile .gd27-profile-status-meta>b{font-weight:650}
 @media(max-width:360px){#profile .gd27-profile-status-panel{padding:8px}#profile .gd27-profile-status-row>b{font-size:11px}}
-</style></head><body>
+</style>
+<style id="gd27-home-welcome-compact-v1">
+#home .home-welcome-card{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);
+  column-gap:9px;
+  row-gap:7px;
+  margin:16px 0 20px!important;
+  padding:13px 15px 14px!important;
+  border:2px solid #ffd04a!important;
+  border-radius:25px!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(133,88,10,.22),transparent 62%),linear-gradient(145deg,#15110a 0%,#070807 55%,#120d05 100%)!important;
+  box-shadow:0 0 13px rgba(255,183,13,.48),0 0 24px rgba(255,174,0,.16),inset 0 0 15px rgba(255,188,31,.08)!important;
+}
+#home .home-welcome-title{
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:0 4px 3px!important;
+  color:#fff!important;
+  font-size:clamp(21px,4.8vw,27px)!important;
+  font-weight:850!important;
+  line-height:1.15!important;
+  text-align:center!important;
+}
+#home .home-welcome-title::before,
+#home .home-welcome-title::after{
+  content:"❧";
+  color:#f5ce3c;
+  font-family:Georgia,serif;
+  font-size:25px;
+  line-height:1;
+  text-shadow:0 0 8px rgba(255,202,54,.5);
+}
+#home .home-welcome-title::before{transform:scaleX(-1)}
+#home #homeIdentityEntry{display:contents}
+#home #homeIdentityEntry.hidden{display:none!important}
+#home .home-field-group{
+  grid-column:1/-1;
+  margin:0!important;
+}
+#home .home-field-group>label{
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  padding:0!important;
+  margin:-1px!important;
+  overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;
+  white-space:nowrap!important;
+  border:0!important;
+}
+#home .home-field-icon{left:14px!important;font-size:21px!important}
+#home .home-field-icon svg{display:block;width:21px;height:21px}
+#home .home-tag-icon{font-size:24px!important}
+#home .home-welcome-card .home-input{
+  width:100%!important;
+  height:43px!important;
+  padding:7px 12px 7px 47px!important;
+  border:1.5px solid #b8a781!important;
+  border-radius:15px!important;
+  background:#050606!important;
+  color:#fff!important;
+  font-size:15px!important;
+}
+#home .home-welcome-card .home-input::placeholder{color:#888b88;opacity:1}
+#home .home-reference-hint{
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  margin:-1px 2px 1px!important;
+  color:#f0eee8!important;
+  font-size:12px!important;
+  font-style:italic;
+  line-height:1.25;
+  text-align:center;
+}
+#home .home-reference-hint span{
+  color:#f5c52f;
+  font-size:19px;
+  font-style:normal;
+  line-height:1;
+}
+#home #browseGifts{
+  grid-column:1;
+  width:100%!important;
+  min-height:49px!important;
+  margin:1px 0 0!important;
+  padding:7px 8px!important;
+  border:1px solid #ffda51!important;
+  border-radius:15px!important;
+  font-size:15px!important;
+  line-height:1.15;
+  gap:7px;
+  white-space:nowrap;
+}
+#home #browseGifts .home-check-icon svg{width:23px;height:23px}
+#home #openLogin{
+  grid-column:2;
+  width:100%!important;
+  min-height:49px!important;
+  margin:1px 0 0!important;
+  padding:7px 8px!important;
+  border:2px solid #c99508!important;
+  border-radius:15px!important;
+  font-size:15px!important;
+  line-height:1.15;
+}
+#home #homeMemberAction{grid-column:1/-1;margin:0!important}
+#home #homeChooseGift{width:100%;min-height:49px;margin:1px 0 0!important}
+#home .home-welcome-card #homeMsg{
+  grid-column:1/-1;
+  margin:0 4px!important;
+}
+@media(max-width:390px){
+  #home .home-welcome-card{padding:11px 10px 12px!important;column-gap:7px;row-gap:6px}
+  #home .home-welcome-title{font-size:21px!important;gap:7px}
+  #home .home-welcome-title::before,
+  #home .home-welcome-title::after{font-size:22px}
+  #home .home-welcome-card .home-input{height:42px!important;font-size:14px!important}
+  #home #browseGifts,#home #openLogin{min-height:47px!important;font-size:13px!important;padding:7px 5px!important}
+  #home .home-reference-hint{font-size:11px!important}
+}
+</style>
+</head><body>
 <div id="bootScreen" class="boot-screen" role="status" aria-live="polite"><div class="boot-inner"><div class="boot-mark">✦</div><div class="eyebrow">CENTRAL DISTRIBUTION HUB</div><h2 style="margin:8px 0;color:#fff;letter-spacing:.08em">GLOBAL DISTRIBUTION 2027</h2><div class="boot-spinner"></div><div id="bootStatus" class="boot-status">Menyiapkan aplikasi…</div></div></div>
 <main class="shell"><header class="site-header"><img src="data:image/webp;base64,${GD_HEADER_IMAGE}" alt="Global Distribution 2027 · Central Distribution Hub" fetchpriority="high"></header><section id="home" class="home-panel">
 <div class="hero-carousel" id="heroCarousel" aria-label="Hero Global Distribution 2027">
@@ -685,17 +813,18 @@ body:has(#gifts:not(.hidden))::before{
     <div class="home-field-group">
       <label for="homePhone">Nomor WhatsApp terdaftar</label>
       <div class="home-field-wrap">
-        <span class="home-field-icon" aria-hidden="true">◉</span>
-        <input id="homePhone" class="input home-input" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" maxlength="18">
+        <span class="home-field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6.5" y="2" width="11" height="20" rx="2"/><path d="M10 18h4"/></svg></span>
+        <input id="homePhone" class="input home-input" inputmode="tel" autocomplete="tel" placeholder="08******" maxlength="18">
       </div>
     </div>
     <div class="home-field-group">
       <label for="homeReference">ID Referensi</label>
       <div class="home-field-wrap">
         <span class="home-field-icon home-tag-icon" aria-hidden="true">◇</span>
-        <input id="homeReference" class="input home-input" autocomplete="off" placeholder="Masukkan ID Referensi" maxlength="80">
+        <input id="homeReference" class="input home-input" autocomplete="off" placeholder="(contoh: kado2027)" maxlength="80" aria-describedby="homeReferenceHint">
       </div>
     </div>
+    <p id="homeReferenceHint" class="home-reference-hint"><span aria-hidden="true">ⓘ</span> ID yg digunakan bermain di situs aliansi.</p>
     <button id="browseGifts" class="btn full home-check-btn"><span class="home-check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18v11H3zM2 6h20v4H2zM12 6v15M12 6c-4.2 0-6-1.1-6-3 0-1.2.9-2 2.2-2C10.6 1 12 6 12 6Zm0 0c4.2 0 6-1.1 6-3 0-1.2-.9-2-2.2-2C13.4 1 12 6 12 6Z"/></svg></span> Cek Hadiah Saya</button>
   </div>
   <div id="homeMemberAction" class="hidden"><button id="homeChooseGift" class="btn full" type="button">Pilih Hadiah</button></div>
