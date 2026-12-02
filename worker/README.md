@@ -538,5 +538,5 @@ See [legacy Reference ID recovery audit — Worker v75](../docs/PRODUCTION_AUDIT
 - Participant verification, account/password, session restoration, reward selection eligibility, APIs, D1 schema/data, invoices, payment review and Admin permissions remain unchanged.
 - Cloudflare readback confirms the existing D1 `DB` and `ADMIN_ID` secret-text bindings remain attached.
 - The active Cloudflare zone and Worker Domain readbacks confirm both `kado2027.my.id` and `www.kado2027.my.id` are enabled on the existing production Worker.
-- Direct external browser fetch could not be completed from the audit environment because DNS resolution failed. Physical Android browser visual acceptance remains pending.
+- Cloudflare readback confirms active certificates and proxied DNS records for both hostnames. Always Use HTTPS is enabled. Direct public browser rendering and physical Android visual acceptance remain pending.
 - Audit: [Home claim timeline and lightweight 3D ambience — Worker v107](../docs/PRODUCTION_AUDIT_HOME_CLAIM_FLOW_V107.md).
