@@ -1120,27 +1120,22 @@ body{background:radial-gradient(ellipse at 50% -12%,#302819 0%,#151711 38%,#090b
 #home .home-primary-check .home-check-icon svg{display:block;width:23px;height:23px}
 .welcome-modal{z-index:40}
 .welcome-modal-card{position:relative;width:min(100%,420px);max-height:92vh;padding:25px 20px 18px}
-#welcomeModal > .welcome-modal-card{
-  border:0!important;
-  box-shadow:none!important;
-  transform:none!important;
-}
 .welcome-modal-close{position:absolute;z-index:2;top:9px;right:11px;width:34px;height:34px;border:1px solid rgba(230,190,103,.42);border-radius:50%;background:#090c0b;color:#f6dfa6;font-size:25px;line-height:1;cursor:pointer}
-#home #welcomeModal .home-welcome-card{display:block!important;margin:0!important;padding:12px 0 4px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-#home #welcomeModal .home-welcome-title{margin:0 27px 16px!important;text-align:center!important;font-size:clamp(21px,5vw,25px)!important}
-#home #welcomeModal #homeIdentityEntry{display:block!important}
-#home #welcomeModal #homeIdentityEntry.hidden{display:none!important}
-#home #welcomeModal .home-field-group{margin:0 0 11px!important}
-#home #welcomeModal .home-field-wrap{position:relative}
-#home #welcomeModal .home-welcome-card .home-input{height:48px!important;min-height:48px!important;padding:8px 12px 8px 46px!important;border:1.5px solid #b8a781!important;border-radius:13px!important;background:#050606!important;color:#fff!important;font-size:15px!important}
-#home #welcomeModal .home-field-icon{left:14px!important;font-size:21px!important}
-#home #welcomeModal .home-reference-hint{margin:1px 2px 12px!important;font-size:11px!important}
-#home #welcomeModal #browseGifts,
-#home #welcomeModal #openLogin,
-#home #welcomeModal #homeChooseGift{display:flex!important;align-items:center;justify-content:center;grid-column:auto!important;width:100%!important;min-height:49px!important;margin:9px 0 0!important;padding:9px 12px!important;border-radius:14px!important;font-size:15px!important}
-#home #welcomeModal #openLogin{border:1.5px solid #c99508!important;background:linear-gradient(90deg,#080908,#12120d)!important;color:#ffe18b!important}
-#home #welcomeModal #homeMemberAction{margin:0!important}
-#home #welcomeModal #homeMsg{margin:10px 3px 0!important}
+#welcomeModal .home-welcome-card{display:block!important;margin:0!important;padding:12px 0 4px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#welcomeModal .home-welcome-title{margin:0 27px 16px!important;text-align:center!important;font-size:clamp(21px,5vw,25px)!important}
+#welcomeModal #homeIdentityEntry{display:block!important}
+#welcomeModal #homeIdentityEntry.hidden{display:none!important}
+#welcomeModal .home-field-group{margin:0 0 11px!important}
+#welcomeModal .home-field-wrap{position:relative}
+#welcomeModal .home-welcome-card .home-input{height:48px!important;min-height:48px!important;padding:8px 12px 8px 46px!important;border:1.5px solid #b8a781!important;border-radius:13px!important;background:#050606!important;color:#fff!important;font-size:15px!important}
+#welcomeModal .home-field-icon{left:14px!important;font-size:21px!important}
+#welcomeModal .home-reference-hint{margin:1px 2px 12px!important;font-size:11px!important}
+#welcomeModal #browseGifts,
+#welcomeModal #openLogin,
+#welcomeModal #homeChooseGift{display:flex!important;align-items:center;justify-content:center;grid-column:auto!important;width:100%!important;min-height:49px!important;margin:9px 0 0!important;padding:9px 12px!important;border-radius:14px!important;font-size:15px!important}
+#welcomeModal #openLogin{border:1.5px solid #c99508!important;background:linear-gradient(90deg,#080908,#12120d)!important;color:#ffe18b!important}
+#welcomeModal #homeMemberAction{margin:0!important}
+#welcomeModal #homeMsg{margin:10px 3px 0!important}
 @media(max-width:390px){
   .header-profile-button{top:5px;right:46px;width:30px;height:30px}
   .home-primary-action{padding:0 10px}
