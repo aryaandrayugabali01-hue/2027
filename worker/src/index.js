@@ -1047,7 +1047,7 @@ body:has(#gifts:not(.hidden))::before{
 <h2 id="validationTitle">Pemeriksaan Data</h2><p id="validationText" class="muted">Memeriksa data peserta.</p>
 <button id="validationAction" class="btn full validation-action">Mengerti</button>
 </div></div>
-<div id="memberModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="memberTitle"><div class="modal-card"><div class="eyebrow">MEMBER ACCOUNT</div><h2 id="memberTitle">Sebelum melanjutkan</h2><p id="memberIntro" class="muted">Sebelum melanjutkan, silakan membuat akun terlebih dahulu untuk memudahkan distribusi hadiah.</p>
+<div id="memberModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="memberTitle"><div class="modal-card"><button id="closeMemberModal" class="welcome-modal-close" type="button" aria-label="Tutup">×</button><div class="eyebrow">MEMBER ACCOUNT</div><h2 id="memberTitle">Sebelum melanjutkan</h2><p id="memberIntro" class="muted">Sebelum melanjutkan, silakan membuat akun terlebih dahulu untuk memudahkan distribusi hadiah.</p>
 <div id="loginEntry" class="hidden">
 <label class="field" for="loginPhone">Nomor WhatsApp</label><input id="loginPhone" class="input" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" maxlength="18">
 <label class="field" for="loginPassword">Password</label><input id="loginPassword" class="input" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="Masukkan password akun">
@@ -1056,7 +1056,7 @@ body:has(#gifts:not(.hidden))::before{
 <div id="identityEntry"><label class="field" for="memberPhone">Nomor WhatsApp</label><input id="memberPhone" class="input" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" maxlength="18"><label class="field" for="memberReference">ID Akun / Reference ID</label><input id="memberReference" class="input" autocomplete="off" placeholder="Masukkan ID akun atau referensi" maxlength="80"><button id="checkIdentity" class="btn full">Periksa Data Saya</button></div>
 <div id="identityResult" class="member-summary hidden"><div>Nomor WhatsApp: <b id="checkedPhone"></b></div><div>ID Referensi: <b id="checkedReference"></b></div></div>
 <div id="passwordSection" class="hidden"><p id="passwordInstruction" class="muted">Buat password untuk melindungi akun distribusi hadiah Anda.</p><label class="field" for="memberPassword">Buat password</label><input id="memberPassword" class="input" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Minimal 8 karakter"><div id="repeatPasswordWrap"><label class="field" for="memberPassword2">Ulangi password</label><input id="memberPassword2" class="input" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Ulangi password"></div><button id="memberContinue" class="btn full">Simpan Akun & Lanjutkan</button></div>
-<div id="memberMsg" class="message" role="status"></div><button id="closeMemberModal" class="btn ghost full">Tutup</button></div></div>
+<div id="memberMsg" class="message" role="status"></div></div></div>
 <script src="/app.js" defer></script><style id="gd27-home-testimonials-lux-v3">
 #home .home-testimonials{max-width:920px!important;margin:clamp(24px,4vw,42px) auto!important;padding:0!important;border:0!important;outline:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
 #home .home-testimonials-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 10px!important}
@@ -1258,6 +1258,29 @@ body:has(#gifts:not(.hidden))::before{
  #memberModal #closeMemberModal{margin-top:11px!important}
 }
 </style>
+<style id="gd27-login-modal-height-x-v4">
+/* Match Login modal height and close control to the Welcome modal */
+#memberModal>.modal-card{position:relative!important}
+#memberModal #closeMemberModal{
+ position:absolute!important;top:9px!important;right:11px!important;z-index:5!important;
+ width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;
+ margin:0!important;border:0!important;border-radius:50%!important;
+ background:#090c0b!important;color:#f6dfa6!important;
+ font-size:25px!important;font-weight:400!important;line-height:1!important;
+ box-shadow:none!important;display:grid!important;place-items:center!important
+}
+#memberModal .modal-card label.field{display:none!important}
+#memberModal .modal-card #loginPhone,
+#memberModal .modal-card #loginPassword{margin:9px 0 0!important}
+#memberModal .modal-card #loginSubmit{margin-top:10px!important}
+#memberModal .modal-card #loginMsg{margin:5px 0 0!important}
+@media(max-width:390px){
+ #memberModal #closeMemberModal{top:8px!important;right:9px!important;width:32px!important;height:32px!important;min-height:32px!important;font-size:24px!important}
+ #memberModal .modal-card #loginPhone,
+ #memberModal .modal-card #loginPassword{margin-top:8px!important}
+}
+</style>
+
 
 </body></html>`;
 
