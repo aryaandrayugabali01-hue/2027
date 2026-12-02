@@ -957,7 +957,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#302819 0%,#151711 38%,#090b
 <style id="gd27-admin-csv-import-v1">.csv-import{margin-top:14px!important;padding:14px!important;border:1px solid rgba(203,171,101,.42)!important;border-radius:13px!important;background:linear-gradient(145deg,rgba(29,29,22,.72),rgba(8,12,10,.88))!important}.csv-import h3{margin:0 0 9px;color:var(--gold)}.csv-import .field{font-size:14px;padding:11px}.csv-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}.csv-actions .btn{margin:0}.csv-import #csvImportMsg{white-space:pre-line;margin:9px 0 0;line-height:1.5}</style></style><style id="gd27-admin-stats-three-rows-v1">.stats{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;gap:10px!important;width:100%}.stats>.stat{width:100%;min-width:0}
 /* Home entry moved into the welcome modal; retain one visible action below the hero */
 .site-header{position:relative;isolation:isolate}
-.header-profile-button{position:absolute;z-index:4;top:50%;right:13px;transform:translateY(-50%);width:38px;height:38px;padding:0;display:grid;place-items:center;border:1px solid rgba(244,207,120,.82);border-radius:50%;background:rgba(5,7,6,.94);color:#f7d88e;box-shadow:0 4px 15px rgba(0,0,0,.48),inset 0 0 0 1px rgba(255,255,255,.04);cursor:pointer}
+.header-profile-button{position:absolute;z-index:6;top:50%;right:4px;transform:translateY(-50%);width:34px;height:34px;padding:0;display:grid;place-items:center;border:1px solid rgba(244,207,120,.82);border-radius:50%;background:rgba(5,7,6,.94);color:#f7d88e;box-shadow:0 4px 15px rgba(0,0,0,.48),inset 0 0 0 1px rgba(255,255,255,.04);cursor:pointer}
 .header-profile-button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .home-primary-action{width:100%;margin:0 0 16px;padding:0 14px}
 #home .home-primary-check{width:100%;min-height:51px;margin:0;padding:9px 12px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #ffda56;border-radius:15px;background:linear-gradient(100deg,#eaa400 0%,#ffe15b 52%,#efaa09 100%);color:#100d05;font-size:15px;font-weight:850;box-shadow:0 0 12px rgba(255,183,13,.25)}
@@ -982,7 +982,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#302819 0%,#151711 38%,#090b
 #home #welcomeModal #homeMemberAction{margin:0!important}
 #home #welcomeModal #homeMsg{margin:10px 3px 0!important}
 @media(max-width:390px){
-  .header-profile-button{right:9px;width:35px;height:35px}
+  .header-profile-button{right:4px;width:32px;height:32px}
   .home-primary-action{padding:0 10px}
   .welcome-modal{padding:12px}
   .welcome-modal-card{padding:23px 16px 15px}
