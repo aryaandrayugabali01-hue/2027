@@ -8,7 +8,7 @@ Source for the existing production Worker `global-distribution-2027`.
 - Production URL: https://global-distribution-2027.premiumdigital-id.workers.dev
 - D1 database: `global-distribution-2027`
 - D1 binding: `DB`
-- Domain planned after acceptance testing: `kado2027.my.id`
+- Active Cloudflare Worker domains: `kado2027.my.id` and `www.kado2027.my.id` (both enabled on production service)
 - Admin application ID in the app: `kukuruyuk`
 
 This configuration reuses the existing Worker and D1 database. It does not create a second application or database.
@@ -524,3 +524,19 @@ See [legacy Reference ID recovery audit — Worker v75](../docs/PRODUCTION_AUDIT
 - Audit: [Testimonial visual refinement — Worker v100](../docs/PRODUCTION_AUDIT_TESTIMONIAL_VISUAL_V100.md).
 - Physical Android browser visual acceptance remains pending.
 
+
+
+## Latest Home claim timeline and 3D ambience — Worker v107 (3 December 2026)
+
+- Worker: `global-distribution-2027`; version **107**, version ID `a0f78d9e-d31d-4985-9290-09cfedcf2fa9`.
+- Deployment ID: `6aa9cd12-4615-41a8-909f-d63d29bc7dbf`; Cloudflare readback confirms **100%** production traffic.
+- Source commit: `f556ffac32db041c457c5eab539e0296cea9129b`.
+- Added four vertical claim timeline cards below the Home hero/primary CTA and before the testimonial archive.
+- Added namespaced, lightweight CSS 3D gift-box, star and fireworks ambience. No Three.js/WebGL dependency or render loop was added.
+- The existing `Cek Hadiah Saya` primary CTA remains directly below the hero.
+- The header profile icon is aligned at the upper-right and opens the existing Home `Selamat Datang` modal.
+- Participant verification, account/password, session restoration, reward selection eligibility, APIs, D1 schema/data, invoices, payment review and Admin permissions remain unchanged.
+- Cloudflare readback confirms the existing D1 `DB` and `ADMIN_ID` secret-text bindings remain attached.
+- The active Cloudflare zone and Worker Domain readbacks confirm both `kado2027.my.id` and `www.kado2027.my.id` are enabled on the existing production Worker.
+- Direct external browser fetch could not be completed from the audit environment because DNS resolution failed. Physical Android browser visual acceptance remains pending.
+- Audit: [Home claim timeline and lightweight 3D ambience — Worker v107](../docs/PRODUCTION_AUDIT_HOME_CLAIM_FLOW_V107.md).
