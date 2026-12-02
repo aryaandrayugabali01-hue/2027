@@ -45,7 +45,7 @@ The member HTML loads its application logic from same-origin `GET /app.js` (serv
 | POST | `/api/profile` | Read current member payment status |
 | GET | `/qris/:giftNo` | Serve mapped QRIS image or clearly marked placeholder |
 
-The Reference ID field is not used as a validation key.
+The Reference ID is not used as a validation key. Worker v73 stores it as account display metadata in `member_accounts.reference_id` at password creation and returns it to Home/Profile after validation, login and session restoration.
 
 ## Admin endpoints
 
@@ -89,7 +89,7 @@ The `wrangler.toml` targets the existing Worker and D1 database. The v63 identif
 
 Version 60 refreshes product imagery for 19 of the 27 catalog rewards, retains 8 existing sources, and reads back 27/27 non-empty image URLs with 27 unique URLs. The frontend serves the current D1 image URL directly, tries a per-product backup URL for the updated products if the primary image fails, and then renders a product-specific SVG visual with brand, product name and category. Product cards and detail images use a larger, premium image stage. No endpoint, API payload, table, schema, payment rule, invoice workflow, or Admin permission was changed. External CDN rendering could not be verified from the audit execution environment; physical Android browser acceptance remains pending.
 
-Version 59 added the Profile **Buat Akun** action below **Login**, reusing existing WhatsApp validation and password creation, hiding the two Profile entry actions after successful login, and fixing the registration retry label. Versions 26–31 contain the earlier splash, member validation, invoice and session-restoration changes described below. The member session remains server-validated and expires after 30 minutes. Reference ID remains browser-only and is not stored in D1.
+Version 59 added the Profile **Buat Akun** action below **Login**, reusing existing WhatsApp validation and password creation, hiding the two Profile entry actions after successful login, and fixing the registration retry label. Versions 26–31 contain the earlier splash, member validation, invoice and session-restoration changes described below. The member session remains server-validated and expires after 30 minutes. Reference ID was browser-only in the earlier versions; Worker v73 persists it in the member account for stable Home greeting.
 
 ## Member navigation, startup loading and admin ID
 
@@ -106,7 +106,7 @@ Version 59 added the Profile **Buat Akun** action below **Login**, reusing exist
 - The member selection action requires an active WhatsApp number present in `registered_whatsapp`, the Admin-managed participant list. An existing account without an active registered WhatsApp entry cannot bypass this whitelist.
 - After validation/account login, selection is allowed only while no payment for that phone is in `pending_review` or `approved` status.
 - The same eligibility condition is enforced on the server during invoice creation. An unpaid invoice or a rejected payment does not permanently block selection.
-- The participant-supplied Reference ID is required by the Home form, remains in browser memory for the current user interface session, and is not sent to the server, checked against a master list, saved in D1, or displayed in Admin. The existing nullable D1 `reference_id` columns are retained as unused legacy schema fields; current source does not read or write them.
+- The participant-supplied Reference ID is used only as a display label, not as a validation key or account authentication factor. Worker v73 saves it in `member_accounts.reference_id` when the password is created and returns it from validation, login and session restoration. A legacy account with an empty field is backfilled only after a successful password verification. The value is not displayed in Admin.
 
 ## Visitor IP and approximate city
 
@@ -121,7 +121,7 @@ Version 59 added the Profile **Buat Akun** action below **Login**, reusing exist
 - Admin write endpoints are `POST /api/admin/whatsapp` to add a new active number and `POST /api/admin/review` to approve/reject a pending payment. Rejection requires a reason.
 - Admin participant lists, gift catalog, invoices, payment history and audit trail are read-only. No API/UI operation can delete or toggle a participant, mutate gift data, or upload/change QRIS.
 - Every phone addition and payment decision is written to `admin_audit`.
-- D1 migrations `migrations/0003_ip_city_tracking.sql` and `migrations/0004_one_unpaid_invoice_per_phone.sql` add IP/location fields and enforce one unpaid invoice per phone.
+- D1 migrations `migrations/0003_ip_city_tracking.sql`, `migrations/0004_one_unpaid_invoice_per_phone.sql` and `migrations/0005_member_reference_id.sql` add IP/location fields, enforce one unpaid invoice per phone and persist the member Reference ID.
 
 
 ## Member access states (Worker version 28)
@@ -138,7 +138,7 @@ The backend continues to enforce account password verification for invoice creat
 - Successful WhatsApp validation displays a **Selamat, Data Berhasil Diverifikasi** modal before the user opens the Gifts catalogue.
 - Home replaces the verification inputs with the verified WhatsApp and Reference ID summary.
 - The same member summary is displayed on Gifts and Profile.
-- Reference ID remains browser-only and is not saved or sent to the backend.
+- At version 29 Reference ID was browser-only; this historical behavior was superseded by Worker v73, which persists the value in the member account.
 - Production mobile HTML rendering confirms the new modal, Home summary, Gifts summary and Profile summary are present.
 - Member and Admin scripts parse successfully; 48 unique DOM IDs are present with no missing direct script references.
 - Cloudflare version upload succeeded with the existing D1 and Admin bindings. The deployment was submitted for 100% traffic. A subsequent control-plane readback hit intermittent 503 errors, so the exact traffic allocation was not independently re-read.
@@ -147,12 +147,12 @@ The backend continues to enforce account password verification for invoice creat
 
 ## Verified member state after page reload (Worker version 31)
 
-- On successful Home or member-modal WhatsApp validation, the browser stores the opaque session token, verified phone and user-entered Reference ID in `sessionStorage` under `gd27_member_session_v1`.
-- `sessionStorage` is scoped to the browser tab and survives refresh/reload of that page. It is not a permanent account record and is separate from D1.
-- On page startup, the app posts the saved token to `POST /api/session/restore`. The Worker hashes the token, checks the existing `claim_sessions` row and its 30-minute expiry, and returns the registered phone, whether an account/password exists, whether this session has passed password verification, and the current pending/approved selection lock.
-- The app rebuilds the Home, Gifts and Profile member summaries from the restored server-validated session and browser-only Reference ID. The Home input form remains hidden while the session is valid. There is no Change WhatsApp button.
+- On successful Home/member validation, the browser stores the opaque session token, verified phone and a session cache copy of Reference ID in `sessionStorage` under `gd27_member_session_v1`.
+- `sessionStorage` is scoped to the browser tab and survives refresh/reload. The persistent Reference ID source is now `member_accounts.reference_id` in D1; the browser copy is only a continuity fallback.
+- On page startup, the app posts the saved token to `POST /api/session/restore`. The Worker validates the hashed token and 30-minute expiry, then returns the phone, account/password state, saved Reference ID, password-verification state and current pending/approved selection lock.
+- The app rebuilds the Home, Gifts and Profile member state from the restored server-validated session and saved account Reference ID. The Home heading uses the saved value, e.g. **Selamat datang Ucok**. The Home input form remains hidden while the session is valid. There is no Change WhatsApp button.
 - If the server says the session expired or is invalid, the app clears the active token state and returns to the initial Home input form, prefilled with the previous phone and Reference ID so the participant can verify again. A temporary network failure does not grant member access; the saved token remains in tab storage for retry on a later reload, and the previous phone/Reference ID remain prefilled.
-- The `/api/session/restore` endpoint is read-only. It does not create or modify participant, account, session, invoice or payment rows.
+- The `/api/session/restore` endpoint is read-only. It returns the account Reference ID but does not create or modify participant, account, session, invoice or payment rows.
 - The member session remains time-limited by the existing 30-minute server expiry. Clearing the browser tab/session storage also removes the browser-held session token; this is not an indefinite remembered login.
 
 
@@ -432,3 +432,19 @@ See [production audit — Home login and invoice v67](../docs/PRODUCTION_AUDIT_H
 - Physical Android browser visual acceptance remains pending.
 
 See [production audit — Gifts page identity removal v68](../docs/PRODUCTION_AUDIT_GIFT_IDENTITY_HIDDEN_V68.md).
+
+## Latest production release — Worker v73 (2 December 2026)
+
+- Repository: `aryaandrayugabali01-hue/2027`, branch `main`.
+- Source: `worker/src/index.js`.
+- Source commit: `0687718313b7230269edf9dadbe789271d5a45aa`.
+- Worker version: **73**; version ID: `da657bdf-1fa5-454c-8c96-5ee57c1eee56`.
+- Deployment ID: `8000e8c5-eee4-4bf3-920c-f6f0623c684b`; Cloudflare readback confirms **100%** traffic on v73.
+- Added `member_accounts.reference_id` with `migrations/0005_member_reference_id.sql`. New password creation stores the participant-supplied ID in the account row. Existing legacy accounts are backfilled only after the password is successfully verified.
+- `/api/validate`, `/api/auth/login` and `/api/session/restore` return the stored Reference ID; the Home heading displays **Selamat datang Ucok** when the saved ID is `ucok`.
+- When a checked WhatsApp number already has an account, the UI continues to show **“Nomor WhatsApp terverifikasi dan akun ditemukan. Login untuk membuka pilihan hadiah.”** and **“Login untuk Memilih Hadiah”**. Pending-review/approved transaction locks are preserved.
+- Existing D1 `DB` and `ADMIN_ID` secret-text bindings remain attached. No new Worker, D1 database, repository or identity system was created.
+- Static checks passed for the embedded browser script and Worker module. D1 migration and schema readback passed.
+- Physical Android browser acceptance and a real member login/password-verification test remain pending.
+
+See [persistent Reference ID and Home greeting audit — Worker v73](../docs/PRODUCTION_AUDIT_REFERENCE_ID_HOME_GREETING_V73.md).
