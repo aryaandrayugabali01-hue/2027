@@ -1229,6 +1229,36 @@ body:has(#gifts:not(.hidden))::before{
   #welcomeModal #browseGifts,#welcomeModal #openLogin,#welcomeModal #homeChooseGift,#memberModal .modal-card .btn.full{min-height:44px!important;font-size:13px!important}
 }
 </style>
+<style id="gd27-login-modal-compact-v3">
+/* Login modal follows the compact Welcome modal visual language */
+#memberModal.modal{padding:16px!important;align-items:center!important;justify-content:center!important}
+#memberModal>.modal-card{
+ display:block!important;box-sizing:border-box!important;width:min(100%,440px)!important;max-width:440px!important;
+ min-height:0!important;height:auto!important;max-height:calc(100dvh - 32px)!important;margin:auto!important;
+ padding:20px!important;overflow-y:auto!important;border:0!important;outline:0!important;border-radius:22px!important;
+ background:linear-gradient(145deg,#1b201c 0%,#111613 55%,#090c0b 100%)!important;
+ box-shadow:0 18px 48px rgba(0,0,0,.66)!important
+}
+#memberModal .modal-card>.eyebrow{margin:0 0 5px!important;font-size:11px!important;letter-spacing:.17em!important;text-align:center!important}
+#memberModal #memberTitle{display:block!important;margin:0 0 10px!important;font-size:clamp(22px,5.2vw,26px)!important;line-height:1.2!important;text-align:center!important}
+#memberModal #memberIntro{margin:0 0 12px!important;font-size:13px!important;line-height:1.45!important;text-align:center!important}
+#memberModal .modal-card label.field{margin:8px 0 4px!important;font-size:13px!important;line-height:1.25!important}
+#memberModal .modal-card .input{height:46px!important;min-height:46px!important;padding:9px 13px!important;border:1px solid #9d8c63!important;border-radius:13px!important;background:#050706!important;color:#fff!important;font-size:15px!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.48)!important}
+#memberModal .modal-card .btn.full{min-height:46px!important;margin:9px 0 0!important;padding:9px 10px!important;border-radius:14px!important;font-size:15px!important}
+#memberModal #closeMemberModal{margin-top:14px!important}
+#memberModal .modal-card .message:empty{display:none!important}
+@media(max-width:390px){
+ #memberModal.modal{padding:12px!important}
+ #memberModal>.modal-card{width:100%!important;max-height:calc(100dvh - 24px)!important;padding:18px 15px!important;border-radius:20px!important}
+ #memberModal #memberTitle{font-size:21px!important}
+ #memberModal #memberIntro{font-size:12px!important;margin-bottom:9px!important}
+ #memberModal .modal-card label.field{margin:7px 0 4px!important;font-size:12px!important}
+ #memberModal .modal-card .input{height:44px!important;min-height:44px!important;font-size:14px!important}
+ #memberModal .modal-card .btn.full{min-height:44px!important;font-size:14px!important}
+ #memberModal #closeMemberModal{margin-top:11px!important}
+}
+</style>
+
 </body></html>`;
 
 const ADMIN_PAGE = `<!doctype html>
