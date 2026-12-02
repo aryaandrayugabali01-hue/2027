@@ -445,3 +445,16 @@ See [production audit — Gifts page identity removal v68](../docs/PRODUCTION_AU
 - Embedded member script and Worker module syntax checks passed. A real Android browser and member password-verification journey remain pending.
 
 See [legacy Reference ID recovery audit — Worker v75](../docs/PRODUCTION_AUDIT_REFERENCE_ID_RECOVERY_V75.md).
+
+## Latest production identity-consistency release — Worker v76 (2 December 2026)
+
+- Worker `global-distribution-2027`, version **76**, deployed to **100% production traffic**.
+- Version ID: `0e110da7-f4dc-409f-a9f3-bc869a3c00d7`.
+- Deployment ID: `dde0a608-424b-4ec7-a93d-e1d83b89e6b5`.
+- Source commit: `8393baf35bed86d5ef5522da34c68797853b4738`.
+- Fixed the mismatch between a browser-cached Reference ID and the server-persisted `member_accounts.reference_id`. The Home greeting now uses only the server-persisted value.
+- A legacy account's temporary Reference ID stays available in the recovery form and is submitted with the existing password. The recovery state is completed only after the API returns the saved Reference ID.
+- New-account Reference ID creation, participant validation, password verification, eligibility, transaction locks, invoices, payment flow and Admin permissions are unchanged.
+- Existing D1 `DB` binding and secret `ADMIN_ID` binding were confirmed attached after version upload and settings readback.
+- Audit: [Reference ID consistency and legacy recovery audit — Worker v76](../docs/PRODUCTION_AUDIT_REFERENCE_ID_CONSISTENCY_V76.md).
+- A real participant password recovery and physical Android browser acceptance remain pending.
