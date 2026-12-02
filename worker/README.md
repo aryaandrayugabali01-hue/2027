@@ -472,3 +472,16 @@ See [legacy Reference ID recovery audit — Worker v75](../docs/PRODUCTION_AUDIT
 - Profile invoice history continues to open invoice detail first. The bottom navigation keeps Hadiah active while either the invoice or payment screen is open.
 - Static source checks passed for Worker syntax, embedded member-script syntax, unique page/control IDs, QRIS placement, navigation handlers, and unchanged payment API calls.
 - Production deployment and the active 100% traffic allocation were confirmed from Cloudflare's deployment API. Live browser/device checkout acceptance remains unverified in this execution environment.
+
+
+## Latest Home Hero carousel release — Worker v97 (2 December 2026)
+
+- Worker: `global-distribution-2027`; version **97**, version ID `0826fd6d-1766-4a8c-bf6e-6e393ae44ad3`.
+- Deployment ID: `6fca2a69-a0d7-4fbf-8e1f-9ba0a951260c`; Cloudflare deployment readback confirms **100%** traffic on v97.
+- Replaced the three Home `#heroCarousel` images with `worker/assets/hero/1.webp`, `2.webp` and `3.webp` in that order.
+- The source files are WebP: 1.webp 1376 × 768 (110,568 bytes); 2.webp 1376 × 768 (107,936 bytes); 3.webp 1520 × 704 (168,022 bytes).
+- The existing carousel markup, slide order, navigation behavior and responsive CSS were retained. The images are embedded in the Worker-generated page as data URIs.
+- Cloudflare version readback confirms the existing D1 `DB` binding and `ADMIN_ID` secret-text binding remain attached.
+- `worker/src/index.js` was synchronized with the deployed v97 module.
+- Audit: [Home Hero image replacement — Worker v97](../docs/PRODUCTION_AUDIT_HOME_HERO_REPLACEMENT_V97.md).
+- Physical Android browser visual acceptance remains pending.
