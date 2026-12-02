@@ -485,3 +485,15 @@ See [legacy Reference ID recovery audit — Worker v75](../docs/PRODUCTION_AUDIT
 - `worker/src/index.js` was synchronized with the deployed v97 module.
 - Audit: [Home Hero image replacement — Worker v97](../docs/PRODUCTION_AUDIT_HOME_HERO_REPLACEMENT_V97.md).
 - Physical Android browser visual acceptance remains pending.
+
+## Latest Home testimonial carousel release — Worker v98 (2 December 2026)
+
+- Worker `global-distribution-2027`, version **98**, version ID `3bcee669-c51f-4048-b7fd-dda447f3d234`.
+- Deployment ID: `b76d2fdf-93b9-4414-9c22-6f132fffbcb6`; Cloudflare readback confirms **100%** production traffic.
+- Added all 20 testimonial names and quotations from the supplied `testimoni.md` immediately above the Home `ALIANSI GLOBAL` heading.
+- Automatic rotation interval: 6.5 seconds; manual previous/next arrow controls included.
+- Rotation pauses on pointer hover, keyboard focus, and hidden document state. Responsive styling and reduced-motion handling are included.
+- Existing D1 `DB` and secret `ADMIN_ID` bindings remain attached. No database or payment behavior changed.
+- Source commit: `6ddbda3b08886f9444adf6159753b10b0e241e98`.
+- Audit: [Home testimonial carousel — Worker v98](../docs/PRODUCTION_AUDIT_HOME_TESTIMONIALS_V98.md).
+- Physical Android visual acceptance remains pending.
