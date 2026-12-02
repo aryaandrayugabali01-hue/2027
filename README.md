@@ -25,7 +25,7 @@ QRIS is always served as a generated illustration labeled **ILUSTRASI QRIS – B
 
 ## Current release status
 
-The existing production Worker `global-distribution-2027` is deployed at **version 75 (100% traffic)**. Version ID: `159c1e37-e0cb-49e1-9b32-cbbd72363646`; deployment ID: `d5a7cb72-58b6-4f9b-a8d4-9558115374dc`; source commit: `3542d8d868564109f4ecc9f3e66377a03d14148f`. Reference ID is persisted in `member_accounts` when the account password is created, then used to personalize Home (for example, **Selamat datang Ucok**). Legacy accounts with an empty ID are prompted to complete it through the existing WhatsApp validation and password-verification flow. Existing eligibility, transaction locks, invoice/payment flow and Admin permissions remain in place. Existing D1 `DB` and secret `ADMIN_ID` bindings remain attached. Physical Android acceptance and a real member password verification remain pending.
+The existing production Worker `global-distribution-2027` is deployed at **version 76 (100% traffic)**. Version ID: `0e110da7-f4dc-409f-a9f3-bc869a3c00d7`; deployment ID: `dde0a608-424b-4ec7-a93d-e1d83b89e6b5`; source commit: `8393baf35bed86d5ef5522da34c68797853b4738`. Reference ID is persisted in `member_accounts` when the password is created. Home greeting now uses only the server-confirmed value; a legacy value in browser session storage remains a pending recovery value until the existing password-verification flow saves it to D1. After the server confirms the saved ID, Home displays the personalized greeting (for example, **Selamat datang Ucok**). Existing eligibility, transaction locks, invoice/payment flow and Admin permissions remain in place. Existing D1 `DB` and secret `ADMIN_ID` bindings remain attached. Physical Android acceptance and a real member password verification remain pending.
 
 See [worker documentation](worker/README.md), [production audit](docs/PRODUCTION_AUDIT.md), [Profile registration audit v59](docs/PRODUCTION_AUDIT_PROFILE_REGISTER_V59.md), and [reward image audit v60](docs/PRODUCTION_AUDIT_REWARD_IMAGES_V60.md).
 
@@ -33,7 +33,7 @@ See [comprehensive audit of all requested tasks — Worker v68](docs/PRODUCTION_
 
 See [persistent Reference ID and Home greeting audit — Worker v73](docs/PRODUCTION_AUDIT_REFERENCE_ID_HOME_GREETING_V73.md)
 
-See [legacy Reference ID recovery audit — Worker v75](docs/PRODUCTION_AUDIT_REFERENCE_ID_RECOVERY_V75.md).
+See [legacy Reference ID recovery audit — Worker v75](docs/PRODUCTION_AUDIT_REFERENCE_ID_RECOVERY_V75.md) and [Reference ID consistency and recovery audit — Worker v76](docs/PRODUCTION_AUDIT_REFERENCE_ID_CONSISTENCY_V76.md).
 
 See [worker documentation](worker/README.md), [production audit](docs/PRODUCTION_AUDIT.md), and [Profile registration audit v59](docs/PRODUCTION_AUDIT_PROFILE_REGISTER_V59.md).
 
