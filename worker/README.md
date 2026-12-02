@@ -433,18 +433,15 @@ See [production audit — Home login and invoice v67](../docs/PRODUCTION_AUDIT_H
 
 See [production audit — Gifts page identity removal v68](../docs/PRODUCTION_AUDIT_GIFT_IDENTITY_HIDDEN_V68.md).
 
-## Latest production release — Worker v73 (2 December 2026)
 
-- Repository: `aryaandrayugabali01-hue/2027`, branch `main`.
-- Source: `worker/src/index.js`.
-- Source commit: `0687718313b7230269edf9dadbe789271d5a45aa`.
-- Worker version: **73**; version ID: `da657bdf-1fa5-454c-8c96-5ee57c1eee56`.
-- Deployment ID: `8000e8c5-eee4-4bf3-920c-f6f0623c684b`; Cloudflare readback confirms **100%** traffic on v73.
-- Added `member_accounts.reference_id` with `migrations/0005_member_reference_id.sql`. New password creation stores the participant-supplied ID in the account row. Existing legacy accounts are backfilled only after the password is successfully verified.
-- `/api/validate`, `/api/auth/login` and `/api/session/restore` return the stored Reference ID; the Home heading displays **Selamat datang Ucok** when the saved ID is `ucok`.
-- When a checked WhatsApp number already has an account, the UI continues to show **“Nomor WhatsApp terverifikasi dan akun ditemukan. Login untuk membuka pilihan hadiah.”** and **“Login untuk Memilih Hadiah”**. Pending-review/approved transaction locks are preserved.
-- Existing D1 `DB` and `ADMIN_ID` secret-text bindings remain attached. No new Worker, D1 database, repository or identity system was created.
-- Static checks passed for the embedded browser script and Worker module. D1 migration and schema readback passed.
-- Physical Android browser acceptance and a real member login/password-verification test remain pending.
+## Latest production release — Worker v75 (2 December 2026)
 
-See [persistent Reference ID and Home greeting audit — Worker v73](../docs/PRODUCTION_AUDIT_REFERENCE_ID_HOME_GREETING_V73.md).
+- Worker: `global-distribution-2027`; version **75**, version ID `159c1e37-e0cb-49e1-9b32-cbbd72363646`.
+- Deployment ID: `d5a7cb72-58b6-4f9b-a8d4-9558115374dc`; Cloudflare readback confirms **100%** traffic on v75.
+- Source commit: `3542d8d868564109f4ecc9f3e66377a03d14148f`.
+- Existing member accounts without a saved Reference ID can now complete the value from Home. The form and guidance appear after session restore/login detects an empty account field. The user re-enters the registered WhatsApp and Reference ID, then verifies the existing password; the existing password endpoint stores the ID one time.
+- The example `ucok` renders as **Selamat datang Ucok**. Pending-review/approved transaction locks are not changed by saving the ID.
+- The current D1 `DB` and `ADMIN_ID` secret-text bindings remain attached. No new Worker, database, repository or identity system was created.
+- Embedded member script and Worker module syntax checks passed. A real Android browser and member password-verification journey remain pending.
+
+See [legacy Reference ID recovery audit — Worker v75](../docs/PRODUCTION_AUDIT_REFERENCE_ID_RECOVERY_V75.md).
