@@ -43,6 +43,10 @@ Date: 3 December 2026
 
 ## Verification
 
-- 12 of 12 source, schema, deployment, binding, and access-scope checks passed.
-- Worker version upload returned a successful module startup (`14 ms`).
-- A complete registration and invoice transaction was not run against a real member account; that would modify a real member record. The production code, schema, active deployment, and resource bindings were read back and verified.
+- 43 of 43 targeted checks passed across registration UI, password validation, authenticated API access, member persistence, Profile editing, invoice snapshots, HTML escaping, D1 schema, and production resource configuration.
+- Live Cloudflare readback confirms Worker version `131` receives `100%` traffic.
+- Existing D1 schema confirms both `member_accounts.shipping_address` and `payments.shipping_address`.
+- Existing `DB` binding and `ADMIN_ID` secret binding are present on the deployed Worker.
+- Admin response code does not expose member shipping addresses.
+- Database currently contains 2 member accounts and 2 invoices; neither existing member nor invoice has a populated shipping address yet. Existing members should fill it through Profile before requesting a new invoice.
+- A full browser session and real-member registration/payment transaction were not executed. Cloudflare's API execution environment blocks requests to the public site, and a real transaction would change live member/payment data. These checks are therefore source, schema, and deployment verification, not a claim of completed end-to-end browser testing.
