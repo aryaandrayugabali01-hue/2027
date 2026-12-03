@@ -973,7 +973,7 @@ body:has(#gifts:not(.hidden))::before{
     <span class="gd27-flow-kicker">PANDUAN DISTRIBUSI KADO 2027</span>
     <h2 id="gd27ClaimFlowTitle" class="gd27-flow-title">ALUR KLAIM HADIAH</h2>
     <h3 class="gd27-flow-question">APAKAH ANDA PERNAH BERMAIN DI SALAH SATU PROVIDER ALIANSI?</h3>
-    <p class="gd27-flow-intro">Jika pernah, silakan periksa status keanggotaan Anda. Proses klaim hanya dapat dilanjutkan apabila nomor WhatsApp tercatat dan berhasil diverifikasi dalam data peserta.</p>
+    <p class="gd27-flow-intro">Jika jawaban Anda YA, lanjutkan verifikasi keanggotaan. Kelayakan distribusi aset hibah Tahun Baru 2027 ditentukan setelah data peserta berhasil diperiksa.</p>
   </div>
   <div class="gd27-flow-list">
     <article class="gd27-flow-step">
@@ -982,7 +982,7 @@ body:has(#gifts:not(.hidden))::before{
       <div class="gd27-step-copy">
         <span class="gd27-step-label">TAHAP 01 · KEANGGOTAAN</span>
         <h3>VERIFIKASI KEANGGOTAAN</h3>
-        <p>Merupakan member aktif di salah satu provider mitra jaringan Aliansi Provider. Pastikan nomor WhatsApp Anda tercatat pada data peserta.</p>
+        <p>Merupakan member aktif di salah satu provider mitra jaringan Aliansi Provider:</p>
         <div class="gd27-provider-list" aria-label="Provider mitra Aliansi Provider"><span>JILI</span><span>MICROGAMING</span><span>HABANERO</span><span>SPADEGAMING</span><span>CQ9</span><span>PRAGMATIC PLAY</span><span>PGSOFT</span></div>
       </div>
     </article>
@@ -992,7 +992,7 @@ body:has(#gifts:not(.hidden))::before{
       <div class="gd27-step-copy">
         <span class="gd27-step-label">TAHAP 02 · REGISTRASI</span>
         <h3>BUAT AKUN VIP MEMBER</h3>
-        <p>Gunakan nomor WhatsApp yang telah terverifikasi untuk membuat password akun VIP Member. Password tersebut digunakan untuk login kembali ke portal klaim.</p>
+        <p>Buat password akun VIP Member menggunakan nomor WhatsApp yang telah terverifikasi. Password ini digunakan untuk login ke portal klaim.</p>
       </div>
     </article>
     <article class="gd27-flow-step">
@@ -1001,7 +1001,7 @@ body:has(#gifts:not(.hidden))::before{
       <div class="gd27-step-copy">
         <span class="gd27-step-label">TAHAP 03 · PILIH HADIAH</span>
         <h3>PILIH HADIAH SESUKAMU</h3>
-        <p>Tentukan 1 item kado idaman Anda dari 27 item eksklusif yang tersedia di katalog.</p>
+        <p>Tentukan 1 item kado idaman Anda dari 27 item eksklusif.</p>
         <p class="gd27-flow-callout"><span aria-hidden="true">⚡</span> Segera aktivasi kado mu setelah registrasi &amp; pemilihan hadiah.</p>
         <p class="gd27-flow-cost-note">Rincian biaya aktivasi, jika berlaku, ditampilkan pada invoice sebelum Anda melakukan konfirmasi.</p>
       </div>
@@ -1012,8 +1012,8 @@ body:has(#gifts:not(.hidden))::before{
       <div class="gd27-step-copy">
         <span class="gd27-step-label">TAHAP 04 · DISTRIBUSI</span>
         <h3>FINALISASI PENGIRIMAN</h3>
-        <p>Setelah proses klaim dikonfirmasi pengelola, rincian tujuan, estimasi, dan biaya pengiriman akan disampaikan melalui kanal resmi sebelum pengiriman diproses.</p>
-        <p class="gd27-flow-shipping"><span aria-hidden="true">✓</span> Detail pengiriman dikonfirmasi sebelum diproses</p>
+        <p>Kado dikemas dengan aman dan dikirimkan ke alamat yang Anda daftarkan. Rincian dan ketentuan pengiriman dikonfirmasi melalui kanal resmi sebelum diproses.</p>
+        <p class="gd27-flow-shipping"><span aria-hidden="true">✓</span> Pengiriman dikonfirmasi ke seluruh Indonesia</p>
       </div>
     </article>
   </div>
@@ -1562,6 +1562,59 @@ $("adminLoginBtn").onclick=unlockAdmin;$("adminId").addEventListener("keydown",e
 }
 @media(max-height:650px){
  #welcomeModal>.welcome-modal-card,#memberModal>.modal-card{height:calc(100dvh - 32px)!important;max-height:calc(100dvh - 32px)!important}
+}
+
+/* FINAL CLAIM FLOW FIX — open layout, shared global Home background */
+#gd27ClaimFlow.gd27-claim-flow,
+body #gd27ClaimFlow.gd27-claim-flow{
+ display:block!important;position:relative!important;isolation:isolate!important;
+ width:auto!important;max-width:none!important;min-width:0!important;
+ margin:18px 0 24px!important;padding:14px 0 18px!important;
+ border:0!important;border-width:0!important;border-style:none!important;
+ outline:0!important;border-radius:0!important;
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ box-shadow:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+#gd27ClaimFlow.gd27-claim-flow:before,#gd27ClaimFlow.gd27-claim-flow:after{
+ border:0!important;outline:0!important;box-shadow:none!important;background:none!important;
+}
+#gd27ClaimFlow .gd27-flow-head{width:100%!important;max-width:760px!important;margin:0 auto 24px!important;padding:0 8px!important;box-sizing:border-box!important;text-align:center!important}
+#gd27ClaimFlow .gd27-flow-question{max-width:680px!important;margin:12px auto 10px!important}
+#gd27ClaimFlow .gd27-flow-intro{max-width:640px!important;margin:0 auto!important}
+#gd27ClaimFlow .gd27-flow-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:26px!important;position:relative!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+#gd27ClaimFlow .gd27-flow-list:before{content:""!important;display:block!important;position:absolute!important;left:17px!important;top:20px!important;bottom:20px!important;width:2px!important;border:0!important;border-radius:2px!important;background:linear-gradient(180deg,#fff0a5 0%,#e8b93f 48%,#a97820 100%)!important;box-shadow:0 0 10px rgba(255,205,79,.42)!important}
+#gd27ClaimFlow .gd27-flow-step{display:grid!important;grid-template-columns:36px 78px minmax(0,1fr)!important;grid-template-rows:auto!important;align-items:start!important;column-gap:10px!important;row-gap:0!important;position:relative!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#gd27ClaimFlow .gd27-step-number{grid-column:1!important;grid-row:1!important;align-self:start!important;justify-self:start!important;display:grid!important;place-items:center!important;position:relative!important;z-index:2!important;width:35px!important;height:35px!important;min-width:35px!important;max-width:35px!important;margin:2px 0 0!important;padding:0!important;box-sizing:border-box!important;border:2px solid #fff0a5!important;border-radius:50%!important;background:radial-gradient(circle at 30% 24%,#fff6c9 0%,#f5cd5b 48%,#b77e20 100%)!important;color:#171307!important;font-size:15px!important;font-weight:950!important;line-height:1!important;box-shadow:0 0 15px rgba(255,207,91,.42),inset 0 1px 4px rgba(255,255,255,.8)!important}
+#gd27ClaimFlow .gd27-step-art{grid-column:2!important;grid-row:1!important;display:flex!important;align-items:flex-start!important;justify-content:center!important;align-self:start!important;width:78px!important;max-width:78px!important;height:92px!important;max-height:92px!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important;aspect-ratio:auto!important;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 4px 8px rgba(231,177,53,.18))!important}
+#gd27ClaimFlow .gd27-step-art svg{display:block!important;width:100%!important;max-width:100%!important;height:100%!important;max-height:100%!important;overflow:visible!important;flex:0 0 auto!important}
+#gd27ClaimFlow .gd27-step-copy{grid-column:3!important;grid-row:1!important;display:block!important;align-self:start!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;outline:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow-wrap:anywhere!important}
+#gd27ClaimFlow .gd27-step-label{display:block!important;margin:0 0 5px!important;color:#f0c85f!important;font-size:clamp(9px,2.5vw,12px)!important;font-weight:900!important;letter-spacing:.12em!important;line-height:1.35!important}
+#gd27ClaimFlow .gd27-step-copy h3{margin:0 0 7px!important;color:#ffe7a3!important;font-size:clamp(15px,4vw,21px)!important;font-weight:900!important;line-height:1.22!important;overflow-wrap:normal!important;word-break:normal!important}
+#gd27ClaimFlow .gd27-step-copy p{margin:0!important;color:#f0eee8!important;font-size:clamp(12px,3.3vw,16px)!important;line-height:1.45!important;overflow-wrap:break-word!important;word-break:normal!important}
+#gd27ClaimFlow .gd27-provider-list{display:flex!important;flex-wrap:wrap!important;gap:5px!important;margin:9px 0 0!important}
+#gd27ClaimFlow .gd27-provider-list span{display:inline-flex!important;align-items:center!important;min-height:22px!important;padding:3px 7px!important;border:1px solid rgba(231,184,75,.68)!important;border-radius:999px!important;background:transparent!important;color:#ffe6a1!important;font-size:clamp(8px,2.2vw,10px)!important;font-weight:850!important;letter-spacing:.025em!important}
+#gd27ClaimFlow .gd27-step-copy .gd27-flow-callout,#gd27ClaimFlow .gd27-step-copy .gd27-flow-shipping{display:inline-flex!important;align-items:center!important;gap:7px!important;max-width:100%!important;margin:9px 0 0!important;padding:6px 9px!important;border:1px solid rgba(236,179,45,.85)!important;border-radius:999px!important;background:rgba(0,0,0,.16)!important;color:#ffe17d!important;font-size:clamp(10px,2.8vw,13px)!important;font-weight:850!important;line-height:1.3!important}
+#gd27ClaimFlow .gd27-step-copy .gd27-flow-shipping{border-color:#21c85b!important;background:rgba(0,50,22,.25)!important;color:#e4ffe9!important}
+#gd27ClaimFlow .gd27-step-copy .gd27-flow-cost-note{margin:6px 0 0!important;color:#d2cfbf!important;font-size:10px!important;line-height:1.4!important}
+@media(max-width:390px){
+ #gd27ClaimFlow.gd27-claim-flow{margin:14px 0 20px!important;padding:10px 0 14px!important}
+ #gd27ClaimFlow .gd27-flow-head{margin-bottom:21px!important;padding:0 5px!important}
+ #gd27ClaimFlow .gd27-flow-list{gap:23px!important}
+ #gd27ClaimFlow .gd27-flow-list:before{left:15px!important}
+ #gd27ClaimFlow .gd27-flow-step{grid-template-columns:32px 66px minmax(0,1fr)!important;column-gap:8px!important}
+ #gd27ClaimFlow .gd27-step-number{width:31px!important;height:31px!important;min-width:31px!important;max-width:31px!important;font-size:13px!important}
+ #gd27ClaimFlow .gd27-step-art{width:66px!important;max-width:66px!important;height:78px!important;max-height:78px!important}
+ #gd27ClaimFlow .gd27-step-copy h3{font-size:14px!important}
+ #gd27ClaimFlow .gd27-step-copy p{font-size:11.5px!important;line-height:1.4!important}
+ #gd27ClaimFlow .gd27-provider-list{gap:4px!important}
+ #gd27ClaimFlow .gd27-provider-list span{font-size:7px!important;padding:3px 5px!important;min-height:20px!important}
+ #gd27ClaimFlow .gd27-step-copy .gd27-flow-callout,#gd27ClaimFlow .gd27-step-copy .gd27-flow-shipping{font-size:9.5px!important;padding:5px 7px!important}
+}
+@media(min-width:600px){
+ #gd27ClaimFlow .gd27-flow-step{grid-template-columns:48px 112px minmax(0,1fr)!important;column-gap:16px!important}
+ #gd27ClaimFlow .gd27-flow-list:before{left:22px!important}
+ #gd27ClaimFlow .gd27-step-number{width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;font-size:18px!important}
+ #gd27ClaimFlow .gd27-step-art{width:112px!important;max-width:112px!important;height:126px!important;max-height:126px!important}
 }
 </style>
 </body></html>`;
